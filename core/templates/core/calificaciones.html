@@ -1,0 +1,69 @@
+{% extends "core/base.html" %}
+{% load nuam %}
+{% block ruta %}Mantenedor /{% endblock %}
+{% block encabezado %}Calificaciones tributarias{% endblock %}
+{% block contenido %}
+<form class="tarjeta" method="get" aria-label="Filtros">
+  <div class="campos">
+    {% for campo in filtro %}
+    <div class="campo{% if campo.errors %} con-error{% endif %}"><label for="{{ campo.id_for_label }}">{{ campo.label }}</label>{{ campo }}{{ campo.errors }}</div>
+    {% endfor %}
+    <div class="acciones">
+      <button class="boton primario" type="submit">Buscar</button>
+      <a class="boton" href="{% url 'calificaciones' %}">Limpiar filtros</a>
+    </div>
+  </div>
+</form>
+
+<section class="tarjeta">
+  <div class="barra-grilla">
+    <div class="acciones">
+      {% if es_operador %}
+      <a class="boton primario" href="{% url 'ingreso' %}">Ingresar</a>
+      <a class="boton" href="{% url 'carga' %}">Carga masiva</a>
+      {% endif %}
+    </div>
+    <p class="tenue leyenda"><span class="etiqueta oficial">Oficial</span> Bolsa, solo lectura · <span class="etiqueta local">Local</span> de su corredor, se puede modificar o eliminar y prioriza sobre la oficial del mismo evento.</p>
+  </div>
+  {% if pagina.object_list %}
+  <div class="tabla-contenedor grilla" tabindex="0" aria-label="Grilla de calificaciones con factores 8 a 37">
+    <table>
+      <thead><tr>
+        <th class="fija f1">Ejer.</th><th class="fija f2">Instrumento</th><th class="fija f3 numero">Secuencia</th>
+        <th>Origen</th><th>Mercado</th><th>Fecha pago</th><th class="numero">Div.</th><th>Vía</th>
+        {% for col in columnas %}<th class="numero">F{{ col }}</th>{% endfor %}
+        <th class="numero">Σ 8–19</th><th>Acciones</th>
+      </tr></thead>
+      <tbody>
+      {% for c in pagina %}
+      <tr>
+        <td class="fija f1">{{ c.fiscal_year }}</td>
+        <td class="fija f2"><a href="{% url 'detalle' c.pk %}"><strong>{{ c.instrument }}</strong></a></td>
+        <td class="fija f3 numero">{{ c.sequence }}</td>
+        <td>{% if c.is_local %}<span class="etiqueta local">Local</span>{% else %}<span class="etiqueta oficial">Oficial</span>{% endif %}</td>
+        <td>{{ c.market }}</td>
+        <td>{{ c.payment_date|date:"d-m-Y" }}</td>
+        <td class="numero">{{ c.dividend_number }}</td>
+        <td>{{ c.get_source_display }}</td>
+        {% for v in c.vector %}<td class="numero">{{ v|factor }}</td>{% endfor %}
+        <td class="numero"><strong>{{ c.suma_8_19|factor }}</strong></td>
+        <td>
+          {% if c.editable and es_operador %}
+          <a href="{% url 'modificar' c.pk %}">Modificar</a> · <a class="texto-peligro" href="{% url 'eliminar' c.pk %}">Eliminar</a>
+          {% else %}<span class="tenue">Solo lectura</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="paginacion">
+    {% if pagina.has_previous %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
+    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }} · {{ pagina.paginator.count }} registros</span>
+    {% if pagina.has_next %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
+  </div>
+  {% else %}
+  <div class="mensaje vacio" role="status">No se encontraron registros para los filtros seleccionados.</div>
+  {% endif %}
+</section>
+{% endblock %}

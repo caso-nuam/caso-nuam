@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% block ruta %}Control / Auditoría{% endblock %}
+{% block encabezado %}Log de auditoría del corredor{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <p class="tenue">Solo inserción: nadie edita ni borra el log. Cada evento guarda usuario, corredor, fecha y hora, acción, calificación, valor anterior y nuevo, y vía (manual o archivo).</p>
+  <div class="tabla-contenedor">
+    <table>
+      <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Calificación</th><th>Vía</th><th>Cambios</th><th>Entrega a Atlas</th></tr></thead>
+      <tbody>
+      {% for e in eventos %}
+      <tr>
+        <td>{{ e.occurred_at|date:"d-m-Y H:i:s" }}</td><td>{{ e.actor.username }}</td><td>{{ e.get_action_display }}</td>
+        <td>#{{ e.record_id }}</td><td>{{ e.get_source_display }}</td>
+        <td><a href="{% url 'evento' e.pk %}">{{ e.cambiados|slice:":6"|join:", "|default:"Ver" }}{% if e.cambiados|length > 6 %} …{% endif %}</a></td>
+        <td>{% if e.delivered_at %}{{ e.delivered_at|date:"d-m-Y H:i" }}{% else %}<span class="tenue">Pendiente</span>{% endif %}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="tenue">Sin eventos registrados.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% load nuam %}
+{% block ruta %}Mantenedor / Detalle{% endblock %}
+{% block encabezado %}{{ c.instrument }} · {{ c.description|default:"Evento de capital" }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <p>
+    {% if c.is_local %}<span class="etiqueta local">Local · prioriza sobre el oficial</span>{% else %}<span class="etiqueta oficial">Oficial · solo lectura</span>{% endif %}
+    &nbsp;{{ c.get_market_display }} · Ejercicio {{ c.fiscal_year }} · Fecha de pago {{ c.payment_date|date:"d-m-Y" }} · Secuencia {{ c.sequence }} · Dividendo {{ c.dividend_number }} · Vía {{ c.get_source_display }}
+  </p>
+  <p class="tenue">ISFUT/ISIFT: {{ c.isfut|yesno:"Sí,No" }} · Valor histórico: {{ c.historical_value }} · Factor de actualización: {{ c.update_factor|factor }} · Última modificación: {{ c.updated_at|date:"d-m-Y H:i" }}</p>
+  {% if factores %}
+  <div class="factores">
+    {% for f in factores %}<div class="factor"><small>Factor col. {{ f.position }}{% if f.amount is not None %} · monto {{ f.amount|floatformat:"0g" }}{% endif %}</small><strong>{{ f.value|factor }}</strong></div>{% endfor %}
+  </div>
+  <p class="mensaje exito separado">Suma de factores 8–19 = {{ suma }} ≤ 1 · 8 decimales con ROUND_HALF_UP</p>
+  {% else %}
+  <p class="tenue">Esta calificación aún no tiene factores registrados.</p>
+  {% endif %}
+  <div class="acciones separado">
+    <a class="boton" href="{% url 'calificaciones' %}">Volver al mantenedor</a>
+    {% if editable and es_operador %}
+    <a class="boton primario" href="{% url 'modificar' c.pk %}">Modificar</a>
+    <a class="boton peligro" href="{% url 'eliminar' c.pk %}">Eliminar</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

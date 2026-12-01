@@ -1,0 +1,91 @@
+"""Servicio de cálculo y validación de factores (HU-02, RF-10, RF-21).
+
+Regla del HDU: factor(n) = monto(n) / suma de montos de las columnas 8 a 19,
+para n entre 8 y 37, redondeado al octavo decimal con ROUND_HALF_UP.
+El mismo servicio se usa en el ingreso manual y en la carga de montos.
+"""
+
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+
+from .models import COLUMNAS, COLUMNAS_DISTRIBUCION
+
+OCHO_DECIMALES = Decimal("0.00000001")
+UNO = Decimal("1")
+
+
+class FactorError(ValueError):
+    """Error de negocio con un mensaje apto para mostrar al usuario."""
+
+
+def a_decimal(valor, campo: str = "valor") -> Decimal:
+    """Convierte desde texto o número sin pasar por float."""
+    if isinstance(valor, Decimal):
+        numero = valor
+    else:
+        texto = str(valor).strip().replace(" ", "")
+        if "," in texto and "." in texto:  # formato chileno 1.234,56
+            texto = texto.replace(".", "").replace(",", ".")
+        elif texto.count(".") > 1:  # separador de miles 192.770.580
+            texto = texto.replace(".", "")
+        elif "," in texto:
+            texto = texto.replace(",", ".")
+        try:
+            numero = Decimal(texto or "0")
+        except InvalidOperation as exc:
+            raise FactorError(f"{campo}: «{valor}» no es un número válido.") from exc
+    if not numero.is_finite():
+        raise FactorError(f"{campo}: el valor debe ser finito.")
+    if numero < 0:
+        raise FactorError(f"{campo}: el valor no puede ser negativo.")
+    return numero
+
+
+def redondear(valor: Decimal) -> Decimal:
+    return valor.quantize(OCHO_DECIMALES, rounding=ROUND_HALF_UP)
+
+
+def calcular_factores(montos: dict) -> dict:
+    """Recibe {columna: monto} y devuelve {columna: factor} para las 30 columnas.
+
+    Columnas sin monto se consideran cero. Lanza FactorError si el divisor es
+    cero o si el resultado incumple las reglas de validación.
+    """
+    normalizados = {}
+    for columna in COLUMNAS:
+        normalizados[columna] = a_decimal(montos.get(columna, 0), f"Monto col. {columna}")
+    divisor = sum((normalizados[c] for c in COLUMNAS_DISTRIBUCION), Decimal("0"))
+    if divisor == 0:
+        raise FactorError("La suma de los montos de las columnas 8 a 19 es cero: no se pueden calcular factores.")
+    factores = {c: redondear(normalizados[c] / divisor) for c in COLUMNAS}
+    validar_factores(factores)
+    return factores
+
+
+def validar_factores(factores: dict) -> Decimal:
+    """Valida las 30 columnas y devuelve la suma de los factores 8 a 19.
+
+    Reglas: columnas 8 a 37 completas, cada factor finito, no negativo, con
+    ocho decimales como máximo y ≤ 1, y suma 8 a 19 ≤ 1. No ajusta valores.
+    """
+    faltantes = [c for c in COLUMNAS if c not in factores]
+    if faltantes:
+        raise FactorError(f"Faltan factores de las columnas {', '.join(map(str, faltantes))}.")
+    sobrantes = [c for c in factores if c not in COLUMNAS]
+    if sobrantes:
+        raise FactorError(f"Columnas fuera del rango 8 a 37: {', '.join(map(str, sobrantes))}.")
+    for columna in COLUMNAS:
+        valor = a_decimal(factores[columna], f"Factor col. {columna}")
+        if valor != redondear(valor):
+            raise FactorError(f"Factor col. {columna}: admite como máximo 8 decimales.")
+        if valor > UNO:
+            raise FactorError(f"Factor col. {columna}: no puede ser mayor que 1.")
+        factores[columna] = valor
+    suma = sum((factores[c] for c in COLUMNAS_DISTRIBUCION), Decimal("0"))
+    if suma > UNO:
+        raise FactorError(f"La suma de los factores 8 a 19 es {formato(suma)} y no puede superar 1.")
+    return suma
+
+
+def formato(valor: Decimal) -> str:
+    """Muestra un factor con 8 decimales y coma decimal."""
+    return f"{redondear(valor):.8f}".replace(".", ",")

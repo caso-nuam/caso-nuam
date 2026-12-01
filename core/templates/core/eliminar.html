@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block ruta %}Mantenedor / Eliminar{% endblock %}
+{% block encabezado %}Confirmar eliminación{% endblock %}
+{% block contenido %}
+<section class="tarjeta" role="alertdialog" aria-labelledby="titulo-eliminar">
+  <h2 id="titulo-eliminar">¿Eliminar esta calificación local?</h2>
+  <p><strong>{{ c.instrument }}</strong> · {{ c.get_market_display }} · Ejercicio {{ c.fiscal_year }} · Fecha de pago {{ c.payment_date|date:"d-m-Y" }} · Secuencia {{ c.sequence }} · Dividendo {{ c.dividend_number }}</p>
+  <p class="tenue">Dejará de verse en el mantenedor. El registro y su estado anterior quedan en el log de auditoría. Si existe la calificación oficial del mismo evento, la grilla vuelve a mostrarla.</p>
+  <form method="post" class="acciones">
+    {% csrf_token %}
+    <button class="boton peligro" type="submit">Eliminar</button>
+    <a class="boton" href="{% url 'detalle' c.pk %}">Cancelar</a>
+  </form>
+</section>
+{% endblock %}

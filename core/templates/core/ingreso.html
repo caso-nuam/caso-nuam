@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% block ruta %}{% if existente %}Mantenedor / Modificar{% else %}Ingreso guiado /{% endif %}{% endblock %}
+{% block encabezado %}{{ titulo }}{% endblock %}
+{% block contenido %}
+{% if error %}<div class="mensaje error" role="alert">✖ {{ error }}</div>{% endif %}
+<form method="post" class="ingreso">
+  {% csrf_token %}
+  <input type="hidden" name="firma" value="{{ firma }}">
+  <section class="tarjeta">
+    <h2><span class="paso">1</span> Datos del evento</h2>
+    {% if existente %}<p class="tenue">Los campos de la llave (mercado, ejercicio, instrumento, fecha de pago, secuencia y dividendo) identifican el evento y no se modifican.</p>{% endif %}
+    <div class="campos">
+      {% for campo in datos %}
+        {% if campo.name == "isfut" %}
+        <label class="casilla">{{ campo }} {{ campo.label }}</label>
+        {% else %}
+        <div class="campo{% if campo.errors %} con-error{% endif %}">
+          <label for="{{ campo.id_for_label }}">{{ campo.label }}{% if campo.field.required and not campo.field.disabled %} *{% endif %}</label>{{ campo }}{{ campo.errors }}
+        </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2><span class="paso">2</span> Montos</h2>
+    <div class="pestanas" role="radiogroup" aria-label="Forma de ingreso">
+      <label><input type="radio" name="modo" value="montos" {% if modo == "montos" %}checked{% endif %}><span>Montos (calcula los factores)</span></label>
+      <label><input type="radio" name="modo" value="factores" {% if modo == "factores" %}checked{% endif %}><span>Factores directos (salta este paso)</span></label>
+    </div>
+    <div class="solo-montos">
+      <p class="tenue">Montos de las columnas 8 a 37; las que no aplican quedan en 0. Factor(n) = monto(n) ÷ suma de los montos 8 a 19, con 8 decimales.</p>
+      <div class="grilla-columnas">
+        {% for fila in filas %}
+        <div class="campo"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}" name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0"></div>
+        {% endfor %}
+      </div>
+      <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button></div>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2><span class="paso">3</span> Revisión de factores</h2>
+    <p class="tenue">Puede ajustar los factores antes de grabar. Al grabar se valida en el servidor: 8 decimales como máximo, cada factor ≤ 1 y suma de los factores 8 a 19 ≤ 1.</p>
+    <div class="grilla-columnas">
+      {% for fila in filas %}
+      <div class="campo"><label for="factor_{{ fila.col }}">Factor col. {{ fila.col }}</label><input class="numero" id="factor_{{ fila.col }}" name="factor_{{ fila.col }}" value="{{ fila.factor }}" inputmode="decimal" placeholder="0,00000000"></div>
+      {% endfor %}
+    </div>
+    {% if suma %}<p class="mensaje {% if error %}error{% else %}exito{% endif %} separado">Suma de factores 8 a 19 = {{ suma }}</p>{% endif %}
+    <div class="acciones separado">
+      <button class="boton solo-factores" type="submit" name="accion" value="calcular">Validar factores</button>
+      <button class="boton primario" type="submit" name="accion" value="guardar">Grabar</button>
+      <a class="boton" href="{% if existente %}{% url 'detalle' existente.pk %}{% else %}{% url 'calificaciones' %}{% endif %}">Cancelar</a>
+    </div>
+  </section>
+</form>
+{% endblock %}
