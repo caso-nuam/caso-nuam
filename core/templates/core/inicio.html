@@ -1,0 +1,14 @@
+{% extends "core/base.html" %}
+{% block ruta %}Inicio /{% endblock %}
+{% block encabezado %}Resumen de {{ user.broker.name }}{% endblock %}
+{% block contenido %}
+<div class="kpis">
+  <div class="tarjeta"><div class="kpi-etiqueta">Registros visibles</div><div class="kpi-valor">{{ total }}</div><div class="kpi-etiqueta">Oficiales + locales del corredor</div></div>
+  <div class="tarjeta"><div class="kpi-etiqueta">Ajustes locales</div><div class="kpi-valor">{{ locales }}</div><div class="kpi-etiqueta">Prioridad sobre el oficial</div></div>
+  <div class="tarjeta"><div class="kpi-etiqueta">Auditoría pendiente de entrega</div><div class="kpi-valor">{{ pendientes_auditoria }}</div><div class="kpi-etiqueta">Eventos en el outbox</div></div>
+</div>
+<div class="acciones">
+  <a class="boton primario" href="{% url 'calificaciones' %}">Ir al mantenedor</a>
+  {% if es_operador %}<a class="boton" href="{% url 'ingreso' %}">Nueva calificación</a>{% endif %}
+</div>
+{% endblock %}

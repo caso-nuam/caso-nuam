@@ -1,0 +1,53 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}NUAM · Calificaciones tributarias{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<div class="app">
+  <aside class="lateral">
+    <div class="marca">
+      <div class="marca-logo">N</div>
+      <div><div class="marca-nombre">NUAM</div><div class="marca-sub">Calificaciones tributarias</div></div>
+    </div>
+    {% with url=request.resolver_match.url_name %}
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="{% url 'inicio' %}" class="{% if url == 'inicio' %}activo{% endif %}">Inicio</a>
+      <a href="{% url 'calificaciones' %}" class="{% if url == 'calificaciones' or url == 'detalle' or url == 'modificar' or url == 'eliminar' %}activo{% endif %}">Mantenedor</a>
+      {% if es_operador %}
+      <a href="{% url 'ingreso' %}" class="{% if url == 'ingreso' %}activo{% endif %}">Ingreso guiado</a>
+      <a href="{% url 'carga' %}" class="{% if url == 'carga' or url == 'carga_detalle' %}activo{% endif %}">Carga CSV</a>
+      {% endif %}
+      {% if es_auditor %}
+      <div class="nav-seccion">CONTROL</div>
+      <a href="{% url 'historial' %}" class="{% if url == 'historial' or url == 'evento' %}activo{% endif %}">Auditoría</a>
+      {% endif %}
+    </nav>
+    {% endwith %}
+    <div class="usuario">
+      <strong>{{ user.username }}</strong>
+      {{ rol_principal }}{% if user.broker %} · {{ user.broker.name }}{% endif %}
+    </div>
+  </aside>
+  <div class="principal">
+    <header class="barra">
+      <div>
+        <div class="ruta">{% block ruta %}{% endblock %}</div>
+        <h1 class="titulo">{% block encabezado %}{% endblock %}</h1>
+      </div>
+      <div class="acciones">
+        {% block acciones %}{% endblock %}
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="boton" type="submit">Cerrar sesión</button></form>
+      </div>
+    </header>
+    <main class="contenido">
+      {% for m in messages %}<div class="mensaje {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+      {% block contenido %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>

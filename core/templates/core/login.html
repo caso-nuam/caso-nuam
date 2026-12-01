@@ -1,0 +1,22 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar · NUAM</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+  <form class="tarjeta" method="post" novalidate>
+    {% csrf_token %}
+    <div class="marca"><div class="marca-logo">N</div><div><div class="titulo">NUAM</div><div class="ruta">Mantenedor de calificaciones tributarias</div></div></div>
+    {% if form.errors %}<div class="mensaje error" role="alert">Usuario o contraseña incorrectos.</div>{% endif %}
+    <div class="campo"><label for="id_username">Usuario</label><input id="id_username" name="username" autocomplete="username" required autofocus></div>
+    <div class="campo"><label for="id_password">Contraseña</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="boton primario" type="submit">Ingresar</button>
+  </form>
+</main>
+</body>
+</html>

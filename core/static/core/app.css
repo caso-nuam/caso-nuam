@@ -1,0 +1,172 @@
+/* Guía de estilo tomada de la maqueta de Figma «NUAM · Mockup mantenedor de calificaciones»
+   (hoja de componentes). Decisión del 25/11: Figma es la referencia visual. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --fondo: #eef2f7;
+  --superficie: #ffffff;
+  --superficie-suave: #f6f8fb;
+  --borde: #dde4ee;
+  --borde-campo: #c7d3e3;
+  --linea-fila: #eef2f7;
+  --texto: #1d2433;
+  --texto-secundario: #6b7a90;
+  --texto-tenue: #98a4b5;
+  --primario: #1f63b5;
+  --primario-texto: #1f4e79;
+  --peligro: #b42318;
+  --peligro-borde: #f1b5b0;
+  --peligro-fondo: #fdf0ef;
+  --exito: #226640;
+  --exito-borde: #b7e1c6;
+  --exito-fondo: #e9f7ef;
+  --oficial-fondo: #e3ecf8;
+  --local-fondo: #dcf2e3;
+  --lateral: #14263d;
+  --lateral-activo: #24466f;
+  --lateral-texto: #c9d6e6;
+  --radio: 8px;
+  --radio-tarjeta: 12px;
+  --sombra: 0 1px 3px rgba(20, 38, 61, 0.06);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fondo);
+}
+a { color: var(--primario); }
+:focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+
+/* Estructura */
+.app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+.lateral { background: var(--lateral); color: var(--lateral-texto); padding: 22px 16px; display: flex; flex-direction: column; gap: 4px; }
+.marca { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.marca-logo { width: 34px; height: 34px; border-radius: var(--radio); background: var(--primario); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.marca-nombre { color: #fff; font-weight: 700; font-size: 17px; }
+.marca-sub { font-size: 11px; color: var(--lateral-texto); }
+.nav a { display: block; padding: 11px 12px; border-radius: var(--radio); color: var(--lateral-texto); text-decoration: none; font-size: 14px; }
+.nav a:hover { background: rgba(255, 255, 255, 0.06); }
+.nav a.activo { background: var(--lateral-activo); color: #fff; font-weight: 600; }
+.nav-seccion { font-size: 11px; font-weight: 600; letter-spacing: .04em; margin: 16px 12px 4px; opacity: .7; }
+.usuario { margin-top: auto; background: rgba(255, 255, 255, 0.06); border-radius: var(--radio); padding: 12px; font-size: 12px; }
+.usuario strong { color: #fff; display: block; font-size: 13px; }
+
+.principal { display: flex; flex-direction: column; min-width: 0; }
+.barra { background: var(--superficie); border-bottom: 1px solid var(--borde); padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ruta { font-size: 12px; color: var(--texto-secundario); }
+.titulo { font-size: 18px; font-weight: 700; margin: 0; }
+.contenido { padding: 22px 28px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Tarjetas */
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); box-shadow: var(--sombra); padding: 18px 20px; }
+.tarjeta h2 { font-size: 16px; margin: 0 0 12px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.kpi-etiqueta { color: var(--texto-secundario); font-size: 12px; }
+.kpi-valor { font-size: 24px; font-weight: 700; }
+
+/* Formularios (01 Campo de texto, 02 Numérico, 03 Desplegable, 04 Fecha) */
+.campos { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.campo { display: flex; flex-direction: column; gap: 5px; min-width: 140px; }
+.campo label { font-size: 11px; font-weight: 600; color: var(--texto-secundario); text-transform: uppercase; }
+.campo input, .campo select {
+  height: 36px; padding: 0 12px; font: inherit; color: var(--texto);
+  background: var(--superficie); border: 1px solid var(--borde-campo); border-radius: var(--radio);
+}
+.campo input::placeholder { color: var(--texto-tenue); }
+.campo input.numero { text-align: right; font-variant-numeric: tabular-nums; }
+.campo .errorlist { list-style: none; margin: 0; padding: 0; color: var(--peligro); font-size: 11px; }
+.campo.con-error input, .campo.con-error select { border-color: var(--peligro); }
+.casilla { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.casilla input { width: 16px; height: 16px; accent-color: var(--primario); }
+
+/* Botones (06 Primario, 07 Secundario, 08 Eliminación) */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 16px;
+  font: 600 13px "Inter", sans-serif; border-radius: var(--radio); border: 1px solid var(--borde-campo);
+  background: var(--superficie); color: var(--primario-texto); text-decoration: none; cursor: pointer;
+}
+.boton.primario { background: var(--primario); border-color: var(--primario); color: #fff; }
+.boton.peligro { border-color: var(--peligro-borde); color: var(--peligro); }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 09 Etiqueta de origen */
+.etiqueta { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+.etiqueta.oficial { background: var(--oficial-fondo); color: var(--primario-texto); }
+.etiqueta.local { background: var(--local-fondo); color: var(--exito); }
+
+/* 10 Pestañas */
+.pestanas { display: flex; gap: 24px; border-bottom: 1px solid var(--borde); margin-bottom: 14px; }
+.pestanas label { padding: 11px 0; color: var(--texto-secundario); cursor: pointer; }
+.pestanas input { position: absolute; opacity: 0; }
+.pestanas input:checked + span { color: var(--primario); font-weight: 600; border-bottom: 2px solid var(--primario); padding-bottom: 9px; }
+
+/* 11 Grilla */
+.tabla-contenedor { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-size: 11px; font-weight: 600; color: var(--texto-secundario); text-transform: uppercase; height: 38px; padding: 0 10px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+td { height: 46px; padding: 0 10px; border-bottom: 1px solid var(--linea-fila); white-space: nowrap; }
+td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
+.tenue { color: var(--texto-tenue); }
+.paginacion { display: flex; gap: 12px; align-items: center; margin-top: 12px; color: var(--texto-secundario); }
+
+/* 12 Mensajes de validación */
+.mensaje { padding: 10px; border-radius: var(--radio); border: 1px solid; font-weight: 500; font-size: 12px; }
+.mensaje.exito, .mensaje.info { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito); }
+.mensaje.error { background: var(--peligro-fondo); border-color: var(--peligro-borde); color: var(--peligro); }
+
+/* 13 Zona de carga y 14 tarjeta de factor */
+.zona-carga { border: 1px dashed var(--borde-campo); background: var(--superficie-suave); border-radius: var(--radio-tarjeta); padding: 24px; text-align: center; color: var(--texto-secundario); }
+.factores { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.factor { background: var(--superficie-suave); border-radius: var(--radio); padding: 8px; }
+.factor small { display: block; color: var(--texto-secundario); font-size: 10px; }
+.factor strong { font-size: 12px; font-variant-numeric: tabular-nums; }
+.grilla-columnas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+
+/* Grilla de 30 factores: columnas fijas y desplazamiento solo dentro de la tabla (clase 11) */
+.barra-grilla { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.leyenda { margin: 0; font-size: 12px; }
+.grilla { max-width: 100%; border: 1px solid var(--borde); border-radius: var(--radio); }
+.grilla th, .grilla td { background: var(--superficie); }
+.grilla thead th { background: var(--superficie-suave); }
+.grilla .fija { position: sticky; z-index: 1; }
+.grilla .f1 { left: 0; min-width: 64px; }
+.grilla .f2 { left: 64px; min-width: 150px; }
+.grilla .f3 { left: 214px; min-width: 90px; box-shadow: 1px 0 0 var(--borde); }
+.mensaje.vacio { background: var(--superficie-suave); border-color: var(--borde); color: var(--texto-secundario); text-align: center; padding: 18px; }
+.texto-peligro { color: var(--peligro); }
+td.ajustar { white-space: normal; }
+.separado { margin-top: 14px; }
+.centrado { justify-content: center; align-items: center; margin-left: auto; margin-right: auto; }
+.paso { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primario); color: #fff; font-size: 12px; margin-right: 6px; }
+.grilla-columnas .campo { min-width: 0; }
+.campo input:disabled, .campo select:disabled { background: var(--superficie-suave); color: var(--texto-secundario); }
+.ingreso { display: flex; flex-direction: column; gap: 16px; }
+.ingreso:has(input[name="modo"][value="factores"]:checked) .solo-montos { display: none; }
+.ingreso:has(input[name="modo"][value="montos"]:checked) .solo-factores { display: none; }
+code { font-size: 12px; }
+
+/* Login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login .tarjeta { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 14px; }
+.login .campo { min-width: 0; }
+
+/* Adaptación móvil (390 px) */
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; }
+  .lateral { padding: 12px 16px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  .nav-seccion, .usuario { display: none; }
+  .barra, .contenido { padding-left: 16px; padding-right: 16px; }
+  .campos { flex-direction: column; align-items: stretch; }
+  .barra { flex-wrap: wrap; }
+  .grilla-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grilla th, .grilla td { padding: 0 6px; font-size: 12px; }
+  .grilla .f1 { min-width: 44px; max-width: 44px; }
+  .grilla .f2 { left: 44px; min-width: 112px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
+  .grilla .f3 { left: 156px; min-width: 56px; }
+}
