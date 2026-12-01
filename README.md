@@ -1,6 +1,6 @@
 # caso-nuam · Mantenedor de calificaciones tributarias
 
-Proyecto Integrado TIHV43 (INACAP), Unidad 3. Mantenedor web en el que cada corredor consulta las
+Mantenedor web en el que cada corredor consulta las
 calificaciones oficiales de la Bolsa y gestiona sus propias calificaciones locales: ingreso con cálculo de
 factores a 8 decimales, modificación, eliminación, carga masiva por CSV y log de auditoría.
 
