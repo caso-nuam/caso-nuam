@@ -8,7 +8,7 @@
     {% csrf_token %}
     <div class="zona-carga">
       <strong>Suba un archivo CSV de montos o de factores</strong>
-      <p>UTF-8 · separador punto y coma (;) · fechas DD-MM-AAAA · coma o punto decimal · secuencia mayor a 10.000.<br>
+      <p>UTF-8 · separador punto y coma (;) · fechas DD-MM-AAAA · decimales con coma (el punto solo separa miles) · secuencia mayor a 10.000.<br>
         Columna <code>tipo_carga</code>: MONTOS calcula los factores; FACTORES los recibe directamente.</p>
       <div class="campo centrado"><label for="{{ formulario.archivo.id_for_label }}">{{ formulario.archivo.label }}</label>{{ formulario.archivo }}{{ formulario.archivo.errors }}</div>
       <div class="acciones centrado separado">

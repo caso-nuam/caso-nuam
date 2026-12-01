@@ -5,6 +5,7 @@ para n entre 8 y 37, redondeado al octavo decimal con ROUND_HALF_UP.
 El mismo servicio se usa en el ingreso manual y en la carga de montos.
 """
 
+import re
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 
 from .models import COLUMNAS, COLUMNAS_DISTRIBUCION
@@ -17,18 +18,28 @@ class FactorError(ValueError):
     """Error de negocio con un mensaje apto para mostrar al usuario."""
 
 
+# Formato chileno: coma decimal y punto solo como separador de miles en
+# grupos de tres (192.770.580 o 1.234,56). Un punto en otra posición se
+# rechaza con un mensaje claro en vez de adivinar si es decimal o de miles.
+MILES_CON_PUNTO = re.compile(r"\d{1,3}(\.\d{3})+(,\d+)?")
+
+
 def a_decimal(valor, campo: str = "valor") -> Decimal:
     """Convierte desde texto o número sin pasar por float."""
     if isinstance(valor, Decimal):
         numero = valor
+    elif isinstance(valor, int):
+        numero = Decimal(valor)
     else:
         texto = str(valor).strip().replace(" ", "")
-        if "," in texto and "." in texto:  # formato chileno 1.234,56
-            texto = texto.replace(".", "").replace(",", ".")
-        elif texto.count(".") > 1:  # separador de miles 192.770.580
+        if "." in texto:
+            if not MILES_CON_PUNTO.fullmatch(texto.lstrip("-")):
+                raise FactorError(
+                    f"{campo}: «{valor}» usa punto. Los decimales se escriben con coma (por ejemplo 0,52277431 "
+                    "o 1234,50); el punto solo se acepta como separador de miles (por ejemplo 192.770.580)."
+                )
             texto = texto.replace(".", "")
-        elif "," in texto:
-            texto = texto.replace(",", ".")
+        texto = texto.replace(",", ".")
         try:
             numero = Decimal(texto or "0")
         except InvalidOperation as exc:

@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from django.urls import reverse
 
-from core.calculo import FactorError, calcular_factores
+from core.calculo import FactorError, calcular_factores, formato
 from core.models import AuditEvent, Qualification
 
 from .base import CLAVE, MONTOS_HDU, Escenario
@@ -54,7 +54,7 @@ class Clase11Mantenedor(Escenario):
         firma = calculo.context["firma"]
         datos = datos_basicos(accion="guardar", firma=firma)
         factores = calcular_factores(MONTOS_HDU)
-        datos.update({f"factor_{c}": str(v) for c, v in factores.items()})
+        datos.update({f"factor_{c}": formato(v) for c, v in factores.items()})
         datos["factor_30"] = "0,05000000"  # ajuste fuera de 8 a 19
         self.client.post(reverse("ingreso"), datos)
         local = Qualification.objects.get(origin="LOCAL")
@@ -76,7 +76,7 @@ class Clase12ModificarEliminar(Escenario):
     def _post_modificar(self, **extra):
         get = self.client.get(reverse("modificar", args=[self.local.pk]))
         datos = datos_basicos(accion="guardar", firma=get.context["firma"])
-        datos.update({f"factor_{c}": f.value for c, f in ((f.position, f) for f in self.local.factors.all())})
+        datos.update({f"factor_{f.position}": formato(f.value) for f in self.local.factors.all()})
         datos.update(extra)
         return self.client.post(reverse("modificar", args=[self.local.pk]), datos)
 
@@ -156,3 +156,12 @@ class Clase12ModificarEliminar(Escenario):
         from core.access import visible_qualifications
 
         return set(visible_qualifications(self.operador_a).values_list("pk", flat=True))
+
+
+class FormatoDecimal(Escenario):
+    def test_ingreso_con_punto_decimal_no_graba_y_pide_coma(self):
+        self.client.login(username="operador_a", password=CLAVE)
+        datos = datos_basicos(accion="guardar", monto_8="192770580.50")
+        respuesta = self.client.post(reverse("ingreso"), datos)
+        self.assertContains(respuesta, "Los decimales se escriben con coma")
+        self.assertFalse(Qualification.objects.filter(origin="LOCAL").exists())

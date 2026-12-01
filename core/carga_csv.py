@@ -7,7 +7,7 @@ se crea o actualiza cada calificación según la llave única, dentro del
 corredor de la sesión y en una sola transacción.
 
 Formato: UTF-8 (con o sin BOM), separador punto y coma, fechas DD-MM-AAAA,
-coma o punto decimal. Encabezados obligatorios y en el orden de ENCABEZADO.
+coma decimal (el punto solo como separador de miles). Encabezados obligatorios y en el orden de ENCABEZADO.
 """
 
 import csv

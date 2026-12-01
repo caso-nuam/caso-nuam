@@ -36,6 +36,13 @@ class PT01EjemploHDU(SimpleTestCase):
     def test_acepta_montos_con_separador_de_miles(self):
         self.assertEqual(a_decimal("192.770.580"), Decimal("192770580"))
         self.assertEqual(a_decimal("1.234,50"), Decimal("1234.50"))
+        self.assertEqual(a_decimal("192.770"), Decimal("192770"))  # punto = miles
+        self.assertEqual(a_decimal("0,52277431"), Decimal("0.52277431"))
+
+    def test_punto_como_decimal_pide_usar_coma(self):
+        for valor in ("0.52277431", "192.77", "1.2.3", "1234.50", "1.234.5", "12.3456"):
+            with self.assertRaisesMessage(FactorError, "Los decimales se escriben con coma", msg=valor):
+                a_decimal(valor, "Monto col. 8")
 
 
 class PT02DivisorCero(SimpleTestCase):

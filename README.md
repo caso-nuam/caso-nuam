@@ -117,7 +117,10 @@ valores nunca se ajustan en silencio.
 
 ### Formato del CSV
 
-- UTF-8 (con o sin BOM), separador `;`, fechas `DD-MM-AAAA`, coma o punto decimal.
+- UTF-8 (con o sin BOM), separador `;`, fechas `DD-MM-AAAA`.
+- Decimales con coma (`0,52277431`, `48,50`). El punto solo se acepta como separador de miles en grupos de tres
+  (`192.770.580`); un número como `0.5` o `192.77` se rechaza con un mensaje que pide usar coma. La misma regla
+  rige en el ingreso manual.
 - Encabezado obligatorio y en este orden:
 
   ```
@@ -140,7 +143,7 @@ Archivos de prueba en `pruebas/`:
 ## Pruebas
 
 ```bash
-python manage.py test core      # 64 pruebas
+python manage.py test core      # 66 pruebas
 ruff check .                    # estilo y reglas de seguridad
 ```
 

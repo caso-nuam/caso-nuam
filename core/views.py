@@ -228,7 +228,11 @@ def modificar(request, pk):
     datos = DatosBasicosForm(request.POST or None, initial=inicial, bloquear_clave=True)
     factores = {f.position: f for f in calificacion.factors.all()}
     montos_ini = {
-        c: (format(factores[c].amount.normalize(), "f") if c in factores and factores[c].amount is not None else "")
+        c: (
+            format(factores[c].amount.normalize(), "f").replace(".", ",")
+            if c in factores and factores[c].amount is not None
+            else ""
+        )
         for c in COLUMNAS
     }
     factores_ini = {c: (formato(factores[c].value) if c in factores else "") for c in COLUMNAS}
