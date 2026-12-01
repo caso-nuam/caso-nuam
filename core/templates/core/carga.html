@@ -1,0 +1,41 @@
+{% extends "core/base.html" %}
+{% load static %}
+{% block ruta %}Carga CSV /{% endblock %}
+{% block encabezado %}Carga masiva de calificaciones{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="zona-carga">
+      <strong>Suba un archivo CSV de montos o de factores</strong>
+      <p>UTF-8 · separador punto y coma (;) · fechas DD-MM-AAAA · coma o punto decimal · secuencia mayor a 10.000.<br>
+        Columna <code>tipo_carga</code>: MONTOS calcula los factores; FACTORES los recibe directamente.</p>
+      <div class="campo centrado"><label for="{{ formulario.archivo.id_for_label }}">{{ formulario.archivo.label }}</label>{{ formulario.archivo }}{{ formulario.archivo.errors }}</div>
+      <div class="acciones centrado separado">
+        <button class="boton primario" type="submit">Validar y ver vista previa</button>
+        <a class="boton" href="{% static 'core/ejemplo_carga.csv' %}" download>Descargar archivo de ejemplo</a>
+      </div>
+    </div>
+  </form>
+  <p class="tenue separado">Si una fila tiene errores, el lote completo se rechaza y no se graba ninguna fila: se informa la fila, el campo y el motivo para corregir el archivo. Las filas válidas crean la calificación o actualizan la existente según la llave (ejercicio, mercado, instrumento, fecha de pago, secuencia y dividendo), siempre dentro de su corredor.</p>
+</section>
+
+{% if recientes %}
+<section class="tarjeta">
+  <h2>Cargas recientes del corredor</h2>
+  <div class="tabla-contenedor">
+    <table>
+      <thead><tr><th>Fecha</th><th>Archivo</th><th>Usuario</th><th>Estado</th><th class="numero">Válidas</th><th class="numero">Con error</th><th class="numero">Creadas</th><th class="numero">Actualizadas</th></tr></thead>
+      <tbody>
+      {% for c in recientes %}
+      <tr>
+        <td>{{ c.created_at|date:"d-m-Y H:i" }}</td><td><a href="{% url 'carga_detalle' c.pk %}">{{ c.nombre }}</a></td><td>{{ c.actor.username }}</td>
+        <td>{{ c.get_estado_display }}</td><td class="numero">{{ c.filas_ok }}</td><td class="numero">{{ c.filas_error }}</td><td class="numero">{{ c.creadas }}</td><td class="numero">{{ c.actualizadas }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

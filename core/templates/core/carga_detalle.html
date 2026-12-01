@@ -1,0 +1,58 @@
+{% extends "core/base.html" %}
+{% load nuam %}
+{% block ruta %}Carga CSV / Vista previa{% endblock %}
+{% block encabezado %}{{ carga.nombre }}{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <div class="kpis">
+    <div><div class="kpi-etiqueta">Filas válidas</div><div class="kpi-valor">{{ carga.filas_ok }}</div></div>
+    <div><div class="kpi-etiqueta">Filas con error</div><div class="kpi-valor {% if carga.filas_error %}texto-peligro{% endif %}">{{ carga.filas_error }}</div></div>
+    <div><div class="kpi-etiqueta">Estado</div><div class="kpi-valor">{{ carga.get_estado_display }}</div></div>
+  </div>
+  <p class="tenue">Subido el {{ carga.created_at|date:"d-m-Y H:i" }} por {{ carga.actor.username }} · {{ carga.tamano }} bytes · SHA-256 <code>{{ carga.sha256|truncatechars:20 }}</code></p>
+
+  {% if carga.estado == "RECHAZADA" %}
+  <div class="mensaje error" role="alert">El lote se rechaza completo: corrija las filas indicadas y vuelva a subir el archivo. No se grabó ninguna fila.</div>
+  {% elif carga.estado == "PREVISTA" %}
+  <form method="post" class="acciones separado">
+    {% csrf_token %}
+    <button class="boton primario" type="submit">Grabar {{ carga.filas_ok }} fila{{ carga.filas_ok|pluralize }}</button>
+    <a class="boton" href="{% url 'carga' %}">Cancelar</a>
+  </form>
+  {% else %}
+  <div class="mensaje exito">Carga confirmada el {{ carga.confirmed_at|date:"d-m-Y H:i" }}: {{ carga.creadas }} creadas y {{ carga.actualizadas }} actualizadas.</div>
+  {% endif %}
+</section>
+
+{% if carga.errores %}
+<section class="tarjeta">
+  <h2>Errores por fila</h2>
+  <div class="tabla-contenedor">
+    <table>
+      <thead><tr><th class="numero">Fila</th><th>Campo</th><th>Motivo</th></tr></thead>
+      <tbody>{% for e in carga.errores %}<tr><td class="numero">{{ e.fila }}</td><td>{{ e.campo }}</td><td class="ajustar">{{ e.motivo }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if validas %}
+<section class="tarjeta">
+  <h2>Filas válidas</h2>
+  <div class="tabla-contenedor">
+    <table>
+      <thead><tr><th class="numero">Fila</th><th>Operación</th><th>Tipo</th><th>Ejer.</th><th>Mercado</th><th>Instrumento</th><th>Fecha pago</th><th class="numero">Secuencia</th><th class="numero">F8</th><th class="numero">F9</th><th class="numero">F11</th></tr></thead>
+      <tbody>
+      {% for v in validas %}
+      <tr>
+        <td class="numero">{{ v.fila }}</td><td>{{ v.operacion }}</td><td>{{ v.tipo }}</td><td>{{ v.datos.fiscal_year }}</td><td>{{ v.datos.market }}</td>
+        <td>{{ v.datos.instrument }}</td><td>{{ v.datos.payment_date|date:"d-m-Y" }}</td><td class="numero">{{ v.datos.sequence }}</td>
+        <td class="numero">{{ v.factores.8|factor }}</td><td class="numero">{{ v.factores.9|factor }}</td><td class="numero">{{ v.factores.11|factor }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
