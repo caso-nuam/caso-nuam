@@ -20,7 +20,8 @@ Todos los datos del repositorio son ficticios.
 | psycopg | 3.3.9 |
 | Argon2 (argon2-cffi) | 25.1.0 |
 
-Sin variables de PostgreSQL, la aplicación usa SQLite local: solo para pruebas rápidas y demostración.
+Si `POSTGRES_DB` queda vacío en `.env`, la aplicación usa SQLite local (`db.sqlite3`): solo para pruebas rápidas y
+demostración. Para eso basta con dejar la línea como `POSTGRES_DB=` y omitir el paso 2.
 
 ## Instalación desde cero
 
@@ -87,7 +88,7 @@ python manage.py seed_demo --password "<clave>"
 | `consultor_a` | Consultor | Corredor A | Solo consultar |
 | `auditor_a` | Auditor | Corredor A | Consultar y revisar el log de auditoría |
 | `operador_b` | Operador | Corredor B | Lo mismo que `operador_a`, solo en su corredor |
-| `admin_tecnico` | Administrador técnico | — | Solo `/admin/` (cuentas); sin acceso a datos de negocio |
+| `admin_tecnico` | Administrador técnico | — | Solo `/admin/`: crear y editar cuentas, asignar rol (grupo) y corredor, y gestionar corredores. No borra cuentas (se desactivan), no puede darse superusuario y no ve calificaciones ni el log |
 
 También crea una calificación oficial (`INSTR-A`) con los factores del ejemplo del HDU.
 
@@ -139,7 +140,7 @@ Archivos de prueba en `pruebas/`:
 ## Pruebas
 
 ```bash
-python manage.py test core      # 58 pruebas
+python manage.py test core      # 64 pruebas
 ruff check .                    # estilo y reglas de seguridad
 ```
 
@@ -153,6 +154,7 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_mantenedor_y_edicion.py` | Casos de la clase 11 y casos 1 a 3 de la clase 12 |
 | `test_carga_csv.py` | Casos 4 a 6 de la clase 12, PT-04, PT-05 y PT-08 |
 | `test_auditoria.py` | Entrega idempotente del log a MongoDB |
+| `test_admin_tecnico.py` | Gestión de cuentas por el administrador técnico, sin escalamiento ni acceso de negocio |
 
 ## Log de auditoría en MongoDB Atlas (opcional)
 
