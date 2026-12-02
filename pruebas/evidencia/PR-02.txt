@@ -1,0 +1,4 @@
+PT-11b · Grilla /calificaciones/ con 20 usuarios concurrentes, 500 peticiones
+Mediana: 0.625 s · p95: 1.200 s · máximo: 1.497 s
+Errores (HTTP distinto de 200): 0 de 500 (0.0 %)
+Duración de la prueba: 17.0 s · meta de la U2: p95 ≤ 2 s y error < 1 %

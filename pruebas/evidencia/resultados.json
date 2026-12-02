@@ -1,0 +1,93 @@
+[
+  {
+    "id": "PF-01",
+    "obtenido": "Factores calculados: F8 = 0,52277431, F9 = 0,17400052, F11 = 0,30322517, F25 = 0,19335488, F30 = 0,04294924; suma 8 a 19 = 1,00000000. Al grabar abrió el detalle de la calificación #2: «Calificación grabada y registrada en el log de auditoría. | Suma de factores 8–19 = 1,00000000 ≤ 1 · 8 decimales con ROUND_HALF_UP».",
+    "hora": "01-12-2026 23:04:43",
+    "id_a": 2
+  },
+  {
+    "id": "PF-02",
+    "obtenido": "Permaneció en el formulario y mostró: «✖ La suma de los factores 8 a 19 es 1,10000000 y no puede superar 1. | Suma de factores 8 a 19 = 1,10000000».",
+    "hora": "01-12-2026 23:04:44"
+  },
+  {
+    "id": "PF-03",
+    "obtenido": "El navegador no envió el formulario (validación del campo): «Value must be greater than or equal to 10001.». ¿Sigue en el ingreso?: sí.",
+    "hora": "01-12-2026 23:04:45"
+  },
+  {
+    "id": "PS-06",
+    "obtenido": "Sin el límite del navegador, el servidor respondió: «✖ Revise los campos marcados en el paso 1. | Debe ser mayor a 10.000.» y junto al campo: «Debe ser mayor a 10.000.». No se grabó QA-SEC.",
+    "hora": "01-12-2026 23:04:46"
+  },
+  {
+    "id": "PF-04",
+    "obtenido": "Segundo ingreso con la misma llave: «✖ Ya existe una calificación local con la misma llave para su corredor.».",
+    "hora": "01-12-2026 23:04:47"
+  },
+  {
+    "id": "PF-05",
+    "obtenido": "Montos solo fuera de 8 a 19: «✖ La suma de los montos de las columnas 8 a 19 es cero: no se pueden calcular factores.».",
+    "hora": "01-12-2026 23:04:48"
+  },
+  {
+    "id": "PF-06",
+    "obtenido": "Monto con punto decimal: «✖ Monto col. 8: «192770580.50» usa punto. Los decimales se escriben con coma (por ejemplo 0,52277431 o 1234,50); el punto solo se acepta como separador de miles (por ejemplo 192.770.580).».",
+    "hora": "01-12-2026 23:04:49"
+  },
+  {
+    "id": "PF-07",
+    "obtenido": "Factor 9 recalculado a 0,29642325. Última modificación en el detalle: «01-12-2026 23:04» (antes: «01-12-2026 23:04»). Evento del log: «01-12-2026 23:04:50 · operador_a · vía Manual»; filas antes → después: F9 0.17400052 0.29642325; M9 64161878.00 128323756.00.",
+    "hora": "01-12-2026 23:04:52"
+  },
+  {
+    "id": "PF-08",
+    "obtenido": "Pidió confirmación; tras confirmar mostró «Calificación QA-BORRAR (secuencia 10005) eliminada. Queda en el log de auditoría.». ¿Sigue en la grilla?: no.",
+    "hora": "01-12-2026 23:04:54"
+  },
+  {
+    "id": "PF-09",
+    "obtenido": "Vista previa con 3 filas válidas; al grabar: «Carga confirmada: 3 calificaciones creadas y 0 actualizadas con vía «Archivo». | Carga confirmada el 01-12-2026 23:04: 3 creadas y 0 actualizadas.». Calificaciones con vía «Archivo» en la grilla: 3.",
+    "hora": "01-12-2026 23:04:56"
+  },
+  {
+    "id": "PF-10",
+    "obtenido": "Vista previa: Filas válidas 19 Filas con error 14 Estado Rechazada. Tabla de errores con 14 filas (fila, campo y motivo). Botón de grabar disponible: no. «El lote se rechaza completo: corrija las filas indicadas y vuelva a subir el archivo. No se grabó ninguna fila.».",
+    "hora": "01-12-2026 23:04:57"
+  },
+  {
+    "id": "PF-11",
+    "obtenido": "Segunda carga del mismo archivo. Operaciones en la vista previa: Actualizar Actualizar Actualizar. Resultado: «Carga confirmada: 0 calificaciones creadas y 3 actualizadas con vía «Archivo». | Carga confirmada el 01-12-2026 23:04: 0 creadas y 3 actualizadas.».",
+    "hora": "01-12-2026 23:04:58"
+  },
+  {
+    "id": "PI-01",
+    "obtenido": "CSV de 19 filas → «Carga confirmada: 16 calificaciones creadas y 3 actualizadas con vía «Archivo». | Carga confirmada el 01-12-2026 23:04: 16 creadas y 3 actualizadas.». La grilla filtrada por «VINA» muestra 2 fila(s). El log del auditor lista 25 eventos de carga en pantalla. Duración del flujo: 2.9 s.",
+    "hora": "01-12-2026 23:05:01"
+  },
+  {
+    "id": "PS-01",
+    "obtenido": "Corredor B por URL: {'/calificaciones/2/': 404, '/calificaciones/2/modificar/': 404, '/calificaciones/2/eliminar/': 404, 'POST eliminar': 404}. Luego el corredor A abre su calificación: HTTP 200.",
+    "hora": "01-12-2026 23:05:03"
+  },
+  {
+    "id": "PS-02",
+    "obtenido": "Grilla del corredor B: no muestra QA-HDU del corredor A.",
+    "hora": "01-12-2026 23:05:05"
+  },
+  {
+    "id": "PS-03",
+    "obtenido": "Respuestas: {'consultor /ingreso/': 403, 'consultor /carga/': 403, 'técnico /calificaciones/': 403, 'técnico /admin/core/auditevent/': 403, 'técnico /admin/core/user/': 200, 'anónimo /calificaciones/': 'redirige a /login/?next=/calificaciones/'}.",
+    "hora": "01-12-2026 23:05:08"
+  },
+  {
+    "id": "PS-04",
+    "obtenido": "Excel o binario renombrado a .csv: «Archivo rechazado: El archivo no es un CSV de texto (parece un Excel u otro binario renombrado).». La fórmula =HYPERLINK del CSV de prueba se rechaza en la fila 22 (ver PF-10).",
+    "hora": "01-12-2026 23:05:10"
+  },
+  {
+    "id": "PS-05",
+    "obtenido": "Campos de la llave habilitados y alterados desde F12 (instrumento, secuencia y corredor): el detalle quedó así: Calificación grabada y registrada en el log de auditoría. Local · prioriza sobre el oficial Acciones · Ejercicio 2026 · Fecha de pago 15-05-2026 · Secuencia 10001 · Dividendo 1 · Vía Manual ISFUT/ISIFT: No · Valor histórico: 0,00 · …",
+    "hora": "01-12-2026 23:05:11"
+  }
+]

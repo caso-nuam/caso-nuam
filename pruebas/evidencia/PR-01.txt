@@ -1,0 +1,5 @@
+PT-11a · Carga de 1000 filas por HTTP (162 KB)
+Validación y vista previa: 0.77 s (filas válidas: 1000)
+Confirmación (grabado en una transacción): 5.36 s
+Total: 6.13 s · meta de la U2: ≤ 30 s
+Resultado de la aplicación: 1000 calificaciones creadas y 0 actualizadas con vía «Archivo».

@@ -159,6 +159,21 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_auditoria.py` | Entrega idempotente del log a MongoDB |
 | `test_admin_tecnico.py` | Gestión de cuentas por el administrador técnico, sin escalamiento ni acceso de negocio |
 
+### Matriz de pruebas de la EVA 3
+
+La matriz con resultado esperado, resultado obtenido y evidencia está en
+[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 24 casos funcionales, de integración, seguridad,
+rendimiento, respaldo, compatibilidad y usabilidad, con una captura por caso en `pruebas/evidencia/`. Los
+defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md) y el guion de la demostración
+en [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md).
+
+| Script | Para qué |
+|---|---|
+| `pruebas/ejecutar_matriz.py` | Ejecuta en el navegador los casos funcionales, de integración y de seguridad y guarda la evidencia |
+| `pruebas/rendimiento.py` | PT-11: carga de un CSV de 1.000 filas y consulta con 20 usuarios concurrentes |
+| `pruebas/poblar_volumen.py` | Completa 10.000 calificaciones ficticias para la prueba de consulta (solo bases de prueba) |
+| `pruebas/respaldo_restauracion.sh` | PT-09: respaldo, restauración en una base aislada y comparación |
+
 ## Log de auditoría en MongoDB Atlas (opcional)
 
 Cada cambio guarda su evento en PostgreSQL en la misma transacción (outbox). Con `MONGODB_URI` configurada,
@@ -193,5 +208,6 @@ core/
   views.py           vistas
   templates/ static/ interfaz (guía de estilo de la maqueta Figma)
   tests/             pruebas automatizadas
-pruebas/             archivos CSV de prueba
+pruebas/             CSV de prueba, matriz, defectos, scripts y evidencia de la EVA 3
+docs/                guion de la demostración
 ```

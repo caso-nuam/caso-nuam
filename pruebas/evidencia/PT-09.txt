@@ -1,0 +1,24 @@
+PT-09 · Respaldo de «nuam_eva3» y restauración en «nuam_eva3_restaurada» (01-12-2026 23:06:32)
+Archivo de respaldo: 1.2M · respaldo + restauración: 1 s
+
+Origen:
+calificaciones = 10000
+calificaciones vigentes = 9999
+cargas CSV = 5
+eventos de auditoría = 1030
+factores = 300000
+huella de llaves y factores = 3797586b6a55fb25ec6e6b2fa3bf2981
+suma de factores = 12193.21114453
+usuarios = 5
+
+Copia restaurada:
+calificaciones = 10000
+calificaciones vigentes = 9999
+cargas CSV = 5
+eventos de auditoría = 1030
+factores = 300000
+huella de llaves y factores = 3797586b6a55fb25ec6e6b2fa3bf2981
+suma de factores = 12193.21114453
+usuarios = 5
+
+Resultado: las cantidades, la suma de factores y la huella de llaves coinciden.
