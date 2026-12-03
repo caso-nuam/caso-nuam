@@ -82,3 +82,13 @@ class PT03Limites(SimpleTestCase):
         del f[37]
         with self.assertRaisesMessage(FactorError, "Faltan factores"):
             validar_factores(f)
+
+
+class D01MontosFueraDeCapacidad(SimpleTestCase):
+    def test_monto_de_17_digitos_enteros_se_rechaza_con_mensaje(self):
+        with self.assertRaisesMessage(FactorError, "Monto col. 8: supera el máximo permitido"):
+            calcular_factores({8: "12345678901234567", 9: 1000})
+
+    def test_monto_de_16_digitos_enteros_se_acepta(self):
+        factores = calcular_factores({8: "1234567890123456", 9: "1234567890123456"})
+        self.assertEqual(factores[8], Decimal("0.50000000"))

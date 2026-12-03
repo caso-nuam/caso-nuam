@@ -165,3 +165,19 @@ class FormatoDecimal(Escenario):
         respuesta = self.client.post(reverse("ingreso"), datos)
         self.assertContains(respuesta, "Los decimales se escriben con coma")
         self.assertFalse(Qualification.objects.filter(origin="LOCAL").exists())
+
+
+class D01MontoGrande(Escenario):
+    """D-01: un monto de 20 dígitos daba error 500; ahora informa y no graba."""
+
+    def test_ingreso_con_monto_de_20_digitos_responde_200_con_mensaje(self):
+        from core.models import AuditEvent
+
+        self.client.login(username="operador_a", password=CLAVE)
+        respuesta = self.client.post(
+            reverse("ingreso"), datos_basicos(accion="guardar", monto_8="99999999999999999999")
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "supera el máximo permitido")
+        self.assertFalse(Qualification.objects.filter(origin="LOCAL").exists())
+        self.assertEqual(AuditEvent.objects.count(), 0)
