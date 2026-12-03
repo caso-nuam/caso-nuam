@@ -6,12 +6,14 @@ El mismo servicio se usa en el ingreso manual y en la carga de montos.
 """
 
 import re
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal, InvalidOperation
 
 from .models import COLUMNAS, COLUMNAS_DISTRIBUCION
 
 OCHO_DECIMALES = Decimal("0.00000001")
 UNO = Decimal("1")
+# Capacidad del monto en la base (Factor.amount): 16 dígitos enteros (D-01).
+MAX_ENTEROS_MONTO = 16
 
 
 class FactorError(ValueError):
@@ -51,6 +53,21 @@ def a_decimal(valor, campo: str = "valor") -> Decimal:
     return numero
 
 
+def validar_monto(numero: Decimal, campo: str) -> Decimal:
+    """D-01: rechaza un monto que no cabe en la base antes de intentar grabarlo.
+
+    Sin esta validación, un monto de más de 16 dígitos enteros llegaba al
+    guardado y producía un error 500.
+    """
+    entero = abs(numero).to_integral_value(rounding=ROUND_DOWN)
+    digitos = len(entero.as_tuple().digits) if entero else 0
+    if digitos > MAX_ENTEROS_MONTO:
+        raise FactorError(
+            f"{campo}: supera el máximo permitido. Ingrese un monto de hasta {MAX_ENTEROS_MONTO} dígitos enteros."
+        )
+    return numero
+
+
 def redondear(valor: Decimal) -> Decimal:
     return valor.quantize(OCHO_DECIMALES, rounding=ROUND_HALF_UP)
 
@@ -63,7 +80,8 @@ def calcular_factores(montos: dict) -> dict:
     """
     normalizados = {}
     for columna in COLUMNAS:
-        normalizados[columna] = a_decimal(montos.get(columna, 0), f"Monto col. {columna}")
+        campo = f"Monto col. {columna}"
+        normalizados[columna] = validar_monto(a_decimal(montos.get(columna, 0), campo), campo)
     divisor = sum((normalizados[c] for c in COLUMNAS_DISTRIBUCION), Decimal("0"))
     if divisor == 0:
         raise FactorError("La suma de los montos de las columnas 8 a 19 es cero: no se pueden calcular factores.")
