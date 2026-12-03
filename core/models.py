@@ -192,6 +192,7 @@ class AuditEvent(models.Model):
         MODIFICACION = "MODIFICACION", "Modificación"
         ELIMINACION = "ELIMINACION", "Eliminación"
         CARGA = "CARGA", "Carga masiva"
+        DENEGADO = "DENEGADO", "Acceso denegado"
 
     event_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     broker = models.ForeignKey(Broker, on_delete=models.PROTECT, null=True, related_name="audit_events")

@@ -55,3 +55,36 @@ class PT07Roles(Escenario):
         self.a.save()
         self.client.login(username="operador_a", password=CLAVE)
         self.assertEqual(self.client.get(reverse("inicio")).status_code, 403)
+
+
+class AccesoDenegadoRegistrado(Escenario):
+    """Guía EVA 3, paso 8: el intento por URL se rechaza y queda registrado."""
+
+    def test_id_ajeno_por_url_queda_en_el_log(self):
+        from core.models import AuditEvent
+
+        local_a = self.calificacion(self.a, Qualification.Origin.LOCAL, sequence=10001)
+        self.client.login(username="operador_b", password=CLAVE)
+        for ruta in ("detalle", "modificar", "eliminar"):
+            self.assertEqual(self.client.get(reverse(ruta, args=[local_a.pk])).status_code, 404)
+        eventos = AuditEvent.objects.filter(action=AuditEvent.Action.DENEGADO)
+        self.assertEqual(eventos.count(), 3)
+        evento = eventos.first()
+        self.assertEqual((evento.actor, evento.broker, evento.record_id), (self.operador_b, self.b, str(local_a.pk)))
+        self.assertIn("ruta", evento.changes)
+        self.assertNotIn("instrument", str(evento.changes))  # no expone datos del registro ajeno
+
+    def test_rol_sin_permiso_queda_en_el_log(self):
+        from core.models import AuditEvent
+
+        self.client.login(username="consultor_a", password=CLAVE)
+        self.assertEqual(self.client.get(reverse("ingreso")).status_code, 403)
+        evento = AuditEvent.objects.get(action=AuditEvent.Action.DENEGADO)
+        self.assertEqual(evento.changes["ruta"], reverse("ingreso"))
+
+    def test_el_auditor_ve_el_intento(self):
+        local_b = self.calificacion(self.b, Qualification.Origin.LOCAL, sequence=10001)
+        self.client.login(username="operador_a", password=CLAVE)
+        self.client.get(reverse("detalle", args=[local_b.pk]))
+        self.client.login(username="auditor_a", password=CLAVE)
+        self.assertContains(self.client.get(reverse("historial")), "Acceso denegado")
