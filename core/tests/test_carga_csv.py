@@ -148,3 +148,15 @@ class D01MontoGrandeEnCsv(Escenario):
         self.assertEqual(carga.estado, CargaArchivo.Estado.RECHAZADA)
         self.assertIn("supera el máximo permitido", carga.errores[0]["motivo"])
         self.assertEqual(carga.errores[0]["fila"], 2)
+
+
+class D05DecimalesEnCsv(Escenario):
+    def test_monto_con_3_decimales_en_csv_se_informa_por_fila(self):
+        self.client.login(username="operador_a", password=CLAVE)
+        celdas = LINEAS[1].split(";")
+        celdas[9] = "100,555"  # columna c8
+        contenido = (LINEAS[0] + "\n" + ";".join(celdas) + "\n").encode()
+        self.client.post(reverse("carga"), {"archivo": SimpleUploadedFile("decimales.csv", contenido, "text/csv")})
+        carga = CargaArchivo.objects.get()
+        self.assertEqual(carga.estado, CargaArchivo.Estado.RECHAZADA)
+        self.assertIn("c8: admite como máximo 2 decimales", carga.errores[0]["motivo"])

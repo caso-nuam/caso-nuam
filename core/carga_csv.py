@@ -19,7 +19,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
-from .calculo import FactorError, a_decimal, calcular_factores, validar_factores
+from .calculo import FactorError, a_decimal, calcular_factores, validar_decimales_ingreso, validar_factores
 from .forms import DatosBasicosForm
 from .models import COLUMNAS, CargaArchivo, Qualification
 from .servicios import CAMPOS_CLAVE, crear_local, modificar_local
@@ -148,7 +148,7 @@ def validar_fila(numero: int, fila: list[str]) -> FilaValida:
     valores = {c: celdas[f"c{c}"] or "0" for c in COLUMNAS}
     try:
         if tipo == "MONTOS":
-            montos = {c: a_decimal(v, f"c{c}") for c, v in valores.items()}
+            montos = {c: validar_decimales_ingreso(a_decimal(v, f"c{c}"), f"c{c}") for c, v in valores.items()}
             factores = calcular_factores(montos)
         else:
             montos = None

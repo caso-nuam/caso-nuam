@@ -29,10 +29,10 @@
       <label><input type="radio" name="modo" value="factores" {% if modo == "factores" %}checked{% endif %}><span>Factores directos (salta este paso)</span></label>
     </div>
     <div class="solo-montos">
-      <p class="tenue">Montos de las columnas 8 a 37; las que no aplican quedan en 0. Factor(n) = monto(n) ÷ suma de los montos 8 a 19, con 8 decimales.</p>
+      <p class="tenue">Montos de las columnas 8 a 37; las que no aplican quedan en 0. Factor(n) = monto(n) ÷ suma de los montos 8 a 19, con 8 decimales. <strong>Montos con coma decimal y máximo 2 decimales</strong> (por ejemplo 1.234,56).</p>
       <div class="grilla-columnas">
         {% for fila in filas %}
-        <div class="campo"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}" name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0"></div>
+        <div class="campo"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}" name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="[0-9.]*(,[0-9]{1,2})?" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
         {% endfor %}
       </div>
       <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button></div>
