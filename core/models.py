@@ -162,6 +162,23 @@ class Factor(models.Model):
         return f"F{self.position} = {self.value}"
 
 
+class AuditEventQuerySet(models.QuerySet):
+    """D-02: las operaciones masivas también respetan el «solo inserción».
+
+    ``update()`` solo puede marcar la entrega a MongoDB (``delivered_at``) y
+    ``delete()`` siempre se rechaza. En PostgreSQL, además, un disparador de
+    la base bloquea cualquier UPDATE o DELETE que venga de otro camino.
+    """
+
+    def update(self, **kwargs):
+        if set(kwargs) - {"delivered_at"}:
+            raise PermissionError("El log de auditoría es de solo inserción.")
+        return super().update(**kwargs)
+
+    def delete(self):
+        raise PermissionError("El log de auditoría es de solo inserción.")
+
+
 class AuditEvent(models.Model):
     """Log de auditoría y outbox relacional.
 
@@ -185,6 +202,8 @@ class AuditEvent(models.Model):
     source = models.CharField("vía", max_length=8, choices=Qualification.Source.choices)
     changes = models.JSONField("cambios", default=dict)
     delivered_at = models.DateTimeField(null=True, blank=True)
+
+    objects = AuditEventQuerySet.as_manager()
 
     class Meta:
         verbose_name = "evento de auditoría"
