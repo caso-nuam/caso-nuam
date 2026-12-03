@@ -93,7 +93,12 @@ def leer_filas(contenido: bytes) -> list[tuple[int, list[str]]]:
         detalle = f" Faltan: {', '.join(faltan[:5])}." if faltan else " Revise el orden de las columnas."
         raise ArchivoInvalido("Los encabezados no coinciden con el formato de carga." + detalle)
     filas = []
-    for numero, fila in enumerate(lector, start=2):  # la fila 1 es el encabezado, como en Excel
+    # D-06: el número informado es la línea del archivo donde empieza el
+    # registro (la 1 es el encabezado), aunque una celda entre comillas
+    # traiga saltos de línea y el registro ocupe varias líneas.
+    ultima_linea = lector.line_num
+    for fila in lector:
+        numero, ultima_linea = ultima_linea + 1, lector.line_num
         if not any(celda.strip() for celda in fila):
             continue
         filas.append((numero, fila))
