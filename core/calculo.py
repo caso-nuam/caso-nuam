@@ -12,8 +12,12 @@ from .models import COLUMNAS, COLUMNAS_DISTRIBUCION
 
 OCHO_DECIMALES = Decimal("0.00000001")
 UNO = Decimal("1")
-# Capacidad del monto en la base (Factor.amount): 16 dígitos enteros (D-01).
+# Capacidad del monto en la base (Factor.amount): 16 dígitos enteros (D-01)
+# y 8 decimales, para guardar exactamente el monto usado en el cálculo (D-05).
 MAX_ENTEROS_MONTO = 16
+MAX_DECIMALES_MONTO = 8
+# Regla de ingreso para el usuario (pantalla y CSV): máximo 2 decimales (D-05).
+MAX_DECIMALES_INGRESO = 2
 
 
 class FactorError(ValueError):
@@ -64,6 +68,23 @@ def validar_monto(numero: Decimal, campo: str) -> Decimal:
     if digitos > MAX_ENTEROS_MONTO:
         raise FactorError(
             f"{campo}: supera el máximo permitido. Ingrese un monto de hasta {MAX_ENTEROS_MONTO} dígitos enteros."
+        )
+    if numero.as_tuple().exponent < -MAX_DECIMALES_MONTO:
+        raise FactorError(f"{campo}: admite como máximo {MAX_DECIMALES_MONTO} decimales.")
+    return numero
+
+
+def validar_decimales_ingreso(numero: Decimal, campo: str) -> Decimal:
+    """D-05: el usuario ingresa montos con 2 decimales como máximo.
+
+    Se aplica en la pantalla de ingreso y en la carga CSV, y bloquea el
+    cálculo y el grabado hasta que se corrija. La base admite más decimales
+    para que el monto guardado sea exactamente el usado en el cálculo.
+    """
+    if numero.as_tuple().exponent < -MAX_DECIMALES_INGRESO:
+        raise FactorError(
+            f"{campo}: admite como máximo {MAX_DECIMALES_INGRESO} decimales (por ejemplo 1.234,56). "
+            "Corrija el monto para poder calcular y grabar."
         )
     return numero
 
