@@ -135,3 +135,16 @@ class CargaCSV(Escenario):
     def test_consultor_no_carga(self):
         self.client.login(username="consultor_a", password=CLAVE)
         self.assertEqual(self.client.get(reverse("carga")).status_code, 403)
+
+
+class D01MontoGrandeEnCsv(Escenario):
+    def test_la_fila_con_monto_gigante_se_informa_en_la_vista_previa(self):
+        self.client.login(username="operador_a", password=CLAVE)
+        celdas = LINEAS[1].split(";")
+        celdas[9] = "99999999999999999999"  # columna c8
+        contenido = (LINEAS[0] + "\n" + ";".join(celdas) + "\n").encode()
+        self.client.post(reverse("carga"), {"archivo": SimpleUploadedFile("grande.csv", contenido, "text/csv")})
+        carga = CargaArchivo.objects.get()
+        self.assertEqual(carga.estado, CargaArchivo.Estado.RECHAZADA)
+        self.assertIn("supera el máximo permitido", carga.errores[0]["motivo"])
+        self.assertEqual(carga.errores[0]["fila"], 2)
