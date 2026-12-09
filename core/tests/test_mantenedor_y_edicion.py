@@ -199,7 +199,7 @@ class D05DecimalesDelMonto(Escenario):
     def test_la_pantalla_avisa_el_formato_y_lo_valida_en_el_navegador(self):
         respuesta = self.client.get(reverse("ingreso"))
         self.assertContains(respuesta, "máximo 2 decimales")
-        self.assertContains(respuesta, 'pattern="[0-9.]*(,[0-9]{1,2})?"')
+        self.assertContains(respuesta, 'pattern="\\s*[0-9.]*(,[0-9]{1,2})?\\s*"')
 
     def test_monto_con_2_decimales_se_graba_igual_que_se_calculo(self):
         self.client.post(reverse("ingreso"), datos_basicos(accion="guardar", monto_8="100,55"))
