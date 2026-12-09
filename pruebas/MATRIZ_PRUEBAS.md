@@ -50,6 +50,7 @@ columna «Ejecutó» antes de la EVA 3.
 | PS-05 | Seguridad | Alterar la llave y el corredor desde F12 al modificar | El servidor ignora los valores alterados | Se habilitaron y cambiaron instrumento, secuencia y corredor: la calificación siguió como QA-HDU, secuencia 10001, corredor A; no existe ninguna con ALTERADO-F12 | Aprobado | PS-05.png | Script |
 | PS-06 | Seguridad | Quitar desde F12 el mínimo de la secuencia | El servidor rechaza la secuencia 9.999 | «Revise los campos marcados en el paso 1» y junto al campo «Debe ser mayor a 10.000»; no se grabó | Aprobado | PS-06.png | Script |
 | PS-07 | Seguridad | Fuerza bruta: 5 contraseñas equivocadas para `operador_a` y luego la correcta (observación 2.1.5.10) | Al 5.º fallo se bloquea 15 minutos por cuenta e IP; la clave correcta no entra mientras dure; el administrador técnico puede levantarlo | 09-12-2026: al 5.º intento, HTTP 429 con «Acceso bloqueado temporalmente por demasiados intentos fallidos.»; con la clave correcta siguió bloqueado; `admin_tecnico` vio el registro en Axes › Access attempts, lo borró y `operador_a` entró | Aprobado | PS-07a.png, PS-07b.png | Script |
+| PS-08 | Seguridad | Encabezados de seguridad y escaneo OWASP ZAP 2.16.1 en modo producción (`DJANGO_DEBUG=0`), sin sesión (NUAM-57) | Todas las páginas envían Content-Security-Policy; la cookie `csrftoken` es HttpOnly; ZAP sin alertas altas ni medias | 09-12-2026: CSP en todas las respuestas y sin errores de CSP en la consola al recorrer inicio, mantenedor, ingreso, carga, auditoría y administración; `csrftoken` con HttpOnly. ZAP: 0 altas, 0 medias, 2 bajas del servidor de desarrollo (`Server` y un estático sin `X-Content-Type-Options`), antes 1 media y 3 bajas | Aprobado | PS-08-zap.png, PS-08-zap.html | Script |
 | PR-01 | Rendimiento | Importar un CSV de 1.000 filas (PT-11a) | ≤ 30 s, sin parciales (meta de la U2) | Validación 0,77 s + grabado 5,36 s = 6,13 s; 1.000 creadas | Aprobado | PR-01.txt | Script |
 | PR-02 | Rendimiento | Grilla con 10.000 calificaciones y 20 usuarios concurrentes (PT-11b) | p95 ≤ 2 s y error < 1 % (meta de la U2) | 500 peticiones: mediana 0,625 s, p95 1,200 s, máximo 1,497 s, 0 errores | Aprobado | PR-02.txt | Script |
 | PT-09 | Respaldo | Respaldar, restaurar en base aislada y comparar | Cantidades, suma de factores y huella de llaves iguales | 10.000 calificaciones, 300.000 factores, 1.030 eventos, suma 12193,21114453 y misma huella MD5 en origen y copia (1 s) | Aprobado | PT-09.txt | Script |
@@ -64,14 +65,14 @@ columna «Ejecutó» antes de la EVA 3.
 |---|---|---|---|---|---|
 | Funcionales | 12 | 12 | 0 | 0 | 0 |
 | Integración | 1 | 1 | 0 | 0 | 0 |
-| Seguridad | 7 | 7 | 0 | 0 | 0 |
+| Seguridad | 8 | 8 | 0 | 0 | 0 |
 | Rendimiento | 2 | 2 | 0 | 0 | 0 |
 | Respaldo | 1 | 1 | 0 | 0 | 0 |
 | Compatibilidad | 1 | 0 | 1 | 0 | 0 |
 | Usabilidad | 1 | 0 | 0 | 1 | 0 |
 | Automatizadas | 1 | 1 | 0 | 0 | 0 |
 | Accesibilidad | 1 | 1 | 0 | 0 | 0 |
-| **Total** | **27** | **25** | **1** | **1** | **0** |
+| **Total** | **28** | **26** | **1** | **1** | **0** |
 
 Ningún caso falló. Los hallazgos de la revisión de calidad y de esta ejecución están en `DEFECTOS.md`.
 

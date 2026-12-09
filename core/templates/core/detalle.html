@@ -8,7 +8,7 @@
     {% if c.is_local %}<span class="etiqueta local">Local · prioriza sobre el oficial</span>{% else %}<span class="etiqueta oficial">Oficial · solo lectura</span>{% endif %}
     &nbsp;{{ c.get_market_display }} · Ejercicio {{ c.fiscal_year }} · Fecha de pago {{ c.payment_date|date:"d-m-Y" }} · Secuencia {{ c.sequence }} · Dividendo {{ c.dividend_number }} · Vía {{ c.get_source_display }}
   </p>
-  <p class="tenue">ISFUT/ISIFT: {{ c.isfut|yesno:"Sí,No" }} · Valor histórico: {{ c.historical_value }} · Factor de actualización: {{ c.update_factor|factor }} · Última modificación: {{ c.updated_at|date:"d-m-Y H:i" }}</p>
+  <p class="tenue">ISFUT/ISIFT: {{ c.isfut|yesno:"Sí,No" }} · Valor histórico: {{ c.historical_value }} · Factor de actualización: {{ c.update_factor|factor }} · Última modificación: {{ c.updated_at|date:"d-m-Y H:i:s" }}</p>
   {% if factores %}
   <div class="factores">
     {% for f in factores %}<div class="factor"><small>Factor col. {{ f.position }}{% if f.amount is not None %} · monto {{ f.amount|floatformat:"0g" }}{% endif %}</small><strong>{{ f.value|factor }}</strong></div>{% endfor %}
