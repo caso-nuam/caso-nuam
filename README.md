@@ -164,8 +164,8 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 La matriz con resultado esperado, resultado obtenido y evidencia está en
 [`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 24 casos funcionales, de integración, seguridad,
 rendimiento, respaldo, compatibilidad y usabilidad, con una captura por caso en `pruebas/evidencia/`. Los
-defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md) y el guion de la demostración
-en [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md).
+defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md). El modelo de datos (tablas,
+llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/BASE_DE_DATOS.md).
 
 | Script | Para qué |
 |---|---|
