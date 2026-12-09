@@ -11,7 +11,7 @@ from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
 from . import carga_csv
-from .access import AUDITOR, OPERADOR, business_required, own_local_or_404, visible_qualifications
+from .access import AUDITOR, OPERADOR, business_required, own_local_or_404, registrar_denegado, visible_qualifications
 from .calculo import FactorError, a_decimal, calcular_factores, formato, validar_decimales_ingreso, validar_factores
 from .forms import CargaForm, DatosBasicosForm, FiltroForm
 from .models import COLUMNAS, AuditEvent, CargaArchivo, Factor, Qualification
@@ -79,6 +79,7 @@ def detalle(request, pk):
     # Un ID ajeno o inexistente responde 404 y no revela su existencia (PT-06).
     calificacion = visible_qualifications(request.user).filter(pk=pk).first()
     if calificacion is None:
+        registrar_denegado(request, "Calificación de otro corredor o inexistente", pk)
         raise Http404("Calificación no encontrada")
     factores = list(calificacion.factors.all())
     suma = sum((f.value for f in factores if 8 <= f.position <= 19), Decimal("0"))
@@ -223,7 +224,7 @@ def modificar(request, pk):
     El servidor verifica el dueño: otro corredor, una oficial o un ID
     inexistente responden 404. Los campos de la llave no se modifican.
     """
-    calificacion = own_local_or_404(request.user, pk)
+    calificacion = own_local_or_404(request, pk)
     inicial = {
         "market": calificacion.market,
         "fiscal_year": calificacion.fiscal_year,
@@ -265,7 +266,7 @@ def modificar(request, pk):
 @business_required(OPERADOR)
 def eliminar(request, pk):
     """Eliminación unitaria con confirmación y por POST (HU-03)."""
-    calificacion = own_local_or_404(request.user, pk)
+    calificacion = own_local_or_404(request, pk)
     if request.method == "POST":
         eliminar_local(request.user, calificacion)
         messages.success(
@@ -300,7 +301,10 @@ def carga(request):
 @business_required(OPERADOR)
 def carga_detalle(request, pk):
     """Vista previa del lote y confirmación transaccional."""
-    registro = get_object_or_404(CargaArchivo, pk=pk, broker=request.user.broker)
+    registro = CargaArchivo.objects.filter(pk=pk, broker=request.user.broker).first()
+    if registro is None:
+        registrar_denegado(request, "Carga de otro corredor o inexistente", pk)
+        raise Http404("Carga no encontrada")
     if request.method == "POST":
         if registro.estado != CargaArchivo.Estado.PREVISTA:
             messages.error(request, "Esta carga ya no se puede confirmar.")
