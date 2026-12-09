@@ -3,7 +3,8 @@
 Resultado esperado contra resultado obtenido, con evidencia. Los casos conservan los identificadores del
 plan de la U2 (PT-01 a PT-11) y de las clases 11 y 12. Prefijos de tipo: **PF** funcional, **PI** integración,
 **PS** seguridad, **PR** rendimiento, **PU** usabilidad, **PA** automatizada y accesibilidad. PA-02 se ejecutó el
-09-12-2026 sobre la rama `feature/accesibilidad` con `pruebas/accesibilidad.py` (axe-core 4, SQLite).
+09-12-2026 sobre la rama `feature/accesibilidad` con `pruebas/accesibilidad.py` (axe-core 4, SQLite), y PF-12
+sobre `feature/reporte-errores-carga`.
 
 ## Protocolo de ejecución
 
@@ -40,6 +41,7 @@ columna «Ejecutó» antes de la EVA 3.
 | PF-09 | Funcional | CSV válido de 3 filas (C12-4 · PT-04) | 3 calificaciones creadas con vía «Archivo» | «Carga confirmada: 3 calificaciones creadas y 0 actualizadas con vía «Archivo»»; la grilla muestra 3 con vía Archivo | Aprobado | PF-09a.png, PF-09b.png | Script |
 | PF-10 | Funcional | CSV de prueba con errores (C12-5 · PT-05) | Vista previa con fila, campo y motivo; no graba nada | 19 válidas, 14 con error, estado «Rechazada»; tabla de 14 errores; sin botón de grabar; «No se grabó ninguna fila» | Aprobado | PF-10.png | Script |
 | PF-11 | Funcional | Recargar el mismo CSV de 3 filas (C12-6 · PT-04) | Actualiza sin duplicar | Vista previa con 3 «Actualizar»; «0 calificaciones creadas y 3 actualizadas» | Aprobado | PF-11.png | Script |
+| PF-12 | Funcional | Descargar el reporte de errores de una carga rechazada (HU-09 · NUAM-13) | CSV con fila, campo y motivo de cada error, igual a la pantalla | «Descargar errores (CSV)» entregó `carga-1-errores.csv`: UTF-8 con BOM, separador punto y coma, encabezado y 14 errores iguales a la tabla. Otro corredor recibe 404 y queda «Acceso denegado» en el log | Aprobado | PF-12.png, PF-12-errores.csv | Script |
 | PI-01 | Integración | Flujo completo: CSV de 19 filas → grilla → log | Se graba el lote, aparece en la grilla y el auditor ve los eventos de carga | «16 calificaciones creadas y 3 actualizadas»; la grilla filtrada por «VINA» muestra 2 filas; el auditor ve los eventos «Carga masiva». Flujo en 2,9 s | Aprobado | PI-01a.png, PI-01b.png | Script |
 | PS-01 | Seguridad | Corredor B abre por URL la calificación de A (C12-2 · PT-06) | Acceso denegado; sin cambios | Detalle, modificar y eliminar (GET y POST) respondieron 404; luego el corredor A abrió su calificación sin cambios (200) | Aprobado | PS-01.png | Script |
 | PS-02 | Seguridad | Aislamiento en la grilla (C11-5) | B no ve las calificaciones locales de A | La grilla de B no muestra QA-HDU | Aprobado | PS-02.png | Script |
@@ -59,7 +61,7 @@ columna «Ejecutó» antes de la EVA 3.
 
 | Tipo | Casos | Aprobados | Parciales | Pendientes | Fallidos |
 |---|---|---|---|---|---|
-| Funcionales | 11 | 11 | 0 | 0 | 0 |
+| Funcionales | 12 | 12 | 0 | 0 | 0 |
 | Integración | 1 | 1 | 0 | 0 | 0 |
 | Seguridad | 6 | 6 | 0 | 0 | 0 |
 | Rendimiento | 2 | 2 | 0 | 0 | 0 |
@@ -68,7 +70,7 @@ columna «Ejecutó» antes de la EVA 3.
 | Usabilidad | 1 | 0 | 0 | 1 | 0 |
 | Automatizadas | 1 | 1 | 0 | 0 | 0 |
 | Accesibilidad | 1 | 1 | 0 | 0 | 0 |
-| **Total** | **25** | **23** | **1** | **1** | **0** |
+| **Total** | **26** | **24** | **1** | **1** | **0** |
 
 Ningún caso falló. Los hallazgos de la revisión de calidad y de esta ejecución están en `DEFECTOS.md`.
 

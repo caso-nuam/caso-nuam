@@ -108,6 +108,26 @@ def _error(numero, campo, motivo):
     return {"fila": numero, "campo": campo, "motivo": motivo}
 
 
+def _celda_segura(valor) -> str:
+    """Evita que una planilla interprete el texto como fórmula (inyección CSV)."""
+    texto = str(valor)
+    return "'" + texto if texto.startswith(("=", "+", "-", "@", "\t", "\r")) else texto
+
+
+def reporte_errores(carga: CargaArchivo) -> bytes:
+    """HU-09: errores de una carga en CSV, con el mismo formato que el importador.
+
+    UTF-8 con BOM (Excel lo abre con tildes), separador punto y coma y una fila
+    por error con la fila del archivo, el campo y el motivo.
+    """
+    salida = io.StringIO()
+    escritor = csv.writer(salida, delimiter=";", lineterminator="\r\n")
+    escritor.writerow(["Fila", "Campo", "Motivo"])
+    for e in carga.errores:
+        escritor.writerow([e.get("fila", ""), _celda_segura(e.get("campo", "")), _celda_segura(e.get("motivo", ""))])
+    return ("\ufeff" + salida.getvalue()).encode("utf-8")
+
+
 def validar_fila(numero: int, fila: list[str]) -> FilaValida:
     """Aplica a una fila las mismas reglas del ingreso manual.
 

@@ -1,0 +1,15 @@
+﻿Fila;Campo;Motivo
+7;montos;La suma de los factores 8 a 19 es 1,00000001 y no puede superar 1.
+22;descripcion;La descripción no puede comenzar con =, +, -, @ ni tabulación (posible fórmula).
+23;secuencia;Debe ser mayor a 10.000.
+24;montos;La suma de los montos de las columnas 8 a 19 es cero: no se pueden calcular factores.
+25;montos;c9: el valor no puede ser negativo.
+26;montos;c11: «N/A» no es un número válido.
+27;instrumento;Este campo es obligatorio.
+28;fecha_pago;Fecha inválida: use DD-MM-AAAA con una fecha que exista.
+29;mercado;Mercado «BONOS» no permitido: use ACN, CFI o FM.
+30;factores;La suma de los factores 8 a 19 es 1,05000000 y no puede superar 1.
+31;factores;Factor col. 9: admite como máximo 8 decimales.
+32;llave;Calificación repetida: misma llave que la fila 6.
+33;estructura;La fila tiene 21 columnas y se esperaban 39.
+34;fecha_pago;Fecha inválida: use DD-MM-AAAA con una fecha que exista.
