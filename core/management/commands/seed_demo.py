@@ -41,6 +41,8 @@ class Command(BaseCommand):
             ("consultor_a", a, CONSULTOR, False),
             ("auditor_a", a, AUDITOR, False),
             ("operador_b", b, OPERADOR, False),
+            # Auditor del Corredor B: muestra en la demo (paso 8) el intento de B por URL.
+            ("auditor_b", b, AUDITOR, False),
             ("admin_tecnico", None, ADMIN_TECNICO, True),
         ]
         for username, broker, grupo, staff in cuentas:
@@ -70,5 +72,7 @@ class Command(BaseCommand):
                 ]
             )
         self.stdout.write(
-            self.style.SUCCESS("Datos ficticios listos: corredores CA y CB, 5 cuentas y 1 calificación oficial.")
+            self.style.SUCCESS(
+                f"Datos ficticios listos: corredores CA y CB, {len(cuentas)} cuentas y 1 calificación oficial."
+            )
         )
