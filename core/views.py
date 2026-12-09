@@ -248,7 +248,8 @@ def modificar(request, pk):
         "description": calificacion.description,
         "historical_value": calificacion.historical_value,
         "isfut": calificacion.isfut,
-        "update_factor": calificacion.update_factor,
+        # D-09: sin notación científica («0E-8») en el campo numérico.
+        "update_factor": format(calificacion.update_factor, "f"),
     }
     datos = DatosBasicosForm(request.POST or None, initial=inicial, bloquear_clave=True)
     factores = {f.position: f for f in calificacion.factors.all()}
