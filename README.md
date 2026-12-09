@@ -104,7 +104,8 @@ También crea una calificación oficial (`INSTR-A`) con los factores del ejemplo
   lógica, con confirmación y por POST; si existía la oficial del mismo evento, vuelve a verse.
 - **Carga masiva** (`/carga/`): vista previa con fila, campo y motivo de cada error. Si una fila falla, el
   lote completo se rechaza. Al confirmar se crea o actualiza según la llave única, dentro del corredor de
-  la sesión y en una transacción. El CSV original se guarda con su huella SHA-256.
+  la sesión y en una transacción. El CSV original se guarda con su huella SHA-256. Los errores de una carga
+  se descargan en CSV (HU-09) con el mismo formato del importador.
 - **Log de auditoría** (`/historial/`, rol Auditor): usuario, corredor, fecha y hora, acción, calificación,
   valor anterior y nuevo, y vía (manual o archivo). Solo inserción.
 
@@ -158,12 +159,13 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_carga_csv.py` | Casos 4 a 6 de la clase 12, PT-04, PT-05 y PT-08 |
 | `test_auditoria.py` | Entrega idempotente del log a MongoDB |
 | `test_admin_tecnico.py` | Gestión de cuentas por el administrador técnico, sin escalamiento ni acceso de negocio |
+| `test_reporte_errores.py` | HU-09: descarga de errores de carga, aislamiento por corredor y celdas seguras |
 | `test_accesibilidad.py` | NUAM-43: etiquetas, salto al contenido, foco visible, errores enlazados al campo y contraste AA |
 
 ### Matriz de pruebas de la EVA 3
 
 La matriz con resultado esperado, resultado obtenido y evidencia está en
-[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 25 casos funcionales, de integración, seguridad,
+[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 26 casos funcionales, de integración, seguridad,
 rendimiento, respaldo, compatibilidad, usabilidad y accesibilidad, con una captura por caso en `pruebas/evidencia/`. Los
 defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md). El modelo de datos (tablas,
 llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/BASE_DE_DATOS.md).

@@ -8,7 +8,7 @@ from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db import IntegrityError
 from django.db.models import Prefetch
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from . import carga_csv
@@ -344,6 +344,20 @@ def carga_detalle(request, pk):
     if registro.estado == CargaArchivo.Estado.PREVISTA:
         validas = carga_csv.analizar(bytes(registro.contenido), request.user).validas
     return render(request, "core/carga_detalle.html", {"carga": registro, "validas": validas})
+
+
+@business_required(OPERADOR)
+def carga_errores(request, pk):
+    """HU-09: descarga el reporte de errores de una carga del propio corredor."""
+    registro = CargaArchivo.objects.filter(pk=pk, broker=request.user.broker).first()
+    if registro is None:
+        registrar_denegado(request, "Carga de otro corredor o inexistente", pk)
+        raise Http404("Carga no encontrada")
+    if not registro.errores:
+        raise Http404("La carga no tiene errores")
+    respuesta = HttpResponse(carga_csv.reporte_errores(registro), content_type="text/csv; charset=utf-8")
+    respuesta["Content-Disposition"] = f'attachment; filename="carga-{registro.pk}-errores.csv"'
+    return respuesta
 
 
 @business_required(AUDITOR)

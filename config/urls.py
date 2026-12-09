@@ -19,6 +19,7 @@ urlpatterns = [
     path("ingreso/", views.ingreso, name="ingreso"),
     path("carga/", views.carga, name="carga"),
     path("carga/<int:pk>/", views.carga_detalle, name="carga_detalle"),
+    path("carga/<int:pk>/errores.csv", views.carga_errores, name="carga_errores"),
     path("historial/", views.historial, name="historial"),
     path("historial/<int:pk>/", views.evento, name="evento"),
     path("admin/", admin.site.urls),
