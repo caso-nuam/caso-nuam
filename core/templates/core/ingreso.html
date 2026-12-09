@@ -33,7 +33,7 @@
       <p class="tenue">Montos de las columnas 8 a 37; las que no aplican quedan en 0. Factor(n) = monto(n) ÷ suma de los montos 8 a 19, con 8 decimales. <strong>Montos con coma decimal y máximo 2 decimales</strong> (por ejemplo 1.234,56).</p>
       <div class="grilla-columnas">
         {% for fila in filas %}
-        <div class="campo{% if fila.monto_invalido %} con-error{% endif %}"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}"{% if fila.monto_invalido %} aria-invalid="true" aria-describedby="error-ingreso"{% endif %} name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="[0-9.]*(,[0-9]{1,2})?" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
+        <div class="campo{% if fila.monto_invalido %} con-error{% endif %}"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}"{% if fila.monto_invalido %} aria-invalid="true" aria-describedby="error-ingreso"{% endif %} name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="\s*[0-9.]*(,[0-9]{1,2})?\s*" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
         {% endfor %}
       </div>
       <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button></div>
