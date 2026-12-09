@@ -61,6 +61,7 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "core.middleware.SinCacheConSesion",
+    "core.middleware.PoliticaSeguridadContenido",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     # Debe ir al final: bloquea la cuenta e IP tras intentos fallidos.
@@ -146,6 +147,8 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
+# La cookie CSRF no la lee ningún script: se marca HttpOnly (hallazgo bajo de OWASP ZAP, NUAM-57).
+CSRF_COOKIE_HTTPONLY = True
 
 if not DEBUG and not TESTING:
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
