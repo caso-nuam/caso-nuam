@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{% static 'core/app.css' %}">
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="app">
   <aside class="lateral">
     <div class="marca">
@@ -43,7 +44,7 @@
         <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="boton" type="submit">Cerrar sesión</button></form>
       </div>
     </header>
-    <main class="contenido">
+    <main class="contenido" id="contenido" tabindex="-1">
       {% for m in messages %}<div class="mensaje {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
       {% block contenido %}{% endblock %}
     </main>

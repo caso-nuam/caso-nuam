@@ -5,7 +5,7 @@
 <section class="tarjeta">
   <p>{{ e.occurred_at|date:"d-m-Y H:i:s" }} · {{ e.actor.username }} · vía {{ e.get_source_display }} · evento <code>{{ e.event_id }}</code></p>
   {% if extra %}<p class="tenue">{% for k, v in extra.items %}{{ k }}: {{ v }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-  <div class="tabla-contenedor">
+  <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Cambios del evento">
     <table>
       <thead><tr><th>Campo</th><th>Valor anterior</th><th>Valor nuevo</th></tr></thead>
       <tbody>{% for f in filas %}<tr><td>{{ f.campo }}</td><td>{{ f.antes|default_if_none:"—" }}</td><td>{{ f.despues|default_if_none:"—" }}</td></tr>{% endfor %}</tbody>

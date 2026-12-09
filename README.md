@@ -158,12 +158,13 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_carga_csv.py` | Casos 4 a 6 de la clase 12, PT-04, PT-05 y PT-08 |
 | `test_auditoria.py` | Entrega idempotente del log a MongoDB |
 | `test_admin_tecnico.py` | Gestión de cuentas por el administrador técnico, sin escalamiento ni acceso de negocio |
+| `test_accesibilidad.py` | NUAM-43: etiquetas, salto al contenido, foco visible, errores enlazados al campo y contraste AA |
 
 ### Matriz de pruebas de la EVA 3
 
 La matriz con resultado esperado, resultado obtenido y evidencia está en
-[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 24 casos funcionales, de integración, seguridad,
-rendimiento, respaldo, compatibilidad y usabilidad, con una captura por caso en `pruebas/evidencia/`. Los
+[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 25 casos funcionales, de integración, seguridad,
+rendimiento, respaldo, compatibilidad, usabilidad y accesibilidad, con una captura por caso en `pruebas/evidencia/`. Los
 defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md). El modelo de datos (tablas,
 llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/BASE_DE_DATOS.md).
 
@@ -173,6 +174,7 @@ llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/
 | `pruebas/rendimiento.py` | PT-11: carga de un CSV de 1.000 filas y consulta con 20 usuarios concurrentes |
 | `pruebas/poblar_volumen.py` | Completa 10.000 calificaciones ficticias para la prueba de consulta (solo bases de prueba) |
 | `pruebas/respaldo_restauracion.sh` | PT-09: respaldo, restauración en una base aislada y comparación |
+| `pruebas/accesibilidad.py` | PA-02: auditoría WCAG 2.1 AA con axe-core (`npm install axe-core@4`) y recorrido con teclado |
 
 ## Log de auditoría en MongoDB Atlas (opcional)
 

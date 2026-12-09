@@ -2,12 +2,13 @@
 {% block ruta %}{% if existente %}Mantenedor / Modificar{% else %}Ingreso guiado /{% endif %}{% endblock %}
 {% block encabezado %}{{ titulo }}{% endblock %}
 {% block contenido %}
-{% if error %}<div class="mensaje error" role="alert">✖ {{ error }}</div>{% endif %}
+{% if error %}<div class="mensaje error" role="alert" id="error-ingreso"><span aria-hidden="true">✖ </span>{{ error }}</div>{% endif %}
 <form method="post" class="ingreso">
   {% csrf_token %}
   <input type="hidden" name="firma" value="{{ firma }}">
   <section class="tarjeta">
     <h2><span class="paso">1</span> Datos del evento</h2>
+    <p class="tenue">Los campos marcados con * son obligatorios.</p>
     {% if existente %}<p class="tenue">Los campos de la llave (mercado, ejercicio, instrumento, fecha de pago, secuencia y dividendo) identifican el evento y no se modifican.</p>{% endif %}
     <div class="campos">
       {% for campo in datos %}
@@ -32,7 +33,7 @@
       <p class="tenue">Montos de las columnas 8 a 37; las que no aplican quedan en 0. Factor(n) = monto(n) ÷ suma de los montos 8 a 19, con 8 decimales. <strong>Montos con coma decimal y máximo 2 decimales</strong> (por ejemplo 1.234,56).</p>
       <div class="grilla-columnas">
         {% for fila in filas %}
-        <div class="campo"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}" name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="[0-9.]*(,[0-9]{1,2})?" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
+        <div class="campo{% if fila.monto_invalido %} con-error{% endif %}"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}"{% if fila.monto_invalido %} aria-invalid="true" aria-describedby="error-ingreso"{% endif %} name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="[0-9.]*(,[0-9]{1,2})?" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
         {% endfor %}
       </div>
       <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button></div>
@@ -44,7 +45,7 @@
     <p class="tenue">Puede ajustar los factores antes de grabar. Al grabar se valida en el servidor: 8 decimales como máximo, cada factor ≤ 1 y suma de los factores 8 a 19 ≤ 1.</p>
     <div class="grilla-columnas">
       {% for fila in filas %}
-      <div class="campo"><label for="factor_{{ fila.col }}">Factor col. {{ fila.col }}</label><input class="numero" id="factor_{{ fila.col }}" name="factor_{{ fila.col }}" value="{{ fila.factor }}" inputmode="decimal" placeholder="0,00000000"></div>
+      <div class="campo{% if fila.factor_invalido %} con-error{% endif %}"><label for="factor_{{ fila.col }}">Factor col. {{ fila.col }}</label><input class="numero" id="factor_{{ fila.col }}"{% if fila.factor_invalido %} aria-invalid="true" aria-describedby="error-ingreso"{% endif %} name="factor_{{ fila.col }}" value="{{ fila.factor }}" inputmode="decimal" placeholder="0,00000000"></div>
       {% endfor %}
     </div>
     {% if suma %}<p class="mensaje {% if error %}error{% else %}exito{% endif %} separado">Suma de factores 8 a 19 = {{ suma }}</p>{% endif %}

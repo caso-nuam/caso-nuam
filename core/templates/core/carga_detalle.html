@@ -27,7 +27,7 @@
 {% if carga.errores %}
 <section class="tarjeta">
   <h2>Errores por fila</h2>
-  <div class="tabla-contenedor">
+  <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Errores por fila">
     <table>
       <thead><tr><th class="numero">Fila</th><th>Campo</th><th>Motivo</th></tr></thead>
       <tbody>{% for e in carga.errores %}<tr><td class="numero">{{ e.fila }}</td><td>{{ e.campo }}</td><td class="ajustar">{{ e.motivo }}</td></tr>{% endfor %}</tbody>
@@ -39,7 +39,7 @@
 {% if validas %}
 <section class="tarjeta">
   <h2>Filas válidas</h2>
-  <div class="tabla-contenedor">
+  <div class="tabla-contenedor" tabindex="0" role="region" aria-label="Filas válidas">
     <table>
       <thead><tr><th class="numero">Fila</th><th>Operación</th><th>Tipo</th><th>Ejer.</th><th>Mercado</th><th>Instrumento</th><th>Fecha pago</th><th class="numero">Secuencia</th><th class="numero">F8</th><th class="numero">F9</th><th class="numero">F11</th></tr></thead>
       <tbody>

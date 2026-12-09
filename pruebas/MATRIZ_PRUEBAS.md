@@ -2,7 +2,8 @@
 
 Resultado esperado contra resultado obtenido, con evidencia. Los casos conservan los identificadores del
 plan de la U2 (PT-01 a PT-11) y de las clases 11 y 12. Prefijos de tipo: **PF** funcional, **PI** integración,
-**PS** seguridad, **PR** rendimiento, **PU** usabilidad.
+**PS** seguridad, **PR** rendimiento, **PU** usabilidad, **PA** automatizada y accesibilidad. PA-02 se ejecutó el
+09-12-2026 sobre la rama `feature/accesibilidad` con `pruebas/accesibilidad.py` (axe-core 4, SQLite).
 
 ## Protocolo de ejecución
 
@@ -52,6 +53,7 @@ columna «Ejecutó» antes de la EVA 3.
 | PT-10 | Compatibilidad | Login, filtros, ingreso y carga en escritorio y 390 px, en Chrome y Edge | Sin desbordes ni funciones perdidas | Chromium sin interfaz: escritorio completo (casos PF) y 390 px sin desplazamiento horizontal de la página en grilla, ingreso y carga. Falta Chrome y Edge reales | Parcial | PT-10a.png, PT-10b.png, PT-10c.png | Script |
 | PU-01 | Usabilidad | Una persona de otro grupo ingresa el ejemplo del HDU y carga el CSV sin ayuda | Completa la tarea; se anota dónde duda | [PENDIENTE: ejecutar en la clase con otro grupo y anotar dónde dudó] | Pendiente | — | — |
 | PA-01 | Automatizada | Suite de pruebas de Django (PT-01 a PT-08 y casos de las clases 11 y 12) | Todas aprobadas | 66 pruebas aprobadas en PostgreSQL 16 y en SQLite | Aprobado | `python manage.py test core` | Script |
+| PA-02 | Accesibilidad | Auditoría WCAG 2.1 A/AA con axe-core en 14 pantallas y recorrido con teclado (NUAM-43) | Sin hallazgos; foco visible; errores enlazados al campo | 14 pantallas, 0 hallazgos (antes: contraste insuficiente en 10 pantallas, login sin título principal y tabla sin foco). «Saltar al contenido» con el primer Tab, pestañas con flechas y foco visible, monto con error marcado con `aria-invalid` | Aprobado | PA-02a.png, PA-02b.png, PA-02c.png, PA-02.json | Script |
 
 ## Resumen
 
@@ -65,7 +67,8 @@ columna «Ejecutó» antes de la EVA 3.
 | Compatibilidad | 1 | 0 | 1 | 0 | 0 |
 | Usabilidad | 1 | 0 | 0 | 1 | 0 |
 | Automatizadas | 1 | 1 | 0 | 0 | 0 |
-| **Total** | **24** | **22** | **1** | **1** | **0** |
+| Accesibilidad | 1 | 1 | 0 | 0 | 0 |
+| **Total** | **25** | **23** | **1** | **1** | **0** |
 
 Ningún caso falló. Los hallazgos de la revisión de calidad y de esta ejecución están en `DEFECTOS.md`.
 
