@@ -39,7 +39,7 @@ class DatosBasicosForm(forms.Form):
         widget=forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
     )
     sequence = forms.IntegerField(
-        label="Secuencia del evento",
+        label="Secuencia del evento (mayor a 10.000)",
         min_value=SECUENCIA_MINIMA_LOCAL + 1,
         error_messages={"min_value": "Debe ser mayor a 10.000."},
     )
@@ -61,6 +61,9 @@ class DatosBasicosForm(forms.Form):
         for campo in self.fields.values():
             if campo.required:
                 campo.widget.attrs["required"] = True
+        # D-04: sin el atributo «min», el navegador no muestra su propio aviso
+        # en su idioma; el servidor valida y responde en español junto al campo.
+        self.fields["sequence"].widget.attrs.pop("min", None)
 
     def clean_instrument(self):
         return texto_seguro(self.cleaned_data["instrument"], "El instrumento").upper()

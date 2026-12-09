@@ -23,3 +23,41 @@ class SinCacheConSesion:
         if coincidencia and coincidencia.url_name == "logout" and request.method == "POST":
             respuesta["Clear-Site-Data"] = '"cache"'
         return respuesta
+
+
+# Política de seguridad de contenido (hallazgo medio de OWASP ZAP, NUAM-57).
+# Las plantillas no usan scripts ni estilos dentro del HTML: todo se sirve como
+# archivo propio, salvo la fuente Inter de Google Fonts.
+POLITICA_CSP = "; ".join(
+    [
+        "default-src 'self'",
+        "script-src 'self'",
+        "style-src 'self' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ]
+)
+
+# La administración técnica es de Django y usa algunos estilos dentro del HTML.
+POLITICA_CSP_ADMIN = POLITICA_CSP.replace(
+    "style-src 'self' https://fonts.googleapis.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+)
+
+
+class PoliticaSeguridadContenido:
+    """Agrega el encabezado Content-Security-Policy a todas las respuestas."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        respuesta = self.get_response(request)
+        if "Content-Security-Policy" not in respuesta:
+            admin = request.path.startswith("/admin/")
+            respuesta["Content-Security-Policy"] = POLITICA_CSP_ADMIN if admin else POLITICA_CSP
+        return respuesta
