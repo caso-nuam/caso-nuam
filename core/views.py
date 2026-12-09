@@ -1,5 +1,6 @@
 import hashlib
 import logging
+import re
 from decimal import Decimal
 
 from django.conf import settings
@@ -189,7 +190,19 @@ def _formulario_calificacion(
                 suma = formato(total)
         except FactorError:
             suma = None
-    filas = [{"col": c, "monto": montos.get(c, ""), "factor": factores_txt.get(c, "")} for c in COLUMNAS]
+    # NUAM-43: el campo nombrado en el error queda marcado (aria-invalid) y enlazado al mensaje.
+    marcado = re.match(r"(Monto|Factor) col\. (\d+):", error or "")
+    invalido = (marcado.group(1).lower(), int(marcado.group(2))) if marcado else None
+    filas = [
+        {
+            "col": c,
+            "monto": montos.get(c, ""),
+            "factor": factores_txt.get(c, ""),
+            "monto_invalido": invalido == ("monto", c),
+            "factor_invalido": invalido == ("factor", c),
+        }
+        for c in COLUMNAS
+    ]
     return render(
         request,
         "core/ingreso.html",

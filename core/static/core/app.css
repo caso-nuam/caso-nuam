@@ -10,8 +10,9 @@
   --borde-campo: #c7d3e3;
   --linea-fila: #eef2f7;
   --texto: #1d2433;
-  --texto-secundario: #6b7a90;
-  --texto-tenue: #98a4b5;
+  /* Contraste mínimo 4,5:1 sobre las superficies claras (WCAG 2.1 AA, NUAM-43) */
+  --texto-secundario: #56657a;
+  --texto-tenue: #5f6d82;
   --primario: #1f63b5;
   --primario-texto: #1f4e79;
   --peligro: #b42318;
@@ -41,6 +42,12 @@ body {
 }
 a { color: var(--primario); }
 :focus-visible { outline: 3px solid var(--primario); outline-offset: 2px; }
+.lateral :focus-visible { outline-color: #ffffff; }
+/* Accesibilidad (NUAM-43): salto al contenido y texto solo para lectores de pantalla */
+.saltar { position: absolute; left: 8px; top: -60px; z-index: 10; background: var(--superficie); color: var(--primario-texto); padding: 8px 14px; border-radius: var(--radio); font-weight: 600; }
+.saltar:focus { top: 8px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.contenido:focus { outline: none; }
 
 /* Estructura */
 .app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
@@ -104,6 +111,7 @@ a { color: var(--primario); }
 .pestanas label { padding: 11px 0; color: var(--texto-secundario); cursor: pointer; }
 .pestanas input { position: absolute; opacity: 0; }
 .pestanas input:checked + span { color: var(--primario); font-weight: 600; border-bottom: 2px solid var(--primario); padding-bottom: 9px; }
+.pestanas input:focus-visible + span { outline: 3px solid var(--primario); outline-offset: 4px; border-radius: 2px; }
 
 /* 11 Grilla */
 .tabla-contenedor { overflow-x: auto; }
