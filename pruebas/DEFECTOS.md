@@ -17,6 +17,8 @@ corrigen antes de la EVA 3 (alcance congelado).
 | D-04 | Baja | PF-03 | El aviso de la secuencia mínima lo muestra el navegador, en su idioma («Value must be greater than or equal to 10001» en un navegador en inglés). El servidor responde en español (PS-06) | [PENDIENTE: asignar] | Mejora futura |
 | D-05 | Baja | Revisión QA (montos con más de 2 decimales) | El factor se calcula con el monto exacto, pero la base guarda el monto redondeado a 2 decimales | [PENDIENTE: asignar] | Mejora futura |
 | D-06 | Baja | Revisión QA (CSV) | Si una celda del CSV trae un salto de línea entre comillas, el número de fila informado en los errores puede desfasarse | [PENDIENTE: asignar] | Mejora futura |
+| D-07 | Media | PT-10 en Chrome (09-12-2026) | Al pegar un monto con un espacio antes o después (por ejemplo «71.298.705 »), el navegador bloquea «Calcular factores» con el aviso genérico «Utiliza un formato que coincida con el solicitado», sin indicar que el problema es el espacio. El servidor ya quitaba los espacios; el bloqueo venía del patrón de la pantalla. Corrección: el patrón admite espacios alrededor del número (evidencia `D-07.png`) | Mauro | Corregido en `fix/D-07-D-08`, pendiente de retest QA |
+| D-08 | Baja | PT-10 en Chrome (09-12-2026) | Los mensajes de éxito («Calificación grabada…», «Carga confirmada…») se mostraban con borde gris y sin el fondo verde, porque Django los marca como «success» y la hoja de estilos solo coloreaba «exito» e «info». Corrección: «success» usa el mismo estilo verde (evidencia `PT-10h.png` antes, `D-08.png` después) | Mauro | Corregido en `fix/D-07-D-08`, pendiente de retest QA |
 
 ## Decisión pendiente (no es un defecto)
 

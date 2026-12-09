@@ -124,7 +124,8 @@ td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* 12 Mensajes de validación */
 .mensaje { padding: 10px; border-radius: var(--radio); border: 1px solid; font-weight: 500; font-size: 12px; }
-.mensaje.exito, .mensaje.info { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito); }
+/* D-08: Django marca el éxito como «success»; se muestra en verde igual que «exito» */
+.mensaje.exito, .mensaje.success, .mensaje.info { background: var(--exito-fondo); border-color: var(--exito-borde); color: var(--exito); }
 .mensaje.error { background: var(--peligro-fondo); border-color: var(--peligro-borde); color: var(--peligro); }
 
 /* 13 Zona de carga y 14 tarjeta de factor */
