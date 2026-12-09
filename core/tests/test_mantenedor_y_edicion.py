@@ -1,11 +1,12 @@
 """Casos de la clase 11 (mantenedor e ingreso) y de la clase 12 (modificar,
 eliminar y log). Los números de caso siguen las láminas de cada clase."""
 
+from datetime import date
 from decimal import Decimal
 
 from django.urls import reverse
 
-from core.calculo import FactorError, calcular_factores, formato
+from core.calculo import FactorError, calcular_factores, formato, redondear
 from core.models import AuditEvent, Qualification
 
 from .base import CLAVE, MONTOS_HDU, Escenario
@@ -181,3 +182,45 @@ class D01MontoGrande(Escenario):
         self.assertContains(respuesta, "supera el máximo permitido")
         self.assertFalse(Qualification.objects.filter(origin="LOCAL").exists())
         self.assertEqual(AuditEvent.objects.count(), 0)
+
+
+class D05DecimalesDelMonto(Escenario):
+    """D-05: la pantalla admite 2 decimales y la base guarda el monto exacto del cálculo."""
+
+    def setUp(self):
+        self.client.login(username="operador_a", password=CLAVE)
+
+    def test_monto_con_3_decimales_bloquea_calcular_y_grabar(self):
+        for accion in ("calcular", "guardar"):
+            respuesta = self.client.post(reverse("ingreso"), datos_basicos(accion=accion, monto_8="100,555"))
+            self.assertContains(respuesta, "admite como máximo 2 decimales")
+        self.assertFalse(Qualification.objects.filter(origin="LOCAL").exists())
+
+    def test_la_pantalla_avisa_el_formato_y_lo_valida_en_el_navegador(self):
+        respuesta = self.client.get(reverse("ingreso"))
+        self.assertContains(respuesta, "máximo 2 decimales")
+        self.assertContains(respuesta, 'pattern="[0-9.]*(,[0-9]{1,2})?"')
+
+    def test_monto_con_2_decimales_se_graba_igual_que_se_calculo(self):
+        self.client.post(reverse("ingreso"), datos_basicos(accion="guardar", monto_8="100,55"))
+        local = Qualification.objects.get(origin="LOCAL")
+        self.assertEqual(local.factors.get(position=8).amount, Decimal("100.55"))
+
+    def test_la_base_guarda_el_monto_exacto_usado_en_el_calculo(self):
+        from core.servicios import crear_local
+
+        montos = {8: Decimal("100.555"), 9: Decimal("200"), 10: Decimal("300")}
+        factores = calcular_factores(montos)
+        datos = {
+            "fiscal_year": 2026,
+            "market": "ACN",
+            "instrument": "SERVICIO",
+            "payment_date": date(2026, 6, 30),
+            "sequence": 10050,
+            "dividend_number": 1,
+        }
+        local = crear_local(self.operador_a, datos, factores, montos)
+        f8 = local.factors.get(position=8)
+        self.assertEqual(f8.amount, Decimal("100.555"))
+        guardados = sum(f.amount for f in local.factors.filter(position__in=range(8, 20)) if f.amount is not None)
+        self.assertEqual(redondear(f8.amount / guardados), f8.value)

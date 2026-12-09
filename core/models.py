@@ -143,7 +143,9 @@ class Factor(models.Model):
     position = models.PositiveSmallIntegerField(
         "columna", validators=[MinValueValidator(PRIMERA_COLUMNA), MaxValueValidator(ULTIMA_COLUMNA)]
     )
-    amount = models.DecimalField("monto", max_digits=18, decimal_places=2, null=True, blank=True)
+    # D-05: la base guarda el monto con la misma precisión con que se calculó
+    # el factor (hasta 8 decimales); la pantalla admite como máximo 2.
+    amount = models.DecimalField("monto", max_digits=24, decimal_places=8, null=True, blank=True)
     value = models.DecimalField("factor", max_digits=12, decimal_places=8)
 
     class Meta:

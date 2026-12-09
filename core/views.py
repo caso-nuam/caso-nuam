@@ -12,7 +12,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from . import carga_csv
 from .access import AUDITOR, OPERADOR, business_required, own_local_or_404, visible_qualifications
-from .calculo import FactorError, a_decimal, calcular_factores, formato, validar_factores
+from .calculo import FactorError, a_decimal, calcular_factores, formato, validar_decimales_ingreso, validar_factores
 from .forms import CargaForm, DatosBasicosForm, FiltroForm
 from .models import COLUMNAS, AuditEvent, CargaArchivo, Factor, Qualification
 from .servicios import campos_cambiados, crear_local, eliminar_local, modificar_local
@@ -98,6 +98,15 @@ def _leer_columnas(post, prefijo):
     return {c: post.get(f"{prefijo}_{c}", "").strip() for c in COLUMNAS}
 
 
+def _validar_montos_ingreso(montos: dict) -> None:
+    """D-05: bloquea el cálculo y el grabado si un monto trae más de 2 decimales."""
+    for c in COLUMNAS:
+        texto = montos.get(c, "")
+        if str(texto).strip():
+            campo = f"Monto col. {c}"
+            validar_decimales_ingreso(a_decimal(texto, campo), campo)
+
+
 def _firma(montos: dict) -> str:
     """Huella de los montos con que se calcularon los factores en pantalla.
 
@@ -144,6 +153,7 @@ def _formulario_calificacion(
         try:
             if accion == "calcular":
                 if modo == "montos":
+                    _validar_montos_ingreso(montos)
                     calculados = calcular_factores({c: v or 0 for c, v in montos.items()})
                     factores_txt = {c: formato(v) for c, v in calculados.items()}
                     firma = _firma(montos)
@@ -154,6 +164,7 @@ def _formulario_calificacion(
                     messages.info(request, "Factores válidos. Confirme para grabar.")
             elif accion == "guardar":
                 if modo == "montos":
+                    _validar_montos_ingreso(montos)
                     calculados = calcular_factores({c: v or 0 for c, v in montos.items()})
                     ajustados = any(factores_txt.values()) and firma and firma == _firma(montos)
                     valores = {c: (v or "0") for c, v in factores_txt.items()} if ajustados else calculados
