@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso bloqueado · NUAM</title>
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+  <div class="tarjeta">
+    <div class="marca"><div class="marca-logo">N</div><div><h1 class="titulo">NUAM</h1><div class="ruta">Mantenedor de calificaciones tributarias</div></div></div>
+    <div class="mensaje error" role="alert">Acceso bloqueado temporalmente por demasiados intentos fallidos.</div>
+    <p>Por seguridad, después de {{ failure_limit }} intentos fallidos esta cuenta queda bloqueada desde este equipo durante 15 minutos. Vuelva a intentarlo más tarde o pida al administrador técnico que la desbloquee.</p>
+    <a class="boton" href="{% url 'login' %}">Volver al inicio de sesión</a>
+  </div>
+</main>
+</body>
+</html>

@@ -19,6 +19,7 @@ Todos los datos del repositorio son ficticios.
 | MongoDB Atlas | opcional, solo para el log de auditoría |
 | psycopg | 3.3.9 |
 | Argon2 (argon2-cffi) | 25.1.0 |
+| django-axes | 9.1.0 (bloqueo tras intentos fallidos) |
 
 Si `POSTGRES_DB` queda vacío en `.env`, la aplicación usa SQLite local (`db.sqlite3`): solo para pruebas rápidas y
 demostración. Para eso basta con dejar la línea como `POSTGRES_DB=` y omitir el paso 2.
@@ -88,9 +89,14 @@ python manage.py seed_demo --password "<clave>"
 | `consultor_a` | Consultor | Corredor A | Solo consultar |
 | `auditor_a` | Auditor | Corredor A | Consultar y revisar el log de auditoría |
 | `operador_b` | Operador | Corredor B | Lo mismo que `operador_a`, solo en su corredor |
-| `admin_tecnico` | Administrador técnico | — | Solo `/admin/`: crear y editar cuentas, asignar rol (grupo) y corredor, y gestionar corredores. No borra cuentas (se desactivan), no puede darse superusuario y no ve calificaciones ni el log |
+| `admin_tecnico` | Administrador técnico | — | Solo `/admin/`: crear y editar cuentas, asignar rol (grupo) y corredor, y gestionar corredores. No borra cuentas (se desactivan), no puede darse superusuario y no ve calificaciones ni el log. Ve y levanta los bloqueos por intentos fallidos (Axes › Access attempts) |
 
 También crea una calificación oficial (`INSTR-A`) con los factores del ejemplo del HDU.
+
+**Bloqueo por intentos fallidos.** Tras 5 intentos fallidos con la misma cuenta desde la misma IP, el acceso
+queda bloqueado 15 minutos (se ajusta con `NUAM_LOGIN_INTENTOS` y `NUAM_LOGIN_BLOQUEO_MINUTOS`). Para
+desbloquear antes: `admin_tecnico` borra el registro en `/admin/axes/accessattempt/`, o en la terminal
+`python manage.py axes_reset_username operador_a`.
 
 ## Funciones
 
@@ -160,12 +166,13 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_auditoria.py` | Entrega idempotente del log a MongoDB |
 | `test_admin_tecnico.py` | Gestión de cuentas por el administrador técnico, sin escalamiento ni acceso de negocio |
 | `test_reporte_errores.py` | HU-09: descarga de errores de carga, aislamiento por corredor y celdas seguras |
+| `test_bloqueo_login.py` | Bloqueo tras 5 intentos fallidos por cuenta e IP, duración de 15 minutos y desbloqueo |
 | `test_accesibilidad.py` | NUAM-43: etiquetas, salto al contenido, foco visible, errores enlazados al campo y contraste AA |
 
 ### Matriz de pruebas de la EVA 3
 
 La matriz con resultado esperado, resultado obtenido y evidencia está en
-[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 26 casos funcionales, de integración, seguridad,
+[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 27 casos funcionales, de integración, seguridad,
 rendimiento, respaldo, compatibilidad, usabilidad y accesibilidad, con una captura por caso en `pruebas/evidencia/`. Los
 defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md). El modelo de datos (tablas,
 llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/BASE_DE_DATOS.md).
