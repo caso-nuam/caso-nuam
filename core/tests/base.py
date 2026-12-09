@@ -1,7 +1,8 @@
 from datetime import date
 
 from django.contrib.auth.models import Group
-from django.test import TestCase
+from django.http import HttpRequest
+from django.test import Client, TestCase
 
 from core.calculo import calcular_factores
 from core.models import COLUMNAS, Broker, Factor, Qualification, User
@@ -10,8 +11,23 @@ CLAVE = "clave-de-prueba-segura-2026"
 MONTOS_HDU = {8: 192770580, 9: 64161878, 10: 0, 11: 111812860, 25: 71298705, 30: 15837333}
 
 
+class Cliente(Client):
+    """Cliente de pruebas que entrega la solicitud al autenticar.
+
+    django-axes necesita la solicitud (IP) para contar los intentos fallidos;
+    el ``Client.login`` de Django no la pasa por defecto.
+    """
+
+    def login(self, **credenciales):
+        solicitud = HttpRequest()
+        solicitud.META["REMOTE_ADDR"] = "127.0.0.1"
+        return super().login(request=solicitud, **credenciales)
+
+
 class Escenario(TestCase):
     """Dos corredores, un usuario por perfil y una calificación oficial."""
+
+    client_class = Cliente
 
     @classmethod
     def setUpTestData(cls):
