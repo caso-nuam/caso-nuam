@@ -89,6 +89,7 @@ python manage.py seed_demo --password "<clave>"
 | `consultor_a` | Consultor | Corredor A | Solo consultar |
 | `auditor_a` | Auditor | Corredor A | Consultar y revisar el log de auditoría |
 | `operador_b` | Operador | Corredor B | Lo mismo que `operador_a`, solo en su corredor |
+| `auditor_b` | Auditor | Corredor B | Revisar el log del Corredor B, incluidos sus intentos de acceso denegado |
 | `admin_tecnico` | Administrador técnico | — | Solo `/admin/`: crear y editar cuentas, asignar rol (grupo) y corredor, y gestionar corredores. No borra cuentas (se desactivan), no puede darse superusuario y no ve calificaciones ni el log. Ve y levanta los bloqueos por intentos fallidos (Axes › Access attempts) |
 
 También crea una calificación oficial (`INSTR-A`) con los factores del ejemplo del HDU.
