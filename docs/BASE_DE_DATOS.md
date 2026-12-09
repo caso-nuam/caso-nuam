@@ -2,7 +2,7 @@
 
 Base de negocio en **PostgreSQL 16** (SQLite solo para pruebas rápidas). Log de auditoría también en
 PostgreSQL (outbox) y entregado a **MongoDB Atlas** con `python manage.py sync_audit`.
-Estructura obtenida con `\d` en PostgreSQL tras aplicar las migraciones 0001 a 0006.
+Estructura obtenida con `\d` en PostgreSQL tras aplicar las migraciones 0001 a 0007.
 
 ## Tablas y relaciones
 
@@ -12,7 +12,8 @@ Estructura obtenida con `\d` en PostgreSQL tras aplicar las migraciones 0001 a 0
 | `core_user` | Usuarios (Django, contraseña con Argon2) y su corredor | N:1 con corredor; N:M con grupos (roles) |
 | `core_qualification` | Calificación: llave del evento, origen (OFICIAL/LOCAL), vía (MANUAL/ARCHIVO/SISTEMA), vigente | N:1 con corredor (nulo en las oficiales); 1:N con factores |
 | `core_factor` | Un factor por columna 8 a 37: posición, monto y valor | N:1 con calificación |
-| `core_auditevent` | Log de auditoría y outbox: quién, cuándo, acción, registro, vía, cambios (antes y después) | N:1 con usuario y corredor |
+| `core_auditevent` | Log de auditoría y outbox: quién, cuándo, acción (INGRESO, MODIFICACIÓN, ELIMINACIÓN, CARGA o DENEGADO), registro, vía, cambios (antes y después) | N:1 con usuario y corredor |
+| `axes_accessattempt`, `axes_accesslog` | Intentos de inicio de sesión y bloqueos (django-axes): 5 fallos por cuenta e IP bloquean 15 minutos | Las crea django-axes; la migración 0007 da al administrador técnico permiso para verlos y levantar un bloqueo |
 | `core_cargaarchivo` | Cada carga CSV: archivo original, huella SHA-256, estado, conteos y errores por fila | N:1 con usuario y corredor |
 
 ## Llave única de una calificación
