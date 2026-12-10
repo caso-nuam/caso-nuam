@@ -11,7 +11,7 @@
   <p class="tenue">ISFUT/ISIFT: {{ c.isfut|yesno:"Sí,No" }} · Valor histórico: {{ c.historical_value }} · Factor de actualización: {{ c.update_factor|factor }} · Última modificación: {{ c.updated_at|date:"d-m-Y H:i:s" }}</p>
   {% if factores %}
   <div class="factores">
-    {% for f in factores %}<div class="factor"><small>Factor col. {{ f.position }}{% if f.amount is not None %} · monto {{ f.amount|floatformat:"0g" }}{% endif %}</small><strong>{{ f.value|factor }}</strong></div>{% endfor %}
+    {% for f in factores %}<div class="factor"><small>Factor col. {{ f.position }}{% if f.amount is not None %} · monto {{ f.amount|floatformat:"-2g" }}{% endif %}</small><strong>{{ f.value|factor }}</strong></div>{% endfor %}
   </div>
   <p class="mensaje exito separado">Suma de factores 8–19 = {{ suma }} ≤ 1 · 8 decimales con ROUND_HALF_UP</p>
   {% else %}
