@@ -43,3 +43,13 @@ class DefectosD03yD04(Escenario):
         formulario = DatosBasicosForm(data={"sequence": "9999"})
         formulario.is_valid()
         self.assertIn("Debe ser mayor a 10.000.", formulario.errors["sequence"])
+
+
+class DefectoD09(Escenario):
+    def test_d09_el_factor_de_actualizacion_no_usa_notacion_cientifica(self):
+        local = self.calificacion(self.a, "LOCAL", sequence=10002, instrument="RETEST-D09")
+        self.client.force_login(self.operador_a)
+        respuesta = self.client.get(reverse("modificar", args=[local.pk]))
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertNotContains(respuesta, 'value="0E-8"')
+        self.assertContains(respuesta, 'name="update_factor" value="0.00000000"')
