@@ -1,3 +1,8 @@
 {% load static %}<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acceso denegado · NUAM</title><link rel="stylesheet" href="{% static 'core/app.css' %}"></head>
-<body><main class="login"><div class="tarjeta"><h1 class="titulo">Acceso denegado</h1><p>Su perfil no tiene permiso para esta operación.</p><a class="boton" href="/">Volver al inicio</a></div></main></body></html>
+<body><main class="login"><div class="tarjeta"><h1 class="titulo">Acceso denegado</h1><p>Su perfil no tiene permiso para esta operación.</p>
+{% if destino == "inicio" %}<p><a class="boton" href="{% url 'inicio' %}">Volver al inicio</a></p>
+{% elif destino == "admin" %}<p><a class="boton" href="{% url 'admin:index' %}">Volver a la administración</a></p>
+{% elif destino == "salir" %}<p>Su sesión no tiene un perfil o corredor habilitado.</p><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="boton" type="submit">Volver al inicio de sesión</button></form>
+{% else %}<p><a class="boton" href="{% url 'login' %}">Volver al inicio de sesión</a></p>{% endif %}
+</div></main></body></html>

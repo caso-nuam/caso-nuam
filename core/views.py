@@ -12,7 +12,15 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from . import carga_csv
-from .access import AUDITOR, OPERADOR, business_required, own_local_or_404, registrar_denegado, visible_qualifications
+from .access import (
+    AUDITOR,
+    OPERADOR,
+    business_required,
+    has_business_access,
+    own_local_or_404,
+    registrar_denegado,
+    visible_qualifications,
+)
 from .calculo import FactorError, a_decimal, calcular_factores, formato, validar_decimales_ingreso, validar_factores
 from .forms import CargaForm, DatosBasicosForm, FiltroForm
 from .models import COLUMNAS, AuditEvent, CargaArchivo, Factor, Qualification
@@ -23,8 +31,37 @@ logger = logging.getLogger(__name__)
 MENSAJE_DUPLICADO = "Ya existe una calificación local con la misma llave para su corredor."
 
 
-@business_required()
+def acceso_denegado(request, exception=None):
+    """Página 403 con una salida según el perfil (D-10).
+
+    - Administrador técnico (staff sin perfil de negocio): a la administración.
+    - Operador, consultor o auditor: al tablero principal.
+    - Sesión sin perfil válido (p. ej. corredor inactivo): cerrar sesión y
+      volver al login, porque el tablero también le sería denegado.
+    """
+    usuario = request.user
+    if not usuario.is_authenticated:
+        destino = "login"
+    elif has_business_access(usuario):
+        destino = "inicio"
+    elif usuario.is_staff:
+        destino = "admin"
+    else:
+        destino = "salir"
+    return render(request, "403.html", {"destino": destino}, status=403)
+
+
 def inicio(request):
+    # D-10: el administrador técnico no tiene inicio de negocio; se le envía a
+    # la administración en vez de mostrarle «Acceso denegado» sin salida.
+    usuario = request.user
+    if usuario.is_authenticated and usuario.is_staff and not has_business_access(usuario):
+        return redirect("admin:index")
+    return _inicio_negocio(request)
+
+
+@business_required()
+def _inicio_negocio(request):
     visibles = visible_qualifications(request.user)
     contexto = {
         "total": visibles.count(),
