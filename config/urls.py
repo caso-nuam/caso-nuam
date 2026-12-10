@@ -24,3 +24,6 @@ urlpatterns = [
     path("historial/<int:pk>/", views.evento, name="evento"),
     path("admin/", admin.site.urls),
 ]
+
+# D-10: la página «Acceso denegado» devuelve a cada perfil a su lugar.
+handler403 = "core.views.acceso_denegado"
