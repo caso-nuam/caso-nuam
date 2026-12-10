@@ -36,7 +36,7 @@
         <div class="campo{% if fila.monto_invalido %} con-error{% endif %}"><label for="monto_{{ fila.col }}">Monto col. {{ fila.col }}</label><input class="numero" id="monto_{{ fila.col }}"{% if fila.monto_invalido %} aria-invalid="true" aria-describedby="error-ingreso"{% endif %} name="monto_{{ fila.col }}" value="{{ fila.monto }}" inputmode="decimal" placeholder="0" pattern="\s*[0-9.]*(,[0-9]{1,2})?\s*" title="Monto con coma decimal y máximo 2 decimales, por ejemplo 1.234,56"></div>
         {% endfor %}
       </div>
-      <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button></div>
+      <div class="acciones separado"><button class="boton" type="submit" name="accion" value="calcular">Calcular factores</button>{% if not existente %}<a class="boton" href="{% url 'ingreso' %}" data-confirmar="¿Está seguro de que desea limpiar todos los campos? Se perderán los datos ingresados que no se hayan grabado.">Limpiar campos</a>{% endif %}</div>
     </div>
   </section>
 
@@ -52,6 +52,7 @@
     <div class="acciones separado">
       <button class="boton solo-factores" type="submit" name="accion" value="calcular">Validar factores</button>
       <button class="boton primario" type="submit" name="accion" value="guardar">Grabar</button>
+      {% if not existente %}<a class="boton" href="{% url 'ingreso' %}" data-confirmar="¿Está seguro de que desea limpiar todos los campos? Se perderán los datos ingresados que no se hayan grabado.">Limpiar campos</a>{% endif %}
       <a class="boton" href="{% if existente %}{% url 'detalle' existente.pk %}{% else %}{% url 'calificaciones' %}{% endif %}">Cancelar</a>
     </div>
   </section>
