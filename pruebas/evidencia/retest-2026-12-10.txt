@@ -1,0 +1,201 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 118 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, axes, contenttypes, core, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying core.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying axes.0001_initial... OK
+  Applying axes.0002_auto_20151217_2044... OK
+  Applying axes.0003_auto_20160322_0929... OK
+  Applying axes.0004_auto_20181024_1538... OK
+  Applying axes.0005_remove_accessattempt_trusted... OK
+  Applying axes.0006_remove_accesslog_trusted... OK
+  Applying axes.0007_alter_accessattempt_unique_together... OK
+  Applying axes.0008_accessfailurelog... OK
+  Applying axes.0009_add_session_hash... OK
+  Applying axes.0010_accessattemptexpiration... OK
+  Applying core.0002_grupos_de_perfil... OK
+  Applying core.0003_permisos_admin_tecnico... OK
+  Applying core.0004_monto_ocho_decimales... OK
+  Applying core.0005_log_solo_insercion... OK
+  Applying core.0006_accion_acceso_denegado... OK
+  Applying core.0007_admin_tecnico_desbloquea... OK
+test_contraste_del_texto_secundario_cumple_aa (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_contraste_del_texto_secundario_cumple_aa) ... ok
+test_enlace_para_saltar_al_contenido (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_enlace_para_saltar_al_contenido) ... ok
+test_error_de_monto_marca_el_campo_y_lo_enlaza_al_mensaje (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_error_de_monto_marca_el_campo_y_lo_enlaza_al_mensaje) ... ok
+test_error_del_paso_1_queda_enlazado_al_campo (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_error_del_paso_1_queda_enlazado_al_campo) ... ok
+test_foco_visible_en_menu_y_pestanas (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_foco_visible_en_menu_y_pestanas) ... ok
+test_login_tiene_titulo_principal (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_login_tiene_titulo_principal) ... ok
+test_todos_los_campos_tienen_etiqueta (core.tests.test_accesibilidad.NUAM43Accesibilidad.test_todos_los_campos_tienen_etiqueta) ... ok
+test_el_auditor_ve_el_intento (core.tests.test_acceso.AccesoDenegadoRegistrado.test_el_auditor_ve_el_intento) ... ok
+test_id_ajeno_por_url_queda_en_el_log (core.tests.test_acceso.AccesoDenegadoRegistrado.test_id_ajeno_por_url_queda_en_el_log) ... ok
+test_rol_sin_permiso_queda_en_el_log (core.tests.test_acceso.AccesoDenegadoRegistrado.test_rol_sin_permiso_queda_en_el_log) ... ok
+test_id_de_otro_corredor_responde_404 (core.tests.test_acceso.PT06AislamientoEntreCorredores.test_id_de_otro_corredor_responde_404) ... ok
+test_la_lista_no_expone_registros_ajenos (core.tests.test_acceso.PT06AislamientoEntreCorredores.test_la_lista_no_expone_registros_ajenos) ... ok
+test_prioridad_local_oculta_el_oficial_del_mismo_evento (core.tests.test_acceso.PT06AislamientoEntreCorredores.test_prioridad_local_oculta_el_oficial_del_mismo_evento) ... ok
+test_anonimo_va_al_login (core.tests.test_acceso.PT07Roles.test_anonimo_va_al_login) ... ok
+test_consultor_no_puede_ingresar (core.tests.test_acceso.PT07Roles.test_consultor_no_puede_ingresar) ... ok
+test_corredor_inactivo_pierde_el_acceso (core.tests.test_acceso.PT07Roles.test_corredor_inactivo_pierde_el_acceso) ... ok
+test_solo_el_auditor_ve_la_auditoria (core.tests.test_acceso.PT07Roles.test_solo_el_auditor_ve_la_auditoria) ... ok
+test_tecnico_superusuario_sin_acceso_de_negocio (core.tests.test_acceso.PT07Roles.test_tecnico_superusuario_sin_acceso_de_negocio) ... ok
+test_cambia_el_rol_y_el_corredor_de_un_usuario (core.tests.test_admin_tecnico.AdministradorTecnico.test_cambia_el_rol_y_el_corredor_de_un_usuario) ... ok
+test_gestiona_usuarios_y_corredores (core.tests.test_admin_tecnico.AdministradorTecnico.test_gestiona_usuarios_y_corredores) ... ok
+test_no_edita_superusuarios_ni_borra_cuentas (core.tests.test_admin_tecnico.AdministradorTecnico.test_no_edita_superusuarios_ni_borra_cuentas) ... ok
+test_no_puede_hacerse_superusuario (core.tests.test_admin_tecnico.AdministradorTecnico.test_no_puede_hacerse_superusuario) ... ok
+test_no_ve_calificaciones_ni_log_en_el_admin (core.tests.test_admin_tecnico.AdministradorTecnico.test_no_ve_calificaciones_ni_log_en_el_admin) ... ok
+test_staff_sin_el_grupo_no_entra_al_admin (core.tests.test_admin_tecnico.AdministradorTecnico.test_staff_sin_el_grupo_no_entra_al_admin) ... ok
+test_delete_masivo_se_rechaza (core.tests.test_auditoria.D02LogSoloInsercion.test_delete_masivo_se_rechaza) ... ok
+test_marcar_la_entrega_sigue_permitido (core.tests.test_auditoria.D02LogSoloInsercion.test_marcar_la_entrega_sigue_permitido) ... ok
+test_sql_directo_rechazado_en_postgresql (core.tests.test_auditoria.D02LogSoloInsercion.test_sql_directo_rechazado_en_postgresql) ... skipped 'El disparador de la base existe solo en PostgreSQL.'
+test_update_masivo_se_rechaza (core.tests.test_auditoria.D02LogSoloInsercion.test_update_masivo_se_rechaza) ... ok
+test_entrega_marca_el_evento_y_usa_el_uuid (core.tests.test_auditoria.EntregaDeAuditoria.test_entrega_marca_el_evento_y_usa_el_uuid) ... ok
+test_fallo_de_red_deja_el_evento_pendiente (core.tests.test_auditoria.EntregaDeAuditoria.test_fallo_de_red_deja_el_evento_pendiente) ... ok
+test_reintento_no_duplica (core.tests.test_auditoria.EntregaDeAuditoria.test_reintento_no_duplica) ... ok
+test_al_desbloquear_vuelve_a_entrar (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_al_desbloquear_vuelve_a_entrar) ... AXES: New login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Created new record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Locking out {username: "********************", ip_address: "********************", path_info: "/login/"} after repeated login failures.
+ok
+test_cuatro_fallos_no_bloquean_y_entrar_reinicia_el_contador (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_cuatro_fallos_no_bloquean_y_entrar_reinicia_el_contador) ... AXES: New login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Created new record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+ok
+test_el_administrador_tecnico_puede_ver_y_levantar_bloqueos (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_el_administrador_tecnico_puede_ver_y_levantar_bloqueos) ... ok
+test_el_bloqueo_dura_15_minutos (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_el_bloqueo_dura_15_minutos) ... AXES: New login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Created new record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Locking out {username: "********************", ip_address: "********************", path_info: "/login/"} after repeated login failures.
+ok
+test_el_bloqueo_es_por_cuenta_e_ip (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_el_bloqueo_es_por_cuenta_e_ip) ... AXES: New login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Created new record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Locking out {username: "********************", ip_address: "********************", path_info: "/login/"} after repeated login failures.
+ok
+test_el_quinto_fallo_bloquea_aunque_despues_la_clave_sea_correcta (core.tests.test_bloqueo_login.BloqueoPorIntentosFallidos.test_el_quinto_fallo_bloquea_aunque_despues_la_clave_sea_correcta) ... AXES: New login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Created new record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Locking out {username: "********************", ip_address: "********************", path_info: "/login/"} after repeated login failures.
+AXES: Repeated login failure by {username: "********************", ip_address: "********************", path_info: "/login/"}. Updated existing record in the database.
+AXES: Locking out {username: "********************", ip_address: "********************", path_info: "/login/"} after repeated login failures.
+ok
+test_carga_de_factores_directos (core.tests.test_carga_csv.CargaCSV.test_carga_de_factores_directos) ... ok
+test_caso_4_csv_valido_crea_con_via_archivo (core.tests.test_carga_csv.CargaCSV.test_caso_4_csv_valido_crea_con_via_archivo) ... ok
+test_caso_5_csv_de_prueba_se_rechaza_con_fila_y_motivo (core.tests.test_carga_csv.CargaCSV.test_caso_5_csv_de_prueba_se_rechaza_con_fila_y_motivo) ... ok
+test_caso_6_recarga_actualiza_sin_duplicar (core.tests.test_carga_csv.CargaCSV.test_caso_6_recarga_actualiza_sin_duplicar) ... ok
+test_consultor_no_carga (core.tests.test_carga_csv.CargaCSV.test_consultor_no_carga) ... ok
+test_excel_renombrado_se_rechaza (core.tests.test_carga_csv.CargaCSV.test_excel_renombrado_se_rechaza) ... ok
+test_otro_corredor_no_ve_ni_confirma_la_carga (core.tests.test_carga_csv.CargaCSV.test_otro_corredor_no_ve_ni_confirma_la_carga) ... ok
+test_pt05_fallo_a_mitad_de_lote_revierte_todo (core.tests.test_carga_csv.CargaCSV.test_pt05_fallo_a_mitad_de_lote_revierte_todo) ... ok
+test_pt08_la_carga_no_toca_la_oficial (core.tests.test_carga_csv.CargaCSV.test_pt08_la_carga_no_toca_la_oficial) ... ok
+test_se_guarda_el_csv_original_con_su_huella (core.tests.test_carga_csv.CargaCSV.test_se_guarda_el_csv_original_con_su_huella) ... ok
+test_separador_coma_se_rechaza (core.tests.test_carga_csv.CargaCSV.test_separador_coma_se_rechaza) ... ok
+test_la_fila_con_monto_gigante_se_informa_en_la_vista_previa (core.tests.test_carga_csv.D01MontoGrandeEnCsv.test_la_fila_con_monto_gigante_se_informa_en_la_vista_previa) ... ok
+test_monto_con_3_decimales_en_csv_se_informa_por_fila (core.tests.test_carga_csv.D05DecimalesEnCsv.test_monto_con_3_decimales_en_csv_se_informa_por_fila) ... ok
+test_el_error_indica_la_linea_real_del_archivo (core.tests.test_carga_csv_d06.D06NumeroDeFilaConSaltosDeLinea.test_el_error_indica_la_linea_real_del_archivo) ... ok
+test_el_patron_del_navegador_admite_espacios_alrededor (core.tests.test_defectos_pt10.D07EspaciosAlPegarUnMonto.test_el_patron_del_navegador_admite_espacios_alrededor) ... ok
+test_el_servidor_calcula_y_graba_con_espacios_alrededor (core.tests.test_defectos_pt10.D07EspaciosAlPegarUnMonto.test_el_servidor_calcula_y_graba_con_espacios_alrededor) ... ok
+test_el_mensaje_de_exito_usa_el_estilo_verde (core.tests.test_defectos_pt10.D08MensajeDeExitoEnVerde.test_el_mensaje_de_exito_usa_el_estilo_verde) ... ok
+test_alta_duplicada_se_rechaza (core.tests.test_ingreso_y_modelo.IngresoManual.test_alta_duplicada_se_rechaza) ... ok
+test_calcular_no_graba (core.tests.test_ingreso_y_modelo.IngresoManual.test_calcular_no_graba) ... ok
+test_divisor_cero_no_graba_nada (core.tests.test_ingreso_y_modelo.IngresoManual.test_divisor_cero_no_graba_nada) ... ok
+test_grabar_guarda_30_factores_y_evento_de_auditoria (core.tests.test_ingreso_y_modelo.IngresoManual.test_grabar_guarda_30_factores_y_evento_de_auditoria) ... ok
+test_secuencia_local_debe_superar_10000 (core.tests.test_ingreso_y_modelo.IngresoManual.test_secuencia_local_debe_superar_10000) ... ok
+test_factor_fuera_de_rango_se_rechaza_en_la_base (core.tests.test_ingreso_y_modelo.RestriccionesDelModelo.test_factor_fuera_de_rango_se_rechaza_en_la_base) ... ok
+test_local_sin_corredor_se_rechaza (core.tests.test_ingreso_y_modelo.RestriccionesDelModelo.test_local_sin_corredor_se_rechaza) ... ok
+test_mismo_evento_local_en_dos_corredores_es_valido (core.tests.test_ingreso_y_modelo.RestriccionesDelModelo.test_mismo_evento_local_en_dos_corredores_es_valido) ... ok
+test_oficial_con_corredor_se_rechaza (core.tests.test_ingreso_y_modelo.RestriccionesDelModelo.test_oficial_con_corredor_se_rechaza) ... ok
+test_caso_2_suma_mayor_a_1_no_graba_e_informa_la_suma (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_caso_2_suma_mayor_a_1_no_graba_e_informa_la_suma) ... ok
+test_caso_3_secuencia_9999_marca_el_campo (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_caso_3_secuencia_9999_marca_el_campo) ... ok
+test_caso_5_aislamiento_b_no_ve_lo_de_a (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_caso_5_aislamiento_b_no_ve_lo_de_a) ... ok
+test_filtro_alterado_en_la_url_no_amplia_la_consulta (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_filtro_alterado_en_la_url_no_amplia_la_consulta) ... ok
+test_grilla_muestra_los_30_factores_con_coma_y_8_decimales (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_grilla_muestra_los_30_factores_con_coma_y_8_decimales) ... ok
+test_paso_3_respeta_el_ajuste_manual_de_factores (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_paso_3_respeta_el_ajuste_manual_de_factores) ... ok
+test_redondeo_que_lleva_la_suma_a_1_00000001_se_rechaza (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_redondeo_que_lleva_la_suma_a_1_00000001_se_rechaza) ... ok
+test_sin_resultados_muestra_mensaje (core.tests.test_mantenedor_y_edicion.Clase11Mantenedor.test_sin_resultados_muestra_mensaje) ... ok
+test_al_eliminar_el_ajuste_local_vuelve_la_oficial (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_al_eliminar_el_ajuste_local_vuelve_la_oficial) ... ok
+test_auditor_ve_antes_y_despues (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_auditor_ve_antes_y_despues) ... ok
+test_caso_1_modificar_monto_9_recalcula_y_deja_antes_y_despues (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_caso_1_modificar_monto_9_recalcula_y_deja_antes_y_despues) ... ok
+test_caso_2_otro_corredor_recibe_404_y_nada_cambia (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_caso_2_otro_corredor_recibe_404_y_nada_cambia) ... ok
+test_caso_3_eliminar_con_confirmacion_y_post (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_caso_3_eliminar_con_confirmacion_y_post) ... ok
+test_consultor_no_modifica (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_consultor_no_modifica) ... ok
+test_el_log_es_solo_insercion (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_el_log_es_solo_insercion) ... ok
+test_la_llave_no_cambia_al_modificar (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_la_llave_no_cambia_al_modificar) ... ok
+test_la_oficial_no_se_modifica (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_la_oficial_no_se_modifica) ... ok
+test_tras_eliminar_se_puede_volver_a_ingresar_la_misma_llave (core.tests.test_mantenedor_y_edicion.Clase12ModificarEliminar.test_tras_eliminar_se_puede_volver_a_ingresar_la_misma_llave) ... ok
+test_ingreso_con_monto_de_20_digitos_responde_200_con_mensaje (core.tests.test_mantenedor_y_edicion.D01MontoGrande.test_ingreso_con_monto_de_20_digitos_responde_200_con_mensaje) ... ok
+test_la_base_guarda_el_monto_exacto_usado_en_el_calculo (core.tests.test_mantenedor_y_edicion.D05DecimalesDelMonto.test_la_base_guarda_el_monto_exacto_usado_en_el_calculo) ... ok
+test_la_pantalla_avisa_el_formato_y_lo_valida_en_el_navegador (core.tests.test_mantenedor_y_edicion.D05DecimalesDelMonto.test_la_pantalla_avisa_el_formato_y_lo_valida_en_el_navegador) ... ok
+test_monto_con_2_decimales_se_graba_igual_que_se_calculo (core.tests.test_mantenedor_y_edicion.D05DecimalesDelMonto.test_monto_con_2_decimales_se_graba_igual_que_se_calculo) ... ok
+test_monto_con_3_decimales_bloquea_calcular_y_grabar (core.tests.test_mantenedor_y_edicion.D05DecimalesDelMonto.test_monto_con_3_decimales_bloquea_calcular_y_grabar) ... ok
+test_ingreso_con_punto_decimal_no_graba_y_pide_coma (core.tests.test_mantenedor_y_edicion.FormatoDecimal.test_ingreso_con_punto_decimal_no_graba_y_pide_coma) ... ok
+test_pi02_ingresar_y_modificar_por_factores (core.tests.test_pruebas_impacto.PruebasDeImpacto.test_pi02_ingresar_y_modificar_por_factores) ... ok
+test_pi03_instrumento_no_inscrito_se_ingresa_y_edita (core.tests.test_pruebas_impacto.PruebasDeImpacto.test_pi03_instrumento_no_inscrito_se_ingresa_y_edita) ... ok
+test_texto_que_parece_formula_se_neutraliza (core.tests.test_reporte_errores.HU09CeldasSeguras.test_texto_que_parece_formula_se_neutraliza) ... ok
+test_carga_sin_errores_no_ofrece_descarga (core.tests.test_reporte_errores.HU09ReporteDeErrores.test_carga_sin_errores_no_ofrece_descarga) ... ok
+test_consultor_no_descarga (core.tests.test_reporte_errores.HU09ReporteDeErrores.test_consultor_no_descarga) ... ok
+test_descarga_los_mismos_errores_que_muestra_la_pantalla (core.tests.test_reporte_errores.HU09ReporteDeErrores.test_descarga_los_mismos_errores_que_muestra_la_pantalla) ... ok
+test_otro_corredor_recibe_404_y_queda_en_el_log (core.tests.test_reporte_errores.HU09ReporteDeErrores.test_otro_corredor_recibe_404_y_queda_en_el_log) ... ok
+test_crea_las_cuentas_de_ambos_corredores (core.tests.test_seed_demo.SeedDemo.test_crea_las_cuentas_de_ambos_corredores) ... ok
+test_el_auditor_b_ve_el_intento_de_b_por_url (core.tests.test_seed_demo.SeedDemo.test_el_auditor_b_ve_el_intento_de_b_por_url) ... ok
+test_d09_el_factor_de_actualizacion_no_usa_notacion_cientifica (core.tests.test_seguridad_d03_d04.DefectoD09.test_d09_el_factor_de_actualizacion_no_usa_notacion_cientifica) ... ok
+test_d03_el_detalle_muestra_segundos (core.tests.test_seguridad_d03_d04.DefectosD03yD04.test_d03_el_detalle_muestra_segundos) ... ok
+test_d04_el_servidor_rechaza_la_secuencia_en_espanol (core.tests.test_seguridad_d03_d04.DefectosD03yD04.test_d04_el_servidor_rechaza_la_secuencia_en_espanol) ... ok
+test_d04_la_secuencia_no_usa_el_aviso_del_navegador (core.tests.test_seguridad_d03_d04.DefectosD03yD04.test_d04_la_secuencia_no_usa_el_aviso_del_navegador) ... ok
+test_la_cookie_csrf_es_httponly (core.tests.test_seguridad_d03_d04.PoliticaDeSeguridad.test_la_cookie_csrf_es_httponly) ... ok
+test_la_pagina_con_sesion_tambien_envia_csp (core.tests.test_seguridad_d03_d04.PoliticaDeSeguridad.test_la_pagina_con_sesion_tambien_envia_csp) ... ok
+test_las_paginas_envian_content_security_policy (core.tests.test_seguridad_d03_d04.PoliticaDeSeguridad.test_las_paginas_envian_content_security_policy) ... ok
+test_cerrar_sesion_pide_borrar_la_cache_del_sitio (core.tests.test_sesion_compartida.SesionCompartida.test_cerrar_sesion_pide_borrar_la_cache_del_sitio) ... ok
+test_el_corredor_siguiente_no_ve_ni_toca_lo_del_anterior (core.tests.test_sesion_compartida.SesionCompartida.test_el_corredor_siguiente_no_ve_ni_toca_lo_del_anterior) ... ok
+test_paginas_de_la_sesion_no_quedan_en_cache (core.tests.test_sesion_compartida.SesionCompartida.test_paginas_de_la_sesion_no_quedan_en_cache) ... ok
+test_monto_de_16_digitos_enteros_se_acepta (core.tests.test_calculo.D01MontosFueraDeCapacidad.test_monto_de_16_digitos_enteros_se_acepta) ... ok
+test_monto_de_17_digitos_enteros_se_rechaza_con_mensaje (core.tests.test_calculo.D01MontosFueraDeCapacidad.test_monto_de_17_digitos_enteros_se_rechaza_con_mensaje) ... ok
+test_acepta_montos_con_separador_de_miles (core.tests.test_calculo.PT01EjemploHDU.test_acepta_montos_con_separador_de_miles) ... ok
+test_entrega_30_columnas_y_suma_8_a_19_igual_a_1 (core.tests.test_calculo.PT01EjemploHDU.test_entrega_30_columnas_y_suma_8_a_19_igual_a_1) ... ok
+test_factores_del_ejemplo_con_round_half_up (core.tests.test_calculo.PT01EjemploHDU.test_factores_del_ejemplo_con_round_half_up) ... ok
+test_punto_como_decimal_pide_usar_coma (core.tests.test_calculo.PT01EjemploHDU.test_punto_como_decimal_pide_usar_coma) ... ok
+test_divisor_cero_bloquea_el_calculo (core.tests.test_calculo.PT02DivisorCero.test_divisor_cero_bloquea_el_calculo) ... ok
+test_factor_mayor_que_1_se_rechaza (core.tests.test_calculo.PT03Limites.test_factor_mayor_que_1_se_rechaza) ... ok
+test_faltan_columnas (core.tests.test_calculo.PT03Limites.test_faltan_columnas) ... ok
+test_mas_de_8_decimales_se_rechaza (core.tests.test_calculo.PT03Limites.test_mas_de_8_decimales_se_rechaza) ... ok
+test_no_finitos_y_negativos_se_rechazan (core.tests.test_calculo.PT03Limites.test_no_finitos_y_negativos_se_rechazan) ... ok
+test_suma_8_a_19_mayor_que_1_se_rechaza (core.tests.test_calculo.PT03Limites.test_suma_8_a_19_mayor_que_1_se_rechaza) ... ok
+
+----------------------------------------------------------------------
+Ran 118 tests in 28.120s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
