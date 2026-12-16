@@ -1,0 +1,123 @@
+{% load static %}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NUAM · Calificaciones tributarias</title>
+  <meta name="description" content="Mantenedor de calificaciones tributarias para corredores de bolsa: cálculo exacto de factores, datos separados por corredor y registro de cada cambio.">
+  <link rel="stylesheet" href="{% static 'core/app.css' %}">
+  <link rel="stylesheet" href="{% static 'core/landing.css' %}">
+</head>
+<body class="landing">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+{% if user.is_authenticated %}{% url 'inicio' as destino %}{% else %}{% url 'login' as destino %}{% endif %}
+<header class="l-barra">
+  <div class="l-ancho l-barra-fila">
+    <div class="marca"><div class="marca-logo" aria-hidden="true">N</div><div><div class="marca-nombre">NUAM</div><div class="marca-sub">Calificaciones tributarias</div></div></div>
+    <a class="l-boton l-boton-claro" href="{{ destino }}">{% if user.is_authenticated %}Ir al mantenedor{% else %}Iniciar sesión{% endif %}</a>
+  </div>
+</header>
+
+<main id="contenido" tabindex="-1">
+  <section class="l-portada">
+    <div class="l-ancho l-portada-fila">
+      <div class="l-portada-texto">
+        <p class="l-antetitulo">Para corredores de bolsa · DJ 1948</p>
+        <h1>Calificaciones tributarias exactas, sin planillas.</h1>
+        <p class="l-bajada">Consulta las calificaciones oficiales de la Bolsa y las tuyas, ingresa los montos y obtén los factores 8 a 37 con 8 decimales. Cada cambio queda registrado.</p>
+        <div class="l-acciones">
+          <a class="l-boton l-boton-primario" href="{{ destino }}">{% if user.is_authenticated %}Ir al mantenedor{% else %}Iniciar sesión{% endif %}</a>
+          <span class="l-nota">Acceso con la cuenta que te entregó el administrador.</span>
+        </div>
+      </div>
+      <figure class="l-ejemplo" aria-labelledby="ejemplo-titulo">
+        <div class="l-ejemplo-cabecera"><span id="ejemplo-titulo" class="l-ejemplo-titulo">EMPRESA-HDU · Dividendo</span><span class="etiqueta local">Local</span></div>
+        <div class="l-ejemplo-sub">Acciones · Ejercicio 2026 · Pago 15-05-2026 · Secuencia 10002</div>
+        <dl class="l-factores">
+          <div><dt>Factor col. 8</dt><dd>0,52277431</dd></div>
+          <div><dt>Factor col. 9</dt><dd>0,17400052</dd></div>
+          <div><dt>Factor col. 11</dt><dd>0,30322517</dd></div>
+          <div><dt>Factor col. 25</dt><dd>0,19335488</dd></div>
+          <div><dt>Factor col. 30</dt><dd>0,04294924</dd></div>
+        </dl>
+        <p class="l-msg l-msg-ok">✔ Suma factores 8–19 = 1,00000000 ≤ 1 · 8 decimales</p>
+        <figcaption class="l-ejemplo-pie">Caso de ejemplo del HDU, calculado por el sistema.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="l-seccion" aria-labelledby="t-cap">
+    <div class="l-ancho">
+      <h2 id="t-cap">Lo que reemplaza a la planilla</h2>
+      <p class="l-intro">Hoy las calificaciones se preparan a mano, con errores de cálculo, carga registro por registro y sin saber quién cambió qué.</p>
+      <div class="l-grilla l-grilla-3">
+        <article class="l-tarjeta"><div class="l-cifra">0,00000001</div><h3>Cálculo exacto</h3><p>Cada factor es su monto dividido por la suma de las columnas 8 a 19, redondeado a 8 decimales. Si la suma de factores supera 1, se rechaza y se informa el total.</p></article>
+        <article class="l-tarjeta"><div class="l-etiquetas"><span class="etiqueta oficial">Oficial</span><span class="etiqueta local">Local</span></div><h3>Tus datos, separados</h3><p>Las calificaciones de la Bolsa no se modifican. Tu ajuste local se muestra en su lugar y solo tú lo ves: otro corredor no accede a tus registros.</p></article>
+        <article class="l-tarjeta"><div class="l-cambio">0,28000000 → 0,28571429</div><h3>Cada cambio queda registrado</h3><p>El auditor revisa quién cambió qué, cuándo y por qué vía, con el valor anterior y el nuevo. El registro no se puede alterar.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-seccion" aria-labelledby="t-como">
+    <div class="l-ancho">
+      <h2 id="t-como">Dos formas de cargar</h2>
+      <div class="l-grilla l-grilla-2">
+        <article class="l-tarjeta">
+          <h3>Ingreso guiado, en 3 pasos</h3>
+          <ol class="l-pasos">
+            <li><span aria-hidden="true">1</span><div><strong>Datos del evento.</strong> Mercado, ejercicio, instrumento, fecha de pago, secuencia y dividendo.</div></li>
+            <li><span aria-hidden="true">2</span><div><strong>Montos.</strong> El sistema calcula los factores al instante.</div></li>
+            <li><span aria-hidden="true">3</span><div><strong>Revisar y grabar.</strong> Queda en el mantenedor y en el log.</div></li>
+          </ol>
+        </article>
+        <article class="l-tarjeta">
+          <h3>Carga masiva por CSV</h3>
+          <div class="l-zona"><strong>Vista previa antes de confirmar</strong><span>Montos o factores, muchas calificaciones a la vez.</span></div>
+          <p class="l-msg l-msg-error">✖ Fila 4 · Factor col. 9: la suma de factores 8–19 supera 1</p>
+          <p>Una fila con error rechaza el lote completo, sin cambios a medias. Descargas los errores, corriges el archivo y lo vuelves a subir.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-seccion" aria-labelledby="t-roles">
+    <div class="l-ancho">
+      <h2 id="t-roles">Quién entra y para qué</h2>
+      <div class="l-grilla l-grilla-3">
+        <article class="l-rol l-rol-operador"><h3>Operador del corredor</h3><p>Consulta, ingresa, modifica, elimina y carga las calificaciones de su corredor.</p></article>
+        <article class="l-rol l-rol-auditor"><h3>Auditor</h3><p>Revisa el historial de cambios con su valor anterior y nuevo, sin modificar datos.</p></article>
+        <article class="l-rol l-rol-admin"><h3>Administrador técnico</h3><p>Gestiona cuentas y roles. No tiene acceso a los datos de negocio.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-seccion" aria-labelledby="t-seg">
+    <div class="l-ancho">
+      <div class="l-tarjeta l-seguridad">
+        <h2 id="t-seg">Seguridad y accesibilidad</h2>
+        <ul>
+          <li><strong>Contraseñas con Argon2.</strong> Nunca se guardan en texto plano.</li>
+          <li><strong>Sesión de 1 hora.</strong> Y páginas sin caché: «Atrás» no muestra datos del usuario anterior.</li>
+          <li><strong>Permisos en el servidor.</strong> Un registro ajeno responde 404 y el intento queda en el log.</li>
+          <li><strong>WCAG 2.1 AA.</strong> 14 pantallas auditadas sin hallazgos, y uso completo con teclado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="l-cierre">
+    <div class="l-ancho l-cierre-fila">
+      <h2>Entra al mantenedor de calificaciones.</h2>
+      <a class="l-boton l-boton-primario" href="{{ destino }}">{% if user.is_authenticated %}Ir al mantenedor{% else %}Iniciar sesión{% endif %}</a>
+    </div>
+  </section>
+</main>
+
+<footer class="l-pie">
+  <div class="l-ancho l-pie-fila">
+    <span>NUAM · Mantenedor de calificaciones tributarias · Proyecto académico.</span>
+    <span>No es un sitio oficial de nuam exchange ni de la Bolsa.</span>
+  </div>
+</footer>
+</body>
+</html>
