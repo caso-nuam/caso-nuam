@@ -1,0 +1,81 @@
+/* Landing pública (/bienvenida/). Usa los tokens de app.css, tomados de la maqueta de Figma.
+   Sin estilos en línea: la política CSP solo permite hojas de estilo propias. */
+.landing { font-size: 15px; line-height: 1.55; }
+.l-ancho { max-width: 1160px; margin: 0 auto; }
+.landing h1, .landing h2, .landing h3 { color: var(--texto); }
+
+.l-barra { background: var(--lateral); color: var(--lateral-texto); padding: 16px 24px; }
+.l-barra .marca { margin: 0; }
+.l-barra-fila, .l-cierre-fila, .l-pie-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+
+.l-boton { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: var(--radio); font-weight: 600; font-size: 16px; text-decoration: none; }
+.l-boton-primario { background: var(--primario); color: #fff; }
+.l-boton-primario:hover { background: #1a559c; }
+.l-boton-claro { min-height: 44px; padding: 0 18px; font-size: 14px; background: var(--superficie); color: var(--primario-texto); }
+.l-boton-claro:hover { background: var(--superficie-suave); }
+.l-barra :focus-visible, .l-portada :focus-visible, .l-cierre :focus-visible { outline-color: #fff; }
+
+.l-portada { background: var(--lateral); color: var(--lateral-texto); padding: 40px 24px 72px; }
+.l-portada-fila { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+.l-portada-texto { flex: 1 1 min(420px, 100%); min-width: 0; }
+.l-antetitulo { margin: 0 0 14px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #9fc0e8; }
+.l-portada h1 { margin: 0 0 18px; color: #fff; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -.02em; }
+.l-bajada { margin: 0 0 28px; font-size: 18px; max-width: 34em; }
+.l-acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.l-nota { font-size: 13px; }
+
+.l-ejemplo { flex: 1 1 min(380px, 100%); min-width: 0; margin: 0; background: var(--superficie); color: var(--texto); border-radius: var(--radio-tarjeta); padding: 22px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+.l-ejemplo-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.l-ejemplo-titulo { font-weight: 700; font-size: 16px; }
+.l-ejemplo-sub, .l-ejemplo-pie { font-size: 13px; color: var(--texto-secundario); }
+.l-ejemplo-sub { margin: 4px 0 16px; }
+.l-ejemplo-pie { margin-top: 10px; font-size: 12px; }
+.l-factores { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0; }
+.l-factores div { background: var(--superficie-suave); border-radius: var(--radio); padding: 9px 10px; }
+.l-factores dt { font-size: 12px; color: var(--texto-secundario); }
+.l-factores dd { margin: 0; font-size: 15px; font-weight: 600; }
+.l-factores dd, .l-cifra, .l-cambio, .l-msg { font-variant-numeric: tabular-nums; }
+
+.etiqueta { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+.etiqueta.oficial { background: var(--oficial-fondo); color: var(--primario-texto); }
+.etiqueta.local { background: var(--local-fondo); color: var(--exito); }
+
+.l-msg { margin: 14px 0 0; border-radius: var(--radio); padding: 10px 12px; font-size: 13px; font-weight: 500; }
+.l-msg-ok { background: var(--exito-fondo); border: 1px solid var(--exito-borde); color: var(--exito); }
+.l-msg-error { background: var(--peligro-fondo); border: 1px solid var(--peligro-borde); color: var(--peligro); margin-top: 0; }
+
+.l-seccion { padding: 48px 24px 24px; }
+.l-seccion:first-of-type { padding-top: 72px; }
+.l-seccion h2 { margin: 0 0 24px; font-size: 30px; line-height: 1.2; letter-spacing: -.01em; }
+.l-intro { margin: -16px 0 28px; color: var(--texto-secundario); max-width: 40em; }
+.l-grilla { display: grid; gap: 16px; }
+.l-grilla-3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
+.l-grilla-2 { grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); }
+.l-tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio-tarjeta); padding: 24px; }
+.l-tarjeta h3, .l-rol h3 { margin: 0 0 6px; font-size: 18px; }
+.l-tarjeta p, .l-rol p { margin: 0; color: var(--texto-secundario); }
+.l-cifra { font-size: 26px; font-weight: 700; color: var(--primario); margin-bottom: 8px; }
+.l-etiquetas { display: flex; gap: 8px; margin-bottom: 14px; }
+.l-cambio { font-size: 14px; font-weight: 600; margin-bottom: 12px; background: var(--superficie-suave); border-radius: var(--radio); padding: 6px 10px; }
+
+.l-pasos { margin: 16px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.l-pasos li { display: flex; gap: 12px; }
+.l-pasos span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--oficial-fondo); color: var(--primario-texto); font-weight: 700; font-size: 13px; display: grid; place-items: center; }
+.l-zona { display: flex; flex-direction: column; border: 1px dashed var(--borde-campo); background: var(--superficie-suave); border-radius: var(--radio-tarjeta); padding: 18px; margin: 16px 0 14px; font-size: 14px; }
+.l-zona span { font-size: 13px; color: var(--texto-secundario); }
+.l-tarjeta .l-msg-error + p { margin-top: 12px; }
+
+.l-rol { background: var(--superficie); border-top: 3px solid var(--texto-secundario); border-radius: 0 0 var(--radio-tarjeta) var(--radio-tarjeta); padding: 20px 22px; }
+.l-rol-operador { border-top-color: var(--primario); }
+.l-rol-auditor { border-top-color: var(--exito); }
+
+.l-seguridad { padding: 28px; }
+.l-seguridad h2 { font-size: 22px; margin-bottom: 18px; }
+.l-seguridad ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px 24px; color: var(--texto-secundario); }
+.l-seguridad strong { color: var(--texto); }
+.landing .l-seccion:last-of-type { padding-bottom: 72px; }
+
+.l-cierre { background: var(--lateral); padding: 56px 24px; margin-top: 48px; }
+.l-cierre h2 { margin: 0; color: #fff; font-size: 26px; line-height: 1.25; }
+.l-pie { padding: 24px; font-size: 13px; color: var(--texto-secundario); }
+.l-pie-fila { gap: 8px 24px; }
