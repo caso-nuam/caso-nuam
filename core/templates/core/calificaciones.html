@@ -26,6 +26,7 @@
     <p class="tenue leyenda"><span class="etiqueta oficial">Oficial</span> Bolsa, solo lectura · <span class="etiqueta local">Local</span> de su corredor, se puede modificar o eliminar y prioriza sobre la oficial del mismo evento.</p>
   </div>
   {% if pagina.object_list %}
+  {% include "core/_paginacion.html" with posicion="arriba" %}
   <div class="tabla-contenedor grilla" tabindex="0" role="region" aria-label="Grilla de calificaciones con factores 8 a 37">
     <table>
       <thead><tr>
@@ -57,12 +58,7 @@
       </tbody>
     </table>
   </div>
-  <nav class="paginacion" aria-label="Paginación de calificaciones">
-    {% if pagina.has_previous %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.previous_page_number }}" rel="prev" aria-label="Anterior: página {{ pagina.previous_page_number }} de {{ pagina.paginator.num_pages }}">Anterior</a>{% endif %}
-    <span aria-current="page">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
-    <span>· {{ pagina.paginator.count }} registros encontrados</span>
-    {% if pagina.has_next %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.next_page_number }}" rel="next" aria-label="Siguiente: página {{ pagina.next_page_number }} de {{ pagina.paginator.num_pages }}">Siguiente</a>{% endif %}
-  </nav>
+  {% include "core/_paginacion.html" with posicion="abajo" %}
   {% else %}
   <div class="mensaje vacio" role="status">No se encontraron registros para los filtros seleccionados.</div>
   {% endif %}

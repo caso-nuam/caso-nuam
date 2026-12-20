@@ -112,7 +112,9 @@ def calificaciones(request):
         Prefetch("factors", queryset=Factor.objects.only("qualification_id", "position", "value"))
     )
     pagina = Paginator(
-        qs.order_by("-fiscal_year", "instrument", "payment_date", "sequence"), FILAS_POR_PAGINA
+        # "id" al final: orden total y estable aunque dos filas empaten en el resto.
+        qs.order_by("-fiscal_year", "instrument", "payment_date", "sequence", "id"),
+        FILAS_POR_PAGINA,
     ).get_page(_numero_de_pagina(request.GET.get("page")))
     for c in pagina:
         valores = {f.position: f.value for f in c.factors.all()}

@@ -121,6 +121,8 @@ td { height: 46px; padding: 0 10px; border-bottom: 1px solid var(--linea-fila); 
 td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
 .tenue { color: var(--texto-tenue); }
 .paginacion { display: flex; gap: 12px; align-items: center; margin-top: 12px; color: var(--texto-secundario); }
+/* NUAM-62: el paginador de arriba se separa de la tabla por debajo */
+.paginacion-arriba { margin: 0 0 12px; }
 
 /* 12 Mensajes de validación */
 .mensaje { padding: 10px; border-radius: var(--radio); border: 1px solid; font-weight: 500; font-size: 12px; }
