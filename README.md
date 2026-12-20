@@ -104,7 +104,9 @@ desbloquear antes: `admin_tecnico` borra el registro en `/admin/axes/accessattem
 - **Mantenedor** (`/calificaciones/`): filtros por mercado, origen, ejercicio e instrumento, validados en el
   servidor. La grilla muestra los factores 8 a 37 con 8 decimales y coma; ejercicio, instrumento y secuencia
   quedan fijos y solo la tabla se desplaza. Cada corredor ve las oficiales y sus locales; si tiene un ajuste
-  local del mismo evento, se muestra el local.
+  local del mismo evento, se muestra el local. La grilla muestra 15 filas por página, con un paginador arriba y
+  abajo de la tabla que conserva los filtros; una página inválida lleva a la primera y una mayor que el total, a
+  la última (NUAM-62).
 - **Ingreso en 3 pasos** (`/ingreso/`): datos del evento, montos (o factores directos) y revisión de
   factores, que se pueden ajustar antes de grabar.
 - **Modificar y eliminar** solo calificaciones locales propias. La llave no se modifica. La eliminación es
@@ -151,7 +153,7 @@ Archivos de prueba en `pruebas/`:
 ## Pruebas
 
 ```bash
-python manage.py test core      # 66 pruebas
+python manage.py test core      # 146 pruebas (en SQLite se salta 1: el disparador del log)
 ruff check .                    # estilo y reglas de seguridad
 ```
 
@@ -169,11 +171,12 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_reporte_errores.py` | HU-09: descarga de errores de carga, aislamiento por corredor y celdas seguras |
 | `test_bloqueo_login.py` | Bloqueo tras 5 intentos fallidos por cuenta e IP, duración de 15 minutos y desbloqueo |
 | `test_accesibilidad.py` | NUAM-43: etiquetas, salto al contenido, foco visible, errores enlazados al campo y contraste AA |
+| `test_paginacion.py` | NUAM-62: 15 filas por página, paginador arriba y abajo, filtros conservados, páginas inválidas, orden estable y aislamiento por corredor |
 
 ### Matriz de pruebas de la EVA 3
 
 La matriz con resultado esperado, resultado obtenido y evidencia está en
-[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 27 casos funcionales, de integración, seguridad,
+[`pruebas/MATRIZ_PRUEBAS.md`](pruebas/MATRIZ_PRUEBAS.md): 34 casos funcionales, de integración, seguridad,
 rendimiento, respaldo, compatibilidad, usabilidad y accesibilidad, con una captura por caso en `pruebas/evidencia/`. Los
 defectos y su severidad están en [`pruebas/DEFECTOS.md`](pruebas/DEFECTOS.md). El modelo de datos (tablas,
 llave única, índices y tipos exactos) está en [`docs/BASE_DE_DATOS.md`](docs/BASE_DE_DATOS.md).
