@@ -7,9 +7,9 @@ se muestra el total, una vez y arriba. Sin JS ni estilos inline (CSP).
 <nav class="paginacion paginacion-{{ posicion }}" aria-label="Paginación de calificaciones, {{ posicion }}">
   {% if pagina.has_previous %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.previous_page_number }}" rel="prev" aria-label="Anterior: página {{ pagina.previous_page_number }} de {{ pagina.paginator.num_pages }}">Anterior</a>{% endif %}
   <span aria-current="page">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
-  <span>· {{ pagina.paginator.count }} registros encontrados</span>
+  <span>· {{ pagina.paginator.count }} registro{{ pagina.paginator.count|pluralize }} encontrado{{ pagina.paginator.count|pluralize }}</span>
   {% if pagina.has_next %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.next_page_number }}" rel="next" aria-label="Siguiente: página {{ pagina.next_page_number }} de {{ pagina.paginator.num_pages }}">Siguiente</a>{% endif %}
 </nav>
 {% elif posicion == "arriba" %}
-<p class="paginacion paginacion-arriba">{{ pagina.paginator.count }} registros encontrados</p>
+<p class="paginacion paginacion-arriba">{{ pagina.paginator.count }} registro{{ pagina.paginator.count|pluralize }} encontrado{{ pagina.paginator.count|pluralize }}</p>
 {% endif %}

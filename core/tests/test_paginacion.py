@@ -175,6 +175,14 @@ class Paginacion(Escenario):
         self.assertContains(respuesta, "10 registros encontrados", count=1)
         self.assertContains(respuesta, '<p class="paginacion paginacion-arriba">10 registros encontrados</p>')
 
+    def test_con_1_registro_el_total_va_en_singular(self):
+        # Solo PAG-16 coincide (la oficial INSTR-A no entra en el filtro).
+        respuesta = self.obtener(instrumento="PAG-16")
+        self.assertEqual(respuesta.context["pagina"].paginator.count, 1)
+        self.assertContains(respuesta, '<p class="paginacion paginacion-arriba">1 registro encontrado</p>', count=1)
+        self.assertNotContains(respuesta, "registros encontrados")
+        self.assertEqual(navs(respuesta), [])
+
     def test_con_exactamente_15_registros_una_sola_pagina(self):
         # Se dejan 15 locales PAG-xx (PAG-00 a PAG-14) y se filtra por instrumento.
         Qualification.objects.filter(instrument__in=["PAG-15", "PAG-16"]).delete()
@@ -212,6 +220,14 @@ class OrdenEstable(Escenario):
 
     def setUp(self):
         self.client.login(username="operador_a", password=CLAVE)
+
+    def test_la_grilla_ordena_con_id_como_ultimo_criterio(self):
+        # Falla en cualquier motor si se quita "id" del orden de la grilla.
+        respuesta = self.client.get(reverse("calificaciones"))
+        self.assertEqual(
+            tuple(respuesta.context["pagina"].paginator.object_list.query.order_by),
+            ("-fiscal_year", "instrument", "payment_date", "sequence", "id"),
+        )
 
     def test_cada_fila_aparece_una_sola_vez_al_recorrer_las_paginas(self):
         primera = self.client.get(reverse("calificaciones"))
