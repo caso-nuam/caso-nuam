@@ -71,7 +71,11 @@ def inicio(request):
     # D-10: el administrador técnico no tiene inicio de negocio; se le envía a
     # la administración en vez de mostrarle «Acceso denegado» sin salida.
     usuario = request.user
-    if usuario.is_authenticated and usuario.is_staff and not has_business_access(usuario):
+    # Sin sesión, la raíz muestra primero la bienvenida pública; las demás
+    # páginas protegidas siguen llevando al login (LOGIN_URL no cambia).
+    if not usuario.is_authenticated:
+        return redirect("landing")
+    if usuario.is_staff and not has_business_access(usuario):
         return redirect("admin:index")
     return _inicio_negocio(request)
 
