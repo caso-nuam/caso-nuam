@@ -41,4 +41,4 @@ class DefectoD10(Escenario):
         self.assertContains(respuesta, "csrfmiddlewaretoken", status_code=403)
         self.assertContains(respuesta, "Volver al inicio de sesión", status_code=403)
         self.assertRedirects(self.client.post(reverse("logout")), reverse("login"))
-        self.assertEqual(self.client.get(reverse("inicio")).status_code, 302)
+        self.assertRedirects(self.client.get(reverse("inicio")), reverse("landing"))
