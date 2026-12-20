@@ -57,11 +57,12 @@
       </tbody>
     </table>
   </div>
-  <div class="paginacion">
-    {% if pagina.has_previous %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ pagina.previous_page_number }}">Anterior</a>{% endif %}
-    <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }} · {{ pagina.paginator.count }} registros</span>
-    {% if pagina.has_next %}<a href="?{% if parametros %}{{ parametros }}&{% endif %}page={{ pagina.next_page_number }}">Siguiente</a>{% endif %}
-  </div>
+  <nav class="paginacion" aria-label="Paginación de calificaciones">
+    {% if pagina.has_previous %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.previous_page_number }}" rel="prev" aria-label="Anterior: página {{ pagina.previous_page_number }} de {{ pagina.paginator.num_pages }}">Anterior</a>{% endif %}
+    <span aria-current="page">Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+    <span>· {{ pagina.paginator.count }} registros encontrados</span>
+    {% if pagina.has_next %}<a href="?{% if parametros %}{{ parametros }}&amp;{% endif %}page={{ pagina.next_page_number }}" rel="next" aria-label="Siguiente: página {{ pagina.next_page_number }} de {{ pagina.paginator.num_pages }}">Siguiente</a>{% endif %}
+  </nav>
   {% else %}
   <div class="mensaje vacio" role="status">No se encontraron registros para los filtros seleccionados.</div>
   {% endif %}

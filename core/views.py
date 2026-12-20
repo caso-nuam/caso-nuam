@@ -28,6 +28,22 @@ from .servicios import campos_cambiados, crear_local, eliminar_local, modificar_
 
 logger = logging.getLogger(__name__)
 
+# Filas por página en la grilla de calificaciones (paginador).
+FILAS_POR_PAGINA = 15
+
+
+def _numero_de_pagina(valor):
+    """Normaliza ``?page``: un entero menor que 1 pasa a ser la página 1.
+
+    Lo demás lo resuelve ``Paginator.get_page``: lo no numérico entrega la
+    primera página y lo mayor que el total la última; nunca responde 500.
+    """
+    try:
+        return 1 if int(valor) < 1 else valor
+    except (TypeError, ValueError):
+        return valor
+
+
 MENSAJE_DUPLICADO = "Ya existe una calificación local con la misma llave para su corredor."
 
 
@@ -95,9 +111,9 @@ def calificaciones(request):
     qs = qs.select_related("broker").prefetch_related(
         Prefetch("factors", queryset=Factor.objects.only("qualification_id", "position", "value"))
     )
-    pagina = Paginator(qs.order_by("-fiscal_year", "instrument", "payment_date", "sequence"), 25).get_page(
-        request.GET.get("page")
-    )
+    pagina = Paginator(
+        qs.order_by("-fiscal_year", "instrument", "payment_date", "sequence"), FILAS_POR_PAGINA
+    ).get_page(_numero_de_pagina(request.GET.get("page")))
     for c in pagina:
         valores = {f.position: f.value for f in c.factors.all()}
         c.vector = [valores.get(col) for col in COLUMNAS]
