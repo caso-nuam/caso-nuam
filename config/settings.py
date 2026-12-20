@@ -32,6 +32,22 @@ def env_bool(name: str, default: bool = False) -> bool:
     return os.environ.get(name, str(default)).lower() in {"1", "true", "yes", "si", "sí"}
 
 
+# Configuración de correo SMTP para recuperación de contraseñas.
+# Compatible con Gmail, Outlook y otros proveedores SMTP.
+EMAIL_BACKEND = os.environ.get(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.smtp.EmailBackend",
+)
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
+EMAIL_USE_SSL = env_bool("EMAIL_USE_SSL", False)
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", EMAIL_HOST_USER)
+EMAIL_TIMEOUT = 20
+
+
 DEBUG = env_bool("DJANGO_DEBUG", False)
 TESTING = "test" in sys.argv[1:2] or env_bool("DJANGO_TESTING", False)
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")

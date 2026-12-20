@@ -1,0 +1,36 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solicitud enviada · NUAM</title>
+    <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+    <section class="tarjeta">
+        <div class="marca">
+            <div class="marca-logo">N</div>
+            <div>
+                <h1 class="titulo">NUAM</h1>
+                <div class="ruta">Recuperación de contraseña</div>
+            </div>
+        </div>
+
+        <p>{{ mensaje }}</p>
+
+        <p>Si recibiste el código, recuerda que tiene una vigencia de 2 minutos.</p>
+
+        <a class="boton primario" href="{% url 'verificar_codigo_recuperacion' %}">
+            Continuar
+        </a>
+
+        <p>
+            <a href="{% url 'login' %}">Volver al inicio de sesión</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>

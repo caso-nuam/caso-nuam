@@ -1,0 +1,44 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verificar código · NUAM</title>
+    <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+    <form class="tarjeta" method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="marca">
+            <div class="marca-logo">N</div>
+            <div>
+                <h1 class="titulo">NUAM</h1>
+                <div class="ruta">Verificación de seguridad</div>
+            </div>
+        </div>
+
+        <p>Ingresa el código de 8 dígitos enviado a tu correo electrónico.</p>
+
+        <div class="campo">
+            <label for="{{ form.codigo.id_for_label }}">Código de recuperación</label>
+            {{ form.codigo }}
+            {% for error in form.codigo.errors %}
+                <div class="mensaje error" role="alert">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <button class="boton primario" type="submit">
+            Verificar código
+        </button>
+
+        <p>
+            <a href="{% url 'recuperar_contrasena' %}">Solicitar otro código</a>
+        </p>
+    </form>
+</main>
+</body>
+</html>

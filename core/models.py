@@ -270,3 +270,29 @@ class CargaArchivo(models.Model):
 
     def __str__(self) -> str:
         return f"{self.nombre} ({self.get_estado_display()})"
+
+class PasswordRecoveryCode(models.Model):
+    """Código temporal para recuperar la contraseña de un usuario."""
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="password_recovery_codes",
+    )
+    code_hash = models.CharField(max_length=128)
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    used_at = models.DateTimeField(null=True, blank=True)
+    requested_ip = models.GenericIPAddressField(null=True, blank=True)
+
+    class Meta:
+        verbose_name = "código de recuperación"
+        verbose_name_plural = "códigos de recuperación"
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["user", "expires_at"]),
+        ]
+
+    def __str__(self):
+        return f"Código de recuperación para {self.user.username}"

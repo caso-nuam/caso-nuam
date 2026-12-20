@@ -1,0 +1,44 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Recuperar contraseña · NUAM</title>
+    <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+    <form class="tarjeta" method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="marca">
+            <div class="marca-logo">N</div>
+            <div>
+                <h1 class="titulo">NUAM</h1>
+                <div class="ruta">Recuperación de contraseña</div>
+            </div>
+        </div>
+
+        <p>Ingresa el correo electrónico asociado a tu cuenta.</p>
+
+        <div class="campo">
+            <label for="{{ form.email.id_for_label }}">Correo electrónico</label>
+            {{ form.email }}
+            {% for error in form.email.errors %}
+                <div class="mensaje error" role="alert">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <button class="boton primario" type="submit">
+            Enviar código
+        </button>
+
+        <p>
+            <a href="{% url 'login' %}">Volver al inicio de sesión</a>
+        </p>
+    </form>
+</main>
+</body>
+</html>
