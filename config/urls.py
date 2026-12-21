@@ -1,10 +1,9 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import path
+from django.urls import include, path
 from django.views.generic import TemplateView
 
-from core import views
-from core import views_recuperacion
+from core import views, views_recuperacion
 
 urlpatterns = [
     path(
@@ -53,6 +52,8 @@ urlpatterns = [
     path("historial/", views.historial, name="historial"),
     path("historial/<int:pk>/", views.evento, name="evento"),
     path("admin/", admin.site.urls),
+    # API JSON de la app Android (NUAM-66); no cambia ninguna ruta de la web.
+    path("api/v1/", include("api.urls")),
 ]
 
 # D-10: la página «Acceso denegado» devuelve a cada perfil a su lugar.
