@@ -9,12 +9,13 @@ pegar.
 
 ---
 
-## 21-12-2026 · Copia del log de auditoría en MongoDB Atlas
+## 21-12-2026 · NUAM-68 · Copia del log de auditoría en MongoDB Atlas
 
 | Dato | Valor |
 |---|---|
 | Fecha | 21-12-2026 |
-| Clave | Sin clave propia en Jira. Relacionadas: [NUAM-16](https://maurovaldiviac.atlassian.net/browse/NUAM-16) (configurar Django, PostgreSQL y MongoDB Atlas) y [NUAM-20](https://maurovaldiviac.atlassian.net/browse/NUAM-20) (servicio de auditoría), ambas en Done |
+| Informe Word | Aplicado en la copia `Informe_EVA3_NUAM.2.1_atlas.docx` (§6.8, §6.12, §6.13, §6.14, §8.2, §9.1, §10 y §11). Las páginas finales se confirman al abrirla en Word |
+| Clave | [NUAM-68](https://maurovaldiviac.atlassian.net/browse/NUAM-68) «Activar la copia del log en MongoDB Atlas desde AWS» (In Progress), creada el 21-12-2026. Se relaciona con [NUAM-16](https://maurovaldiviac.atlassian.net/browse/NUAM-16) y [NUAM-20](https://maurovaldiviac.atlassian.net/browse/NUAM-20), que cubrieron el código del outbox |
 | Funcionalidad | Copia del log de auditoría fuera del servidor de la aplicación, en MongoDB Atlas, sin que una falla de esa copia afecte a NUAM |
 | PR de código | Ninguno nuevo: el outbox y `sync_audit` ya están en `main` |
 | Commit desplegado | `ff0527c` (el código ya está; falta configurarlo en el servidor) |
@@ -52,7 +53,7 @@ omisión).
 > - La conexión se configura solo con variables de entorno: `MONGODB_URI`, `MONGODB_DB` y
 >   `MONGODB_AUDIT_COLLECTION`. Sin `MONGODB_URI`, NUAM funciona igual y los eventos se acumulan como pendientes.
 >
-> **Configuración en Atlas (21-12-2026).**
+> **Configuración en Atlas (historia NUAM-68, 21-12-2026).**
 >
 > | Elemento | Configuración | Motivo |
 > |---|---|---|
