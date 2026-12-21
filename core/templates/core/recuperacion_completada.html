@@ -1,0 +1,34 @@
+
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contraseña actualizada · NUAM</title>
+    <link rel="stylesheet" href="{% static 'core/app.css' %}">
+</head>
+<body>
+<main class="login">
+    <section class="tarjeta">
+        <div class="marca">
+            <div class="marca-logo">N</div>
+            <div>
+                <h1 class="titulo">NUAM</h1>
+                <div class="ruta">Recuperación completada</div>
+            </div>
+        </div>
+
+        <div class="mensaje">
+            Tu contraseña fue actualizada correctamente.
+        </div>
+
+        <p>Ya puedes ingresar al sistema con tu nueva contraseña.</p>
+
+        <a class="boton primario" href="{% url 'login' %}">
+            Volver al inicio de sesión
+        </a>
+    </section>
+</main>
+</body>
+</html>

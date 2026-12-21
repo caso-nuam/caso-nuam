@@ -181,3 +181,14 @@ code { font-size: 12px; }
   .grilla .f2 { left: 44px; min-width: 112px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; }
   .grilla .f3 { left: 156px; min-width: 56px; }
 }
+
+.boton.primario {
+    background-color: #1565C0;
+    color: #FFFFFF;
+    border: 1px solid #1565C0;
+}
+
+.boton.primario:hover {
+    background-color: #0D47A1;
+    color: #FFFFFF;
+}

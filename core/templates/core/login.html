@@ -1,3 +1,4 @@
+
 {% load static %}<!doctype html>
 <html lang="es">
 <head>
@@ -16,6 +17,9 @@
     <div class="campo"><label for="id_password">Contraseña</label><input id="id_password" name="password" type="password" autocomplete="current-password" required></div>
     <input type="hidden" name="next" value="{{ next }}">
     <button class="boton primario" type="submit">Ingresar</button>
+    <p>
+      <a href="{% url 'recuperar_contrasena' %}">¿Olvidaste tu contraseña?</a>
+    </p>
   </form>
 </main>
 </body>
