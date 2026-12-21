@@ -3,8 +3,7 @@ from django.contrib.auth import views as auth_views
 from django.urls import path
 from django.views.generic import TemplateView
 
-from core import views
-from core import views_recuperacion
+from core import views, views_recuperacion
 
 urlpatterns = [
     path(

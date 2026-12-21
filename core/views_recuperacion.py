@@ -16,7 +16,6 @@ from .forms_recuperacion import (
 )
 from .models import PasswordRecoveryCode
 
-
 User = get_user_model()
 
 CODIGO_DURACION_MINUTOS = 2

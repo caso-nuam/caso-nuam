@@ -14,6 +14,7 @@ Estructura obtenida con `\d` en PostgreSQL tras aplicar las migraciones 0001 a 0
 | `core_factor` | Un factor por columna 8 a 37: posición, monto y valor | N:1 con calificación |
 | `core_auditevent` | Log de auditoría y outbox: quién, cuándo, acción (INGRESO, MODIFICACIÓN, ELIMINACIÓN, CARGA o DENEGADO), registro, vía, cambios (antes y después) | N:1 con usuario y corredor |
 | `axes_accessattempt`, `axes_accesslog` | Intentos de inicio de sesión y bloqueos (django-axes): 5 fallos por cuenta e IP bloquean 15 minutos | Las crea django-axes; la migración 0007 da al administrador técnico permiso para verlos y levantar un bloqueo |
+| `core_passwordrecoverycode` | Códigos de recuperación de contraseña (NUAM-63, migración 0008): el código guardado solo como hash (`make_password`, Argon2), creación, vencimiento (2 minutos), intentos (máximo 5), fecha de uso y la IP que lo pidió. Un código usado, vencido o con 5 intentos queda marcado como usado | N:1 con usuario (se borra con el usuario) |
 | `core_cargaarchivo` | Cada carga CSV: archivo original, huella SHA-256, estado, conteos y errores por fila | N:1 con usuario y corredor |
 
 ## Llave única de una calificación
@@ -41,6 +42,7 @@ CSV actualiza en vez de duplicar, y una eliminación lógica libera la llave.
 | `core_factor` | `columna_8_a_37` y `factor_entre_0_y_1` (CHECK) | Columnas válidas y factores entre 0 y 1 también en la base |
 | `core_auditevent` | `event_id UNIQUE` | UUID para entregar a MongoDB sin duplicar |
 | `core_auditevent` | Disparador `core_auditevent_solo_insercion` | Rechaza UPDATE (salvo la marca de entrega) y DELETE, incluso por SQL directo |
+| `core_passwordrecoverycode` | `core_passwo_user_id_f284b5_idx (user_id, expires_at)` | Buscar los códigos vigentes de un usuario |
 | Todas | Índices de cada llave foránea | Uniones y filtros por corredor y usuario |
 
 ## Tipos exactos
