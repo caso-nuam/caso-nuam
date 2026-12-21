@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Franja fija en todas las pantallas: deja claro que es un prototipo. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/franja"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/lateral"
+    android:gravity="center"
+    android:paddingStart="16dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    android:text="@string/franja_prototipo"
+    android:textColor="@color/blanco"
+    android:textSize="13sp"
+    android:textStyle="bold" />

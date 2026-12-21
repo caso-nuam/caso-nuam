@@ -1,6 +1,6 @@
 package cl.inacap.nuam.datos
 
-import android.content.Context
+import android.util.Log
 import cl.inacap.nuam.BuildConfig
 import com.google.gson.Gson
 import okhttp3.OkHttpClient
@@ -28,11 +28,11 @@ object ClienteApi {
     @Volatile
     private var servicio: ServicioApi? = null
 
-    fun servicio(context: Context): ServicioApi = servicio ?: synchronized(this) {
-        servicio ?: crear(AlmacenToken(context)).also { servicio = it }
+    fun servicio(): ServicioApi = servicio ?: synchronized(this) {
+        servicio ?: crear().also { servicio = it }
     }
 
-    private fun crear(almacen: AlmacenToken): ServicioApi {
+    private fun crear(): ServicioApi {
         val http = OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
@@ -42,7 +42,7 @@ object ClienteApi {
                     // Con esta cabecera, django-axes responde el bloqueo en JSON (429).
                     .header("X-Requested-With", "XMLHttpRequest")
                 if (!cadena.request().url.encodedPath.endsWith("/auth/login/")) {
-                    almacen.token()?.let { peticion.header("Authorization", "Token $it") }
+                    SesionActual.sesion?.token?.let { peticion.header("Authorization", "Token $it") }
                 }
                 cadena.proceed(peticion.build())
             }
@@ -60,6 +60,8 @@ object ClienteApi {
         val respuesta = try {
             bloque()
         } catch (e: IOException) {
+            // Solo el tipo y el mensaje del error de red (nunca el token ni la clave), para diagnosticar.
+            Log.w("NUAM", "Sin conexión con ${BuildConfig.API_BASE_URL}: ${e.javaClass.simpleName}: ${e.message}")
             return Resultado.SinConexion
         }
         if (respuesta.isSuccessful) {
@@ -75,7 +77,9 @@ object ClienteApi {
     }
 
     fun traducir(codigo: Int, detalle: String?): Resultado<Nothing> = when (codigo) {
-        400 -> Resultado.CredencialesInvalidas(detalle ?: "Usuario o contraseña incorrectos.")
+        // La API siempre explica un 400 en JSON; uno sin explicación viene de otro lado (por ejemplo,
+        // Django rechazó el host porque falta 10.0.2.2 en DJANGO_ALLOWED_HOSTS): no es la clave.
+        400 -> if (detalle != null) Resultado.CredencialesInvalidas(detalle) else Resultado.ErrorServidor(400)
         401 -> Resultado.SesionVencida
         403 -> Resultado.SinAcceso(detalle ?: "Su perfil no tiene acceso a esta operación.")
         404 -> Resultado.NoEncontrado

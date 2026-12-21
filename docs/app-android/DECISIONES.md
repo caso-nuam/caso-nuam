@@ -18,8 +18,9 @@ factores, todo de solo lectura. Los demás módulos se agregan después, uno por
 | Etapa | Qué incluye | Estado |
 |---|---|---|
 | 4a | API JSON (`api/`) con pruebas de aislamiento, roles y bloqueo | Hecha (ver «Pruebas») |
-| 4b | App Android: splash, login, consulta y detalle | Pendiente |
-| 4c | Otros módulos | Pendiente de aprobación |
+| 4b | App Android: splash, login, consulta y detalle | **Prototipo listo para mostrar** (21-12-2026, ver «Etapa 4b: resultado») |
+| 4c | Otros módulos (ingreso, modificación, eliminación, carga CSV, log) | Pendiente de aprobación |
+| Teléfono físico | Prueba en un teléfono real contra un servidor HTTPS | Pendiente: falta el servidor HTTPS aparte de la entrega |
 
 ## Backend: API (etapa 4a)
 
@@ -80,22 +81,90 @@ web.
 | Decisión | Detalle |
 |---|---|
 | Ubicación | Carpeta `app-android/` en la misma rama |
-| Paquete y nombre | `cl.inacap.nuam` · «NUAM» |
+| Paquete y nombre | `cl.inacap.nuam` · en el teléfono se llama «NUAM (prototipo)» |
+| Versión | `versionName` `0.1.0-prototipo`, `versionCode` 1 |
 | Lenguaje y vistas | Kotlin + XML + ViewBinding; una Activity por pantalla (`SplashActivity`, `LoginActivity`, `CalificacionesActivity`, `DetalleActivity`) |
 | minSdk | 24 |
-| targetSdk, Kotlin, AGP | Pendiente: se fijan al crear el proyecto en la etapa 4b y se anotan aquí |
+| targetSdk, compileSdk | 37 (Android 17) |
+| Herramientas | Android Studio 2026.2 · Gradle 9.6.0 · Android Gradle Plugin 9.5.1 con Kotlin integrado (Kotlin Gradle Plugin 2.2.10; biblioteca estándar 2.2.20) · Java 17 · JDK de Android Studio (JBR 25) |
+| Bibliotecas | core-ktx 1.20.0 · appcompat 1.8.0 · Material 1.14.0 · activity-ktx 1.13.1 · constraintlayout 2.2.2 · recyclerview 1.4.0 · lifecycle-runtime-ktx 2.11.1 · DataStore Preferences 1.3.0 · Retrofit 3.0.0 con converter-gson · JUnit 4.13.2 (las de la plantilla de Android Studio, más DataStore y Retrofit) |
 | Red | Retrofit; factores como texto → `BigDecimal` |
-| Token en el teléfono | Cifrado con una llave del Android Keystore usando las APIs estándar (`KeyGenParameterSpec`, `Cipher` AES/GCM); sin criptografía propia. No se usa `EncryptedSharedPreferences` (Jetpack Security Crypto quedó obsoleto) |
+| Token en el teléfono | Cifrado con una llave del Android Keystore usando las APIs estándar (`KeyGenParameterSpec`, `Cipher` AES/GCM) y guardado en **DataStore**; sin criptografía propia. En DataStore queda solo el texto cifrado, el vector de inicialización, el usuario, el corredor y los roles. No se usa `EncryptedSharedPreferences` (Jetpack Security Crypto quedó obsoleto) |
+| Respaldo | `allowBackup="false"` y reglas de extracción que excluyen todo: la sesión no sale del teléfono |
 | Mensajes | Diálogos estándar de Material (en lugar de SweetAlert, que no se mantiene) |
-| Splash | Solo el logo «N»; sin animación Lottie por ahora |
+| Splash | Logo «N», nombre y un indicador mientras valida la sesión guardada; sin animación Lottie. Antes, Android 12 o superior muestra su propio splash con el ícono |
 | Colores | Temporales: azul `#1f63b5` y blanco, los de la web, hasta recibir el logo y la paleta definitivos |
-| Servidor de pruebas | Emulador de Android Studio contra Django en el PC (`10.0.2.2:8000`). Solo la versión de depuración permite HTTP, y solo hacia `10.0.2.2`; la versión release es solo HTTPS. La URL de la API va en la configuración de compilación y no apunta a la EC2 de la entrega |
+| Servidor de pruebas | Emulador de Android Studio contra Django en el PC (`10.0.2.2:8000`). Solo la versión de depuración permite HTTP, y solo hacia `10.0.2.2`; la versión release es solo HTTPS, sin excepciones (la compilación falla si la URL no empieza con `https://`). La URL de la API va en la configuración de compilación y no apunta a la EC2 de la entrega |
+| Permiso de red local (Android 17) | Desde Android 17, una app con targetSdk 37 necesita `ACCESS_LOCAL_NETWORK` para conectarse a una IP de red local, y `10.0.2.2` lo es. Sin él, la conexión se queda esperando y vence (se comprobó en el emulador). El permiso se declara **solo** en `src/debug/AndroidManifest.xml` y la app lo pide al abrirse; el manifiesto de release no lo tiene (comprobado en el manifiesto final) |
+| Acceso directo al detalle | Solo en depuración, `DetalleActivity` se puede abrir por `adb` con un id cualquiera, para mostrar el 404 de otro corredor. En release está cerrada (`exported="false"`, comprobado) |
+| Que se vea que es un prototipo | Franja fija en todas las pantallas: «Prototipo en desarrollo · solo consulta · datos de prueba». Bajo el botón de ingreso: «Versión de prueba. Algunas funciones aún no están disponibles.». No hay botones de funciones que no existen (ni «¿Olvidaste tu contraseña?», ni ingresar, modificar, eliminar o cargar) |
+| Diseño | Mismos colores (tokens de `core/static/core/app.css`, tomados del Figma), textos y orden que la web: marca y login como `login.html`, filtros y paginador como `calificaciones.html` y `_paginacion.html`, detalle como `detalle.html` |
+| Accesibilidad | Textos en `sp` (siguen el tamaño de letra del sistema), botones y tarjetas de al menos 48 dp, descripción de contenido en los íconos, la flecha de volver y cada tarjeta y factor; títulos marcados como encabezado; mensajes de error anunciados (región en vivo). Con letra grande el detalle pasa a una columna |
+| Errores de la API | 400 con mensaje → se muestra el mensaje de la API; 400 sin mensaje JSON → «El servidor respondió con un error (400)» (por ejemplo, Django rechaza el host). 401 → «Su sesión venció». 403 → mensaje de la API. 404 → «Calificación no encontrada». 429 → mensaje de bloqueo de la web. Sin red → «No se pudo conectar con el servidor» y en Logcat (filtro `NUAM`) solo el tipo de error |
 | Teléfono físico | Pendiente: necesita un servidor HTTPS aparte de la entrega |
 | Archivos fuera del repo | `.gitignore` excluye `build/`, `.gradle/`, `local.properties` (ruta del SDK del equipo), los keystore de firma (`*.jks`, `*.keystore`, `keystore.properties`) y los `.apk`/`.aab` |
 
+## Etapa 4b: resultado
+
+Prototipo listo para mostrar en Android Studio. Cómo hacerlo, paso a paso:
+[`app-android/README.md`](../../app-android/README.md).
+
+### Comprobación de la API antes de construir las pantallas
+
+Con Django local se comprobó que existen y responden como los usa la app: `POST /api/v1/auth/login/`
+(400 sin datos, 200 con token, 403 para `admin_tecnico`), `GET /api/v1/calificaciones/` (página de 15
+con `count`, `num_pages` y `filtros_validos`), `GET /api/v1/calificaciones/<id>/` (30 factores) y
+`POST /api/v1/auth/logout/` (204; después el mismo token responde 401).
+
+### Pruebas
+
+| Prueba | Resultado |
+|---|---|
+| `gradlew assembleDebug` | Compila |
+| `gradlew assembleRelease` | Compila con una URL `https://`; con una `http://` falla a propósito («La versión release solo admite HTTPS») |
+| Pruebas unitarias (`testDebugUnitTest`) | 12 OK: lectura del JSON real de la API (página y detalle del HDU), factores con `BigDecimal` (sin pérdida frente a `double`), coma y 8 decimales, montos como la web, fecha y hora de Chile, y traducción de cada código HTTP |
+| Lint de Android | 0 errores, 7 advertencias: hay versiones más nuevas de Gradle (9.9.4) y AGP (9.5.3); «la app no debería tener su propio splash» (el alcance lo pide); `accessibilityHeading` solo se usa desde API 28 (en API 24 a 27 se ignora); un fondo pintado dos veces en la franja |
+| Django (`manage.py test api core`, SQLite) | 197 ejecutadas, 196 OK, 1 saltada (el disparador del log, solo PostgreSQL) |
+| `ruff check .` | Sin observaciones en lo agregado. Sigue la de `core/views_recuperacion.py`, que ya estaba en `main` y se corrige en el PR #22 (NUAM-67) |
+
+### Recorrido en el emulador
+
+Emulador Pixel 9, API 37 (Android 17, imagen con Google Play), contra Django local en
+`127.0.0.1:8000` con `DJANGO_DEBUG=1` y `10.0.2.2` en `DJANGO_ALLOWED_HOSTS`. Datos: `seed_demo` y
+`app-android/demo/datos_demo.py`.
+
+| Caso | Resultado |
+|---|---|
+| Clave incorrecta | «Usuario o contraseña incorrectos.» |
+| `admin_tecnico` | «Su perfil no tiene acceso a la aplicación móvil.», sin token |
+| Bloqueo (6 claves incorrectas con `consultor_a`) | «Acceso bloqueado temporalmente…» (429). Después se ejecutó `axes_reset` |
+| Login de `operador_a` | Entra a la consulta; la barra muestra «Corredor A (ficticio) · operador_a» |
+| Sesión guardada | Al cerrar y abrir la app entra directo (token cifrado en DataStore, validado con `/yo/`) |
+| Consulta | «Página 1 de 2 · 22 registros encontrados», paginador arriba y abajo, etiquetas Local y Oficial |
+| Página 2 | 7 registros, «Anterior» visible, termina en `INSTR-A` (Oficial) |
+| Filtro sin resultados (ejercicio 2020) | «No se encontraron registros para los filtros seleccionados.» |
+| Detalle del ejemplo del HDU (`INSTR-A`) | F8 = 0,52277431 · F9 = 0,17400052 · F11 = 0,30322517 · F25 = 0,19335488 · F30 = 0,04294924; suma 8–19 = 1,00000000; los 30 factores, con monto donde lo hay |
+| Calificación de otro corredor (id del Corredor B por `adb`) | API 404; la app muestra «Calificación no encontrada» |
+| Cerrar sesión | Confirma, la API responde 204, la app vuelve al login con «Sesión cerrada.» y al abrirla de nuevo pide ingresar |
+| Letra del sistema al 150 % | Los textos crecen; el detalle pasa a una columna. El título de la barra se corta con «…» |
+| Contraste (WCAG 2.1 AA) | Calculado con los colores de la app: franja 15,3:1, texto 13,8:1, texto secundario 5,3:1, botón 6,0:1, etiqueta Oficial 7,3:1, etiqueta Local 5,9:1, error 5,9:1, suma 6,2:1; todos sobre 4,5:1 |
+
+Capturas de cada pantalla y un video de 45 segundos del recorrido en
+[`docs/app-android/capturas/`](capturas/). En el video la clave se escribió antes de empezar a
+grabar: Android 17 muestra un instante la última letra tecleada y no se quería dejar ninguna
+letra de la clave a la vista. Los diálogos del sistema (permiso) salen en inglés porque el
+emulador está en inglés; la app está toda en español.
+
 ## Pendientes
 
-- Logo y paleta definitivos.
-- Servidor HTTPS para probar en el teléfono físico (no la EC2 de la entrega).
+- **Etapa 4c**: los demás módulos (ingreso, modificación, eliminación, carga CSV, log), si se
+  aprueban.
+- **Teléfono físico con HTTPS**: un servidor HTTPS de pruebas aparte de la EC2 de la entrega, y
+  compilar la versión release con `-PNUAM_API_URL=https://…`. La release no está firmada.
+- Logo y paleta definitivos (hoy: la «N» y los colores de la web).
+- Fuente Inter: la web la usa; la app usa la del sistema (Roboto). Pendiente decidir si se incluye.
+- Título de la barra con letra muy grande: hoy se corta con «…».
+- Revisión con TalkBack en un teléfono: las descripciones están puestas, pero el recorrido con
+  lector de pantalla no se hizo.
+- Actualizar Gradle (9.9.4) y AGP (9.5.3) cuando se retome.
 - Pruebas en PostgreSQL 16.
-- Versiones de Kotlin, AGP y targetSdk (etapa 4b).

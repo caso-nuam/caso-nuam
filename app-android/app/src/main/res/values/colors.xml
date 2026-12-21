@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens de la web (core/static/core/app.css, tomados del Figma «NUAM · Mockup mantenedor
+     de calificaciones»). Mismos valores y nombres, para que la app se vea igual. -->
+<resources>
+    <color name="fondo">#EEF2F7</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_suave">#F6F8FB</color>
+    <color name="borde">#DDE4EE</color>
+    <color name="borde_campo">#C7D3E3</color>
+    <color name="texto">#1D2433</color>
+    <!-- Contraste mínimo 4,5:1 sobre las superficies claras (WCAG 2.1 AA, NUAM-43) -->
+    <color name="texto_secundario">#56657A</color>
+    <color name="primario">#1F63B5</color>
+    <color name="primario_texto">#1F4E79</color>
+    <color name="peligro">#B42318</color>
+    <color name="peligro_borde">#F1B5B0</color>
+    <color name="peligro_fondo">#FDF0EF</color>
+    <color name="exito">#226640</color>
+    <color name="exito_borde">#B7E1C6</color>
+    <color name="exito_fondo">#E9F7EF</color>
+    <color name="oficial_fondo">#E3ECF8</color>
+    <color name="local_fondo">#DCF2E3</color>
+    <color name="lateral">#14263D</color>
+    <color name="blanco">#FFFFFF</color>
+</resources>

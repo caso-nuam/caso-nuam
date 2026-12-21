@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de la app, en español y con las mismas palabras de la web. -->
+<resources>
+    <string name="app_name">NUAM (prototipo)</string>
+    <string name="marca">NUAM</string>
+    <string name="marca_sub">Mantenedor de calificaciones tributarias</string>
+    <string name="franja_prototipo">Prototipo en desarrollo · solo consulta · datos de prueba</string>
+    <string name="cargando">Cargando…</string>
+
+    <!-- Inicio de sesión -->
+    <string name="usuario">Usuario</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="aviso_version_prueba">Versión de prueba. Algunas funciones aún no están disponibles.</string>
+    <string name="error_campos_vacios">Ingrese usuario y contraseña.</string>
+    <string name="error_credenciales">Usuario o contraseña incorrectos.</string>
+    <string name="error_bloqueado">Acceso bloqueado temporalmente por demasiados intentos fallidos. Por seguridad, esta cuenta queda bloqueada desde este equipo durante 15 minutos. Vuelva a intentarlo más tarde o pida al administrador técnico que la desbloquee.</string>
+    <string name="error_sin_conexion">No se pudo conectar con el servidor. Revise la conexión e intente otra vez.</string>
+    <string name="error_servidor">El servidor respondió con un error (%1$d). Intente otra vez en unos minutos.</string>
+    <string name="sesion_vencida">Su sesión venció. Ingrese otra vez.</string>
+    <string name="sesion_cerrada">Sesión cerrada.</string>
+
+    <!-- Mantenedor -->
+    <string name="titulo_calificaciones">Calificaciones tributarias</string>
+    <string name="subtitulo_sesion">%1$s · %2$s</string>
+    <string name="filtros">Filtros</string>
+    <string name="mercado">Mercado</string>
+    <string name="origen">Origen</string>
+    <string name="ejercicio">Ejercicio</string>
+    <string name="instrumento_opcional">Instrumento (opcional)</string>
+    <string name="todos">Todos</string>
+    <string name="buscar">Buscar</string>
+    <string name="limpiar_filtros">Limpiar filtros</string>
+    <string name="error_ejercicio">Ingrese un ejercicio entre 2000 y 2100.</string>
+    <string name="error_filtros">Revise los filtros: el servidor no los aceptó.</string>
+    <string name="leyenda_origen"><b>Oficial</b>: Bolsa, solo lectura · <b>Local</b>: de su corredor, prioriza sobre la oficial del mismo evento.</string>
+    <string name="sin_resultados">No se encontraron registros para los filtros seleccionados.</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="anterior">Anterior</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="pagina_de">Página %1$d de %2$d</string>
+    <string name="pagina_estado">%1$s · %2$s</string>
+    <string name="desc_anterior">Anterior: página %1$d de %2$d</string>
+    <string name="desc_siguiente">Siguiente: página %1$d de %2$d</string>
+    <plurals name="registros_encontrados">
+        <item quantity="one">%d registro encontrado</item>
+        <item quantity="many">%d registros encontrados</item>
+        <item quantity="other">%d registros encontrados</item>
+    </plurals>
+    <string name="etiqueta_oficial">Oficial</string>
+    <string name="etiqueta_local">Local</string>
+    <string name="item_datos">Ejercicio %1$d · %2$s · Pago %3$s</string>
+    <string name="item_secuencia">Secuencia %1$d · Dividendo %2$d</string>
+    <string name="item_suma">Σ 8–19: %1$s</string>
+    <string name="item_desc">%1$s, %2$s. Ejercicio %3$d, %4$s, fecha de pago %5$s, secuencia %6$d. Suma de factores 8 a 19: %7$s. Abrir el detalle.</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="cerrar_sesion_pregunta">¿Cerrar sesión?</string>
+    <string name="cerrar_sesion_detalle">Se borra la sesión de este teléfono y el token deja de servir en el servidor.</string>
+    <string name="cancelar">Cancelar</string>
+
+    <!-- Detalle -->
+    <string name="titulo_detalle">%1$s · %2$s</string>
+    <string name="evento_capital">Evento de capital</string>
+    <string name="volver_mantenedor">Volver al mantenedor</string>
+    <string name="etiqueta_local_detalle">Local · prioriza sobre el oficial</string>
+    <string name="etiqueta_oficial_detalle">Oficial · solo lectura</string>
+    <string name="detalle_datos">%1$s · Ejercicio %2$d · Fecha de pago %3$s · Secuencia %4$d · Dividendo %5$d</string>
+    <string name="detalle_extra">ISFUT/ISIFT: %1$s · Valor histórico: %2$s · Factor de actualización: %3$s · Última modificación: %4$s</string>
+    <string name="si">Sí</string>
+    <string name="no">No</string>
+    <string name="factor_col">Factor col. %1$d</string>
+    <string name="factor_col_monto">Factor col. %1$d · monto %2$s</string>
+    <string name="suma_factores">Suma de factores 8–19 = %1$s ≤ 1 · 8 decimales con ROUND_HALF_UP</string>
+    <string name="no_encontrada_titulo">Calificación no encontrada</string>
+    <string name="no_encontrada_detalle">La calificación no existe o no pertenece a su corredor.</string>
+    <string name="aceptar">Aceptar</string>
+</resources>

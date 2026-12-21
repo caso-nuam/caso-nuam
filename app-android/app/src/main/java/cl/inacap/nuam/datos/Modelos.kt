@@ -59,6 +59,7 @@ data class CalificacionDetalle(
     @SerializedName("valor_historico") val valorHistorico: String?,
     val isfut: Boolean,
     @SerializedName("factor_actualizacion") val factorActualizacion: String?,
+    @SerializedName("ultima_modificacion") val ultimaModificacion: String?,
     @SerializedName("detalle_factores") val detalleFactores: List<FactorDetalle>,
 )
 
