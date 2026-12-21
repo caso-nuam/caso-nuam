@@ -3,3 +3,5 @@ django-axes==9.1.0
 argon2-cffi==25.1.0
 psycopg[binary]==3.3.9
 pymongo==4.20.2
+djangorestframework==3.18.3
+django-rest-knox==6.0.0

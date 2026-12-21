@@ -1,0 +1,202 @@
+{
+  "id": 1,
+  "ejercicio": 2026,
+  "mercado": "ACN",
+  "mercado_nombre": "Acciones",
+  "instrumento": "INSTR-A",
+  "fecha_pago": "2026-05-15",
+  "secuencia": 1,
+  "numero_dividendo": 1,
+  "origen": "OFICIAL",
+  "origen_nombre": "Oficial (Bolsa)",
+  "factores": {
+    "8": "0.52277431",
+    "9": "0.17400052",
+    "10": "0.00000000",
+    "11": "0.30322517",
+    "12": "0.00000000",
+    "13": "0.00000000",
+    "14": "0.00000000",
+    "15": "0.00000000",
+    "16": "0.00000000",
+    "17": "0.00000000",
+    "18": "0.00000000",
+    "19": "0.00000000",
+    "20": "0.00000000",
+    "21": "0.00000000",
+    "22": "0.00000000",
+    "23": "0.00000000",
+    "24": "0.00000000",
+    "25": "0.19335488",
+    "26": "0.00000000",
+    "27": "0.00000000",
+    "28": "0.00000000",
+    "29": "0.00000000",
+    "30": "0.04294924",
+    "31": "0.00000000",
+    "32": "0.00000000",
+    "33": "0.00000000",
+    "34": "0.00000000",
+    "35": "0.00000000",
+    "36": "0.00000000",
+    "37": "0.00000000"
+  },
+  "suma_8_19": "1.00000000",
+  "descripcion": "Dividendo ficticio",
+  "valor_historico": "0.00",
+  "isfut": false,
+  "factor_actualizacion": "0.00000000",
+  "ultima_modificacion": "2026-12-20T04:47:44.837081+00:00",
+  "detalle_factores": [
+    {
+      "columna": 8,
+      "monto": "192770580.00000000",
+      "factor": "0.52277431"
+    },
+    {
+      "columna": 9,
+      "monto": "64161878.00000000",
+      "factor": "0.17400052"
+    },
+    {
+      "columna": 10,
+      "monto": "0.00000000",
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 11,
+      "monto": "111812860.00000000",
+      "factor": "0.30322517"
+    },
+    {
+      "columna": 12,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 13,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 14,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 15,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 16,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 17,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 18,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 19,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 20,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 21,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 22,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 23,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 24,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 25,
+      "monto": "71298705.00000000",
+      "factor": "0.19335488"
+    },
+    {
+      "columna": 26,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 27,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 28,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 29,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 30,
+      "monto": "15837333.00000000",
+      "factor": "0.04294924"
+    },
+    {
+      "columna": 31,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 32,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 33,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 34,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 35,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 36,
+      "monto": null,
+      "factor": "0.00000000"
+    },
+    {
+      "columna": 37,
+      "monto": null,
+      "factor": "0.00000000"
+    }
+  ]
+}

@@ -67,7 +67,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "axes",
+    "rest_framework",
+    "knox",
     "core",
+    "api",
 ]
 
 MIDDLEWARE = [
@@ -165,6 +168,25 @@ SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"
 # La cookie CSRF no la lee ningún script: se marca HttpOnly (hallazgo bajo de OWASP ZAP, NUAM-57).
 CSRF_COOKIE_HTTPONLY = True
+
+# API JSON para la app Android (NUAM-66). Solo token de knox (guardado como
+# hash, con vencimiento); sin sesión, para que la cookie de la web no sirva en
+# la API. Denegación por defecto: todo endpoint exige token y perfil de negocio.
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["knox.auth.TokenAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+        "api.permissions.EsNegocio",
+    ],
+    # Solo JSON: la API navegable usa scripts y estilos dentro del HTML (CSP).
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+}
+REST_KNOX = {
+    # El token vence a la hora, igual que la sesión de la web, y no se renueva solo.
+    "TOKEN_TTL": timedelta(seconds=SESSION_COOKIE_AGE),
+    "AUTO_REFRESH": False,
+}
 
 if not DEBUG and not TESTING:
     SECURE_SSL_REDIRECT = env_bool("DJANGO_SECURE_SSL_REDIRECT", True)

@@ -14,6 +14,7 @@ Estructura obtenida con `\d` en PostgreSQL tras aplicar las migraciones 0001 a 0
 | `core_factor` | Un factor por columna 8 a 37: posición, monto y valor | N:1 con calificación |
 | `core_auditevent` | Log de auditoría y outbox: quién, cuándo, acción (INGRESO, MODIFICACIÓN, ELIMINACIÓN, CARGA o DENEGADO), registro, vía, cambios (antes y después) | N:1 con usuario y corredor |
 | `axes_accessattempt`, `axes_accesslog` | Intentos de inicio de sesión y bloqueos (django-axes): 5 fallos por cuenta e IP bloquean 15 minutos | Las crea django-axes; la migración 0007 da al administrador técnico permiso para verlos y levantar un bloqueo |
+| `knox_authtoken` | Tokens de la API de la app Android (NUAM-66): solo el hash SHA-512 del token, sus primeros caracteres para buscarlo, creación y vencimiento (1 hora) | N:1 con usuario; la crea django-rest-knox. Se borra al cerrar sesión en la app o al vencer |
 | `core_cargaarchivo` | Cada carga CSV: archivo original, huella SHA-256, estado, conteos y errores por fila | N:1 con usuario y corredor |
 
 ## Llave única de una calificación
