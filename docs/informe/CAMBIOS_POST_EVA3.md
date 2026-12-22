@@ -9,6 +9,104 @@ pegar.
 
 ---
 
+## 21-12-2026 · NUAM-68 · Copia del log de auditoría en MongoDB Atlas
+
+| Dato | Valor |
+|---|---|
+| Fecha | 21-12-2026 |
+| Informe Word | Aplicado en la copia `Informe_EVA3_NUAM.2.1_atlas.docx` (§6.8, §6.12, §6.13, §6.14, §8.2, §9.1, §10 y §11). Las páginas finales se confirman al abrirla en Word |
+| Clave | [NUAM-68](https://maurovaldiviac.atlassian.net/browse/NUAM-68) «Activar la copia del log en MongoDB Atlas desde AWS» (In Progress), creada el 21-12-2026. Se relaciona con [NUAM-16](https://maurovaldiviac.atlassian.net/browse/NUAM-16) y [NUAM-20](https://maurovaldiviac.atlassian.net/browse/NUAM-20), que cubrieron el código del outbox |
+| Funcionalidad | Copia del log de auditoría fuera del servidor de la aplicación, en MongoDB Atlas, sin que una falla de esa copia afecte a NUAM |
+| PR de código | Ninguno nuevo: el outbox y `sync_audit` ya están en `main` |
+| Commit desplegado | `ff0527c` (el código ya está; falta configurarlo en el servidor) |
+| Migraciones | No |
+| Pruebas automatizadas | Sin cambios. `core/tests/test_auditoria.py` ya cubre la entrega con el UUID, el reintento sin duplicar, el fallo de red que deja el evento pendiente y el rechazo de `update`/`delete` masivos y del SQL directo en PostgreSQL |
+| Configuración en Atlas | Hecha por el equipo en la consola de Atlas el 21-12-2026. El agente no la comprobó desde el servidor (pendiente, ver «Pasos pendientes en el servidor») |
+| Defectos | Ninguno nuevo ni cerrado |
+
+Comprobado en el código de `main` (`ff0527c`): `core/audit.py` (`registrar`, `deliver_event` con `_id` = UUID y
+`$setOnInsert`, `sync_pending`), `core/management/commands/sync_audit.py` (opción `--limit`, 500 por omisión),
+`core/servicios.py` (alta, modificación y eliminación dentro de `transaction.atomic()` junto con su evento),
+`core/carga_csv.py` (carga dentro de `transaction.atomic()`), `core/access.py` (acceso denegado) y
+`config/settings.py` (`MONGODB_URI`, y `MONGODB_DB` = `nuam` y `MONGODB_AUDIT_COLLECTION` = `auditoria` por
+omisión).
+
+### Secciones que cambian
+
+#### Base de datos y auditoría (numeración por confirmar en el Word)
+
+> **Copia del log de auditoría en MongoDB Atlas**
+>
+> **Objetivo.** Mantener una copia del log de auditoría fuera del servidor de la aplicación, sin que una falla de
+> esa copia afecte a NUAM. PostgreSQL sigue siendo la fuente oficial del log; MongoDB Atlas guarda una réplica de
+> solo agregado.
+>
+> **Diseño.**
+>
+> - Cada alta, modificación, eliminación y carga guarda su evento en `core_auditevent` dentro de la misma
+>   transacción que el cambio de negocio: si la transacción falla, no queda ni el cambio ni el evento. Los
+>   accesos denegados también quedan registrados en la misma tabla.
+> - La tabla funciona como *outbox*: un evento sin `delivered_at` está pendiente de copiarse.
+> - El comando `python manage.py sync_audit` envía los pendientes a Atlas. Usa el UUID del evento como `_id` y
+>   `$setOnInsert`, de modo que reintentar no duplica. Si Atlas no responde, el evento queda pendiente para el
+>   siguiente intento.
+> - La conexión se configura solo con variables de entorno: `MONGODB_URI`, `MONGODB_DB` y
+>   `MONGODB_AUDIT_COLLECTION`. Sin `MONGODB_URI`, NUAM funciona igual y los eventos se acumulan como pendientes.
+>
+> **Configuración en Atlas (historia NUAM-68, 21-12-2026).**
+>
+> | Elemento | Configuración | Motivo |
+> |---|---|---|
+> | Clúster | `nuam-auditoria`, plan M0 (gratuito), AWS, región N. Virginia (us-east-1), sin datos de ejemplo | Misma región que la EC2 de NUAM |
+> | Conexión | `mongodb+srv://` con TLS | Tráfico cifrado entre la EC2 y Atlas |
+> | Usuario de base de datos | `nuam_auditoria`, autenticación SCRAM, privilegio `readWrite` solo sobre la base `nuam`, restringido al clúster `nuam-auditoria`, permanente | Mínimo privilegio: no administra el proyecto ni accede a otras bases o clústeres |
+> | Usuario administrador creado automáticamente por Atlas | Se eliminó, porque su contraseña quedó visible en una captura durante la configuración | No dejar credenciales expuestas y con privilegios de administrador |
+> | Acceso de red (IP Access List) | Solo `52.202.230.74/32`, la IP elástica de la EC2 de NUAM; sin `0.0.0.0/0` | Solo el servidor de NUAM puede conectarse |
+> | Credenciales | La cadena de conexión va únicamente en el `.env` del servidor; no se guarda en el repositorio ni en documentos | Protección de secretos |
+>
+> **Qué pasa si falla una de las bases.**
+>
+> - Si cae Atlas, NUAM sigue funcionando: los eventos quedan pendientes en PostgreSQL y se envían sin duplicar
+>   cuando Atlas vuelve.
+> - Si cae PostgreSQL, no se pierde lo confirmado (cada cambio y su evento se guardan en una sola transacción) y
+>   se restaura el respaldo (`pg_dump`).
+> - En producción se recomienda RDS Multi-AZ para PostgreSQL y un clúster de Atlas con respaldo (el plan M0 no
+>   lo incluye).
+>
+> | Ítem | Estado |
+> |---|---|
+> | Código del outbox y comando `sync_audit` | Implementado |
+> | Clúster, usuario y acceso de red en Atlas | Configurado (21-12-2026) |
+> | Variables en el `.env` de la EC2 | Pendiente |
+> | Prueba de envío y verificación en Atlas | Pendiente |
+> | Envío automático cada minuto | Pendiente |
+
+#### §10 Trabajo futuro
+
+Agregar:
+
+> - Configurar en la EC2 las variables de MongoDB Atlas, enviar los eventos pendientes con `sync_audit` y
+>   programar el envío automático cada minuto con un temporizador de systemd.
+
+### Pasos pendientes en el servidor
+
+1. Agregar al `.env` de la EC2 `MONGODB_URI`, `MONGODB_DB=nuam` y `MONGODB_AUDIT_COLLECTION=auditoria`, con
+   respaldo previo del archivo.
+2. Probar con `sync_audit --limit 5` y luego enviar todos los pendientes; verificar en Atlas (base `nuam`,
+   colección `auditoria`) que llegaron, y en `core_auditevent` que no quedan eventos sin `delivered_at`.
+3. Programar el envío automático cada minuto con un temporizador de systemd (`nuam-sync-audit.timer`).
+4. Comprobar que la EC2 del Learner Lab permite la salida al puerto 27017. Si no la permite, se declara como
+   limitación del entorno y la copia se demuestra en local.
+
+### Pendiente en esta entrada
+
+- Todo lo de «Pasos pendientes en el servidor». Cuando se haga, cambiar «Pendiente» por la fecha en la tabla de
+  estado, y agregar la cantidad de eventos enviados y una captura de la colección en Atlas como evidencia.
+- La configuración de Atlas la informó el equipo; el agente no tiene acceso a la consola de Atlas para
+  comprobarla.
+
+---
+
 ## 20-12-2026 · NUAM-62 · Paginador de 15 filas en la grilla de calificaciones
 
 | Dato | Valor |
