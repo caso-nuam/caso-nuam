@@ -4,9 +4,10 @@ from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import check_password, make_password
-from django.core.mail import send_mail
+from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.shortcuts import redirect, render
+from django.template.loader import render_to_string
 from django.utils import timezone
 
 from .forms_recuperacion import (
@@ -30,9 +31,41 @@ SESSION_CODIGO_ID = "recuperacion_codigo_id"
 SESSION_USUARIO_ID = "recuperacion_usuario_id"
 SESSION_AUTORIZACION_EXPIRA = "recuperacion_autorizacion_expira"
 
+ASUNTO_CORREO = "Código de recuperación de contraseña - NUAM"
+
 
 def _obtener_ip(request):
     return request.META.get("REMOTE_ADDR") or None
+
+
+def _enviar_codigo(usuario, codigo):
+    """Envía el código en HTML, con una versión de texto alternativa (UTF-8).
+
+    Solo da formato al correo: no genera ni guarda el código. Si el envío falla,
+    la excepción sube a ``solicitar_recuperacion``, que invalida el código.
+    """
+
+    texto = (
+        f"Tu código de recuperación es {codigo}. "
+        f"Válido por {CODIGO_DURACION_MINUTOS} minutos y de un solo uso."
+    )
+    html = render_to_string(
+        "core/correos/recuperacion_codigo.html",
+        {
+            # La plantilla escapa el nombre (autoescape de Django).
+            "nombre": usuario.get_full_name().strip(),
+            "codigo": codigo,
+            "minutos": CODIGO_DURACION_MINUTOS,
+        },
+    )
+    correo = EmailMultiAlternatives(
+        subject=ASUNTO_CORREO,
+        body=texto,
+        from_email=None,
+        to=[usuario.email],
+    )
+    correo.attach_alternative(html, "text/html")
+    correo.send(fail_silently=False)
 
 
 def solicitar_recuperacion(request):
@@ -122,18 +155,7 @@ def solicitar_recuperacion(request):
             request.session.set_expiry(300)
 
             try:
-                send_mail(
-                    subject="Código de recuperación de contraseña - NUAM",
-                    message=(
-                        f"Tu código de recuperación es: {codigo}\n\n"
-                        "Este código vence en 2 minutos y solo puede "
-                        "utilizarse una vez.\n\n"
-                        "Si no solicitaste este cambio, ignora este mensaje."
-                    ),
-                    from_email=None,
-                    recipient_list=[usuario.email],
-                    fail_silently=False,
-                )
+                _enviar_codigo(usuario, codigo)
             except Exception:
                 PasswordRecoveryCode.objects.filter(
                     pk=registro.pk,

@@ -172,6 +172,7 @@ Las pruebas corren en SQLite por defecto o en PostgreSQL si `.env` define `POSTG
 | `test_bloqueo_login.py` | Bloqueo tras 5 intentos fallidos por cuenta e IP, duración de 15 minutos y desbloqueo |
 | `test_accesibilidad.py` | NUAM-43: etiquetas, salto al contenido, foco visible, errores enlazados al campo y contraste AA |
 | `test_paginacion.py` | NUAM-62: 15 filas por página, paginador arriba y abajo, filtros conservados, páginas inválidas, orden estable y aislamiento por corredor |
+| `test_correo_recuperacion.py` | NUAM-69: correo de recuperación en HTML con texto alternativo y UTF-8, código real de 8 dígitos y 2 minutos, nombre escapado, saludo neutro e invalidación del código si el envío falla |
 
 ### Matriz de pruebas de la EVA 3
 

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código de recuperación de contraseña - NUAM</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff;">
+{# Correo, no página web: los clientes de correo (Gmail) ignoran <style>, por eso los estilos van en línea. #}
+{# Colores de app.css: --lateral (#14263d) en el título y --primario (#1f63b5) en el código. #}
+<div style="font-family:Arial,Helvetica,sans-serif;max-width:500px;margin:40px auto;padding:30px;border:1px solid #dddddd;border-radius:10px;text-align:center;background:#ffffff;">
+  <h2 style="color:#14263d;">Recuperación de contraseña</h2>
+  <p style="color:#555;font-size:16px;">{% if nombre %}Hola {{ nombre }}, tu{% else %}Hola, tu{% endif %} código de verificación es:</p>
+  <div style="margin:25px 0;padding:20px;background:#f3f3f3;border-radius:8px;font-size:34px;font-weight:bold;letter-spacing:8px;color:#1f63b5;">{{ codigo }}</div>
+  <p style="color:#777;font-size:14px;">Es válido por <b>{{ minutos }} minutos</b> y es de un solo uso.</p>
+  <p style="color:#999;font-size:13px;">Si no solicitaste este código, ignora este correo.</p>
+</div>
+</body>
+</html>
